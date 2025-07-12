@@ -22,3 +22,31 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Firebase credentials and sensitive files
+**/firebase-adminsdk-*.json
+**/serviceAccountKey.json
+**/google-services.json
+**/GoogleService-Info.plist
+
+# Build outputs
+build/
+out/
+.next/
+.nuxt/
+
+# Coverage reports
+coverage/
+*.lcov
+
+# Temporary files
+*.tmp
+*.temp
+.cache/

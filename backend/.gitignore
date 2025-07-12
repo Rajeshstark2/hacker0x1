@@ -1,4 +1,20 @@
 node_modules/
 .env
 logs/
-*.log 
+*.log
+
+# Firebase credentials
+*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+!eslint.config.json
+
+# Environment files
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Uploads directory (may contain sensitive data)
+uploads/ 
