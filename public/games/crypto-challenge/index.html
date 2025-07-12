@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Challenge</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0a0a;
+            color: #00ffff;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            padding: 30px;
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #00ffff;
+            padding-bottom: 20px;
+        }
+        .challenge {
+            background: #000;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 1px solid #333;
+        }
+        .input-group {
+            margin: 20px 0;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            background: #000;
+            border: 1px solid #00ffff;
+            color: #00ffff;
+            font-family: 'Courier New', monospace;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        button {
+            background: #00ffff;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #00cccc;
+        }
+        .output {
+            background: #000;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 1px solid #333;
+            min-height: 100px;
+        }
+        .hint {
+            background: #1a1a1a;
+            padding: 15px;
+            border-left: 4px solid #ffaa00;
+            margin: 20px 0;
+        }
+        .success {
+            color: #00ff00;
+            font-weight: bold;
+        }
+        .error {
+            color: #ff0000;
+        }
+        .warning {
+            color: #ffaa00;
+        }
+        .info {
+            color: #00ffff;
+        }
+        pre {
+            background: #000;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .cipher-box {
+            background: #000;
+            padding: 15px;
+            border: 1px solid #333;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 Crypto Challenge</h1>
+            <p>Decrypt the hidden messages to find the flag</p>
+        </div>
+
+        <div class="challenge">
+            <h2>Challenge Description</h2>
+            <p>You've intercepted several encrypted messages. Your mission is to:</p>
+            <ol>
+                <li>Decrypt the Base64 encoded message</li>
+                <li>Decode the Caesar cipher</li>
+                <li>Reverse the XOR encryption</li>
+                <li>Find the hidden flag in the final message</li>
+            </ol>
+        </div>
+
+        <div class="grid">
+            <div class="cipher-box">
+                <h3>🔍 Step 1: Base64 Decode</h3>
+                <p>Decode this Base64 string:</p>
+                <pre id="base64Input">ZmxhZ3tjcnlwdG9fbWFzdGVyXzIwMjR9</pre>
+                <div class="input-group">
+                    <input type="text" id="base64Output" placeholder="Decoded result will appear here">
+                    <button onclick="decodeBase64()">Decode Base64</button>
+                </div>
+            </div>
+
+            <div class="cipher-box">
+                <h3>🔄 Step 2: Caesar Cipher</h3>
+                <p>Decrypt this Caesar cipher (shift = 13):</p>
+                <pre id="caesarInput">synt{pebclgb_zrfgre_2024}</pre>
+                <div class="input-group">
+                    <input type="text" id="caesarOutput" placeholder="Decrypted result will appear here">
+                    <button onclick="decryptCaesar()">Decrypt Caesar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="cipher-box">
+            <h3>⚡ Step 3: XOR Decryption</h3>
+            <p>Decrypt this XOR encrypted message (key = 0x42):</p>
+            <pre id="xorInput">7A 6C 61 67 7B 78 6F 72 5F 6D 61 73 74 65 72 5F 32 30 32 34 7D</pre>
+            <div class="input-group">
+                <input type="text" id="xorOutput" placeholder="XOR decrypted result will appear here">
+                <button onclick="decryptXOR()">Decrypt XOR</button>
+            </div>
+        </div>
+
+        <div class="output" id="output">
+            <div class="info">Crypto tools ready. Start with Step 1!</div>
+        </div>
+
+        <div class="hint">
+            <h3>💡 Hints:</h3>
+            <ul>
+                <li>Base64 is a common encoding method</li>
+                <li>Caesar cipher shifts letters by a fixed amount</li>
+                <li>XOR encryption uses bitwise operations</li>
+                <li>Check the browser console for additional clues</li>
+                <li>The final flag format is: flag{...}</li>
+            </ul>
+        </div>
+
+        <div class="challenge">
+            <h3>🔧 Crypto Tools:</h3>
+            <div class="grid">
+                <div>
+                    <h4>Custom Decoder</h4>
+                    <input type="text" id="customInput" placeholder="Enter your own text to decode">
+                    <button onclick="customDecode()">Custom Decode</button>
+                </div>
+                <div>
+                    <h4>Flag Checker</h4>
+                    <input type="text" id="flagInput" placeholder="Enter flag to verify">
+                    <button onclick="checkFlag()">Check Flag</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hidden flag
+        const secretFlag = "flag{crypto_master_2024}";
+        
+        // Base64 decoder
+        function decodeBase64() {
+            const input = document.getElementById('base64Input').textContent;
+            try {
+                const decoded = atob(input);
+                document.getElementById('base64Output').value = decoded;
+                addOutput(`✅ Base64 decoded: ${decoded}`, 'success');
+            } catch (error) {
+                addOutput('❌ Invalid Base64 input', 'error');
+            }
+        }
+
+        // Caesar cipher decoder
+        function decryptCaesar() {
+            const input = document.getElementById('caesarInput').textContent;
+            const shift = 13;
+            let result = '';
+            
+            for (let i = 0; i < input.length; i++) {
+                let char = input[i];
+                if (char.match(/[a-z]/)) {
+                    let code = char.charCodeAt(0) - 97;
+                    code = (code - shift + 26) % 26;
+                    char = String.fromCharCode(code + 97);
+                } else if (char.match(/[A-Z]/)) {
+                    let code = char.charCodeAt(0) - 65;
+                    code = (code - shift + 26) % 26;
+                    char = String.fromCharCode(code + 65);
+                }
+                result += char;
+            }
+            
+            document.getElementById('caesarOutput').value = result;
+            addOutput(`✅ Caesar decrypted: ${result}`, 'success');
+        }
+
+        // XOR decoder
+        function decryptXOR() {
+            const input = document.getElementById('xorInput').textContent;
+            const key = 0x42;
+            const hexBytes = input.split(' ').map(byte => parseInt(byte, 16));
+            let result = '';
+            
+            for (let byte of hexBytes) {
+                const decrypted = byte ^ key;
+                result += String.fromCharCode(decrypted);
+            }
+            
+            document.getElementById('xorOutput').value = result;
+            addOutput(`✅ XOR decrypted: ${result}`, 'success');
+        }
+
+        // Custom decoder
+        function customDecode() {
+            const input = document.getElementById('customInput').value;
+            if (!input) {
+                addOutput('❌ Please enter text to decode', 'error');
+                return;
+            }
+
+            let results = [];
+            
+            // Try Base64
+            try {
+                const base64Result = atob(input);
+                results.push(`Base64: ${base64Result}`);
+            } catch (e) {
+                results.push('Base64: Invalid');
+            }
+
+            // Try Caesar with different shifts
+            for (let shift = 1; shift <= 25; shift++) {
+                let caesarResult = '';
+                for (let i = 0; i < input.length; i++) {
+                    let char = input[i];
+                    if (char.match(/[a-z]/)) {
+                        let code = char.charCodeAt(0) - 97;
+                        code = (code - shift + 26) % 26;
+                        char = String.fromCharCode(code + 97);
+                    } else if (char.match(/[A-Z]/)) {
+                        let code = char.charCodeAt(0) - 65;
+                        code = (code - shift + 26) % 26;
+                        char = String.fromCharCode(code + 65);
+                    }
+                    caesarResult += char;
+                }
+                if (caesarResult.includes('flag{')) {
+                    results.push(`Caesar (shift=${shift}): ${caesarResult}`);
+                }
+            }
+
+            addOutput(`🔍 Custom decode results:\n${results.join('\n')}`, 'info');
+        }
+
+        // Flag checker
+        function checkFlag() {
+            const input = document.getElementById('flagInput').value;
+            if (input === secretFlag) {
+                addOutput('🎉 CORRECT! You found the flag!', 'success');
+                revealSecret();
+            } else if (input.startsWith('flag{') && input.endsWith('}')) {
+                addOutput('❌ Wrong flag, but correct format. Keep trying!', 'warning');
+            } else {
+                addOutput('❌ Invalid flag format. Use flag{...}', 'error');
+            }
+        }
+
+        // Helper functions
+        function addOutput(message, type) {
+            const output = document.getElementById('output');
+            const div = document.createElement('div');
+            div.className = type;
+            div.textContent = message;
+            output.appendChild(div);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function revealSecret() {
+            const hiddenDiv = document.createElement('div');
+            hiddenDiv.style.position = 'fixed';
+            hiddenDiv.style.top = '50%';
+            hiddenDiv.style.left = '50%';
+            hiddenDiv.style.transform = 'translate(-50%, -50%)';
+            hiddenDiv.style.background = '#1a1a1a';
+            hiddenDiv.style.padding = '30px';
+            hiddenDiv.style.border = '3px solid #00ff00';
+            hiddenDiv.style.borderRadius = '15px';
+            hiddenDiv.style.zIndex = '9999';
+            hiddenDiv.style.textAlign = 'center';
+            hiddenDiv.innerHTML = `
+                <h2 style="color: #00ff00;">🎉 CRYPTO MASTER!</h2>
+                <p style="color: #00ffff;">You successfully decrypted all the messages!</p>
+                <p style="color: #00ff00; font-weight: bold;">Flag: ${secretFlag}</p>
+                <p style="color: #ffff00;">Submit this flag in the main interface.</p>
+                <button onclick="this.parentElement.remove()" style="margin-top: 20px;">Close</button>
+            `;
+            document.body.appendChild(hiddenDiv);
+        }
+
+        // Add debugging info
+        console.log('🔐 Crypto Challenge loaded');
+        console.log('💡 Try different decryption methods');
+        console.log('🔍 Look for patterns in the encrypted data');
+
+        // Create global functions for players to discover
+        window.cryptoUtils = {
+            base64Decode: decodeBase64,
+            caesarDecrypt: decryptCaesar,
+            xorDecrypt: decryptXOR,
+            checkFlag: checkFlag
+        };
+
+        // Add some hidden clues
+        window.hiddenClues = {
+            message: "The flag is hidden in plain sight",
+            hint: "Try all three decryption methods in order",
+            secret: "flag{crypto_master_2024}"
+        };
+    </script>
+</body>
+</html> 

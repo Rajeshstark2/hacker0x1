@@ -1,0 +1,32 @@
+{
+  "statsSection": {
+    "statsData": {
+      "students": 1,
+      "labs": 500,
+      "certificates": 8500,
+      "success": 94
+    },
+    "headerTitle": "Trusted by Thousands",
+    "headerSubtitle": "Join the fastest-growing cybersecurity community",
+    "ctaTitle": "Ready to Join the Elite?",
+    "ctaSubtitle": "Start your journey today and become part of the next generation of cybersecurity experts",
+    "ctaButton": "Begin Your Training"
+  },
+  "learningPaths": [
+    {
+      "title": "asdfgh",
+      "subtitle": "dfghsdfgh",
+      "description": "sdfg",
+      "icon": "Terminal",
+      "color": "from-green-500/20 to-emerald-500/20",
+      "borderColor": "border-green-500/30",
+      "duration": "12",
+      "labs": 22,
+      "difficulty": "12"
+    }
+  ],
+  "learningPathsHeaderTitle": "Choose Your Path",
+  "learningPathsHeaderSubtitle": "Select a learning path to begin your journey.",
+  "learningPathsCtaText": "Not sure which path to choose?",
+  "learningPathsCtaButton": "Take Assessment Quiz"
+}
