@@ -355,7 +355,7 @@ router.post('/create-order', auth, async (req, res) => {
         customer_phone: user.phone && user.phone.trim() ? user.phone : '9999999999',
       },
       order_meta: {
-        return_url: `${process.env.CASHFREE_RETURN_URL || 'http://localhost:8080/purchase-cubes/success'}?order_id={order_id}&amount=${amount}&packageName=${encodeURIComponent(packageName || '')}`,
+        return_url: `${process.env.CASHFREE_RETURN_URL || 'https://hacker0x1.netlify.app/purchase-cubes/success'}?order_id={order_id}&amount=${amount}&packageName=${encodeURIComponent(packageName || '')}`,
       },
       order_note: `Cube purchase${packageName ? ' - ' + packageName : ''}`,
     };
