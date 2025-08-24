@@ -11,7 +11,8 @@ router.get('/', async (req, res) => {
     const blogs = await Blog.find()
       .sort({ publishDate: -1 })
       .skip((page - 1) * limit)
-      .limit(limit);
+      .limit(limit)
+      .lean();
     res.json(blogs);
   } catch (err) {
     res.status(500).json({ error: 'Server error' });
