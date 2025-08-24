@@ -163,7 +163,14 @@ router.get('/', auth, async (req, res) => {
       return res.status(403).json({ message: 'Access denied. Admin only.' });
     }
     
-    const users = await User.find().select('-password').sort({ createdAt: -1 });
+     // Add pagination to prevent memory overload
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 20;
+    const users = await User.find()
+      .select('-password')
+      .sort({ createdAt: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit);
     res.json(users);
   } catch (err) {
     console.error('Error fetching users:', err);
