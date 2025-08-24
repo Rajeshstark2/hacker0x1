@@ -53,7 +53,8 @@ router.get('/course/:courseId', async (req, res) => {
       .populate('userId', 'name username profileImage')
       .sort({ createdAt: -1 })
       .limit(parseInt(limit))
-      .skip((parseInt(page) - 1) * parseInt(limit));
+       .skip((parseInt(page) - 1) * parseInt(limit))
+      .lean();
     
     const total = await Feedback.countDocuments({ courseId });
     
