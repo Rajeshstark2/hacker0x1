@@ -30,7 +30,7 @@ router.get('/user-cubes', auth, async (req, res) => {
 // Get user's cube balance
 router.get('/balance/:userId', async (req, res) => {
   try {
-    const user = await User.findById(req.params.userId).select('cubes');
+    const user = await User.findById(req.params.userId).select('cubes').lean();
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
     }
