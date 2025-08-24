@@ -26,7 +26,9 @@ router.get('/referral-leaderboard', async (req, res) => {
     const users = await User.find({ isActive: true })
       .select('name username referralCount cubes profileImage')
       .sort({ referralCount: -1 })
-      .limit(10);
+      .limit(10)
+      .lean();
+    
     
     res.json(users || []);
   } catch (err) {
