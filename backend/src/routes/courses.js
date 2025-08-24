@@ -47,7 +47,8 @@ router.get('/', async (req, res) => {
     
     const courses = await Course.find(query)
       .sort(sortOptions)
-      .limit(parseInt(req.query.limit) || 50);
+      .limit(parseInt(req.query.limit) || 50)
+      .lean();
     
     res.json(courses);
   } catch (err) {
@@ -60,7 +61,7 @@ router.get('/', async (req, res) => {
 router.get('/course-stats-detailed', auth, async (req, res) => {
   try {
     // Get all courses with their statistics
-    const courses = await Course.find().sort({ createdAt: -1 });
+    const courses = await Course.find().sort({ createdAt: -1 }).lean();
     
     const courseStats = await Promise.all(courses.map(async (course) => {
       const totalEnrollments = await UserProgress.distinct('userId', { courseId: course._id });
