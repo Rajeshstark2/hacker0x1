@@ -16,7 +16,8 @@ router.get('/user/:userId/course/:courseId', async (req, res) => {
     
     const progress = await UserProgress.find({ userId, courseId })
       .populate('moduleId', 'title type order')
-      .sort({ 'moduleId.order': 1 });
+      .sort({ 'moduleId.order': 1 })
+      .lean();
     
     res.json(progress);
   } catch (err) {
@@ -470,8 +471,8 @@ router.get('/user/:userId/xp-allocation', auth, async (req, res) => {
     // Fetch all user progress
     const progressDocs = await UserProgress.find({ userId })
       .populate('courseId', 'title xp')
-      .populate('moduleId', 'title');
-
+      .populate('moduleId', 'title')
+      .lean();
     // Defensive: filter out progress docs with missing courseId or moduleId
     const validProgressDocs = progressDocs.filter(doc => doc.courseId && doc.moduleId);
 
@@ -539,11 +540,11 @@ router.get('/course/:courseId', auth, async (req, res) => {
       return res.status(400).json({ message: 'User ID is required' });
     }
     // Find all progress docs for this user and course
-    const progressDocs = await UserProgress.find({ userId, courseId }).populate('moduleId', 'title type order');
+    const progressDocs = await UserProgress.find({ userId, courseId }).populate('moduleId', 'title type order').lean();
     // Get all modules for this course to calculate correct progress
-    const allModules = await Module.find({ courseId }).sort({ order: 1 });
+    const allModules = await Module.find({ courseId }).sort({ order: 1 }).lean();
     // Check if user is enrolled - check both unlockedCourses and progress records
-    const user = await User.findById(userId);
+    const user = await User.findById(userId).lean();
     const hasUnlockedCourse = user?.unlockedCourses?.some(id => id.toString() === courseId.toString());
     const hasProgressRecords = progressDocs.length > 0;
     const enrolled = hasUnlockedCourse || hasProgressRecords;
