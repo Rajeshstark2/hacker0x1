@@ -398,7 +398,6 @@ const AdminGifts = () => {
                       </div>
                     </td>
                 </tr>
-              ))}
                 ))}
               </tbody>
             </table>
