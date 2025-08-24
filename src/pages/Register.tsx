@@ -4,7 +4,19 @@ import { useAuth } from '@/context/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { Eye, EyeOff, Github, Chrome, Shield, Zap, Lock, User, Mail, Gift, Users } from 'lucide-react';
+import {
+  EyeIcon as Eye,
+  EyeSlashIcon as EyeOff,
+  ShieldCheckIcon as Shield,
+  BoltIcon as Zap,
+  LockClosedIcon as Lock,
+  UserIcon as User,
+  EnvelopeIcon as Mail,
+  GiftIcon as Gift,
+  UsersIcon as Users,
+  GlobeAltIcon as GoogleIcon,
+  CodeBracketIcon as Github
+} from '@heroicons/react/24/outline';
 import { isValidReferralCode } from '@/lib/referralCode';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
@@ -20,8 +32,7 @@ const Register = () => {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [registrationSuccess, setRegistrationSuccess] = useState(false);
-  const [registrationData, setRegistrationData] = useState<any>(null);
+
   const { register, registerWithGoogle, sendEmailVerification } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -127,12 +138,23 @@ const Register = () => {
       const userData = await register(formData.name, formData.name, formData.email, formData.password, formData.referralCode.trim());
       // Send email verification
       await sendEmailVerification();
-      setRegistrationSuccess(true);
-      setRegistrationData(userData);
-    toast({
-      title: "Matrix Access Granted",
+
+      toast({
+        title: "Matrix Access Granted",
         description: "Registration successful! Please check your email to verify your account before logging in.",
-    });
+      });
+
+      // Redirect to login page after successful registration
+      setTimeout(() => {
+        navigate('/login', {
+          state: {
+            message: 'Registration successful! Please check your email to verify your account before logging in.',
+            email: formData.email,
+            registrationData: userData
+          }
+        });
+      }, 2000); // Give user time to read the success message
+
     } catch (error) {
       console.error('Registration error:', error);
       toast({
@@ -141,41 +163,46 @@ const Register = () => {
         variant: "destructive",
       });
     } finally {
-    setLoading(false);
+      setLoading(false);
     }
   };
 
-  const handleResendVerification = async () => {
-    try {
-      await sendEmailVerification();
-      toast({
-        title: "Verification Email Sent",
-        description: "Please check your email and click the verification link.",
-      });
-    } catch (error: any) {
-      toast({
-        title: "Failed to Send Verification",
-        description: error.message || "Please try again later.",
-        variant: "destructive",
-      });
-    }
-  };
 
-  // Test function to check Firebase Auth
-  const testFirebaseAuth = async () => {
+
+  // Test function to check network connectivity
+  const testNetworkConnectivity = async () => {
     try {
-      console.log('Testing Firebase Auth...');
-      const testUser = await createUserWithEmailAndPassword(auth, 'test@example.com', 'password123');
-      console.log('Test user created:', testUser.user.uid);
+      console.log('Testing network connectivity...');
+
+      // Test 1: Basic internet connectivity
+      const response1 = await fetch('https://www.google.com/favicon.ico', {
+        method: 'HEAD',
+        mode: 'no-cors'
+      });
+      console.log('✅ Basic internet connectivity: OK');
+
+      // Test 2: Firebase Auth domain connectivity
+      const response2 = await fetch('https://identitytoolkit.googleapis.com/v1/projects', {
+        method: 'HEAD',
+        mode: 'no-cors'
+      });
+      console.log('✅ Firebase Auth domain connectivity: OK');
+
+      // Test 3: Our backend connectivity
+      const response3 = await fetch('/api/auth/test', {
+        method: 'GET'
+      });
+      console.log('✅ Backend connectivity: OK');
+
       toast({
-        title: "Firebase Auth Test",
-        description: "Firebase Auth is working!",
+        title: "Network Test Passed",
+        description: "All connectivity tests passed. You can try registration again.",
       });
     } catch (error: any) {
-      console.error('Firebase Auth test error:', error);
+      console.error('Network connectivity test error:', error);
       toast({
-        title: "Firebase Auth Test Failed",
-        description: error.message,
+        title: "Network Test Failed",
+        description: "Network connectivity issues detected. Please check your internet connection or try using a VPN.",
         variant: "destructive",
       });
     }
@@ -211,7 +238,7 @@ const Register = () => {
         <div className="text-center mb-8 animate-slide-up">
           <div className="inline-flex items-center gap-3 mb-4">
             <Shield className="w-10 h-10 text-primary animate-pulse" />
-            <h1 className="text-5xl font-bold text-primary font-mono tracking-wider">
+            <h1 className="text-5xl font-bold brand-text tracking-wider">
               HACKER<span className="text-secondary">0X1</span>
             </h1>
             <Users className="w-10 h-10 text-secondary animate-pulse" />
@@ -227,80 +254,11 @@ const Register = () => {
         </div>
         {/* Registration Form */}
         <div className="glass-card border border-primary/30 rounded-xl p-8 shadow-2xl backdrop-blur-xl animate-fade-in">
-          {registrationSuccess ? (
-            <div className="text-center space-y-6">
-              <div className="flex items-center justify-center gap-3 mb-4">
-                <Shield className="w-10 h-10 text-green-500" />
-                <h2 className="text-2xl font-bold text-green-500 font-mono">
-                  REGISTRATION SUCCESSFUL!
-                </h2>
-              </div>
-              <div className="space-y-4">
-                <p className="text-green-400 font-mono">
-                  Your hacker profile has been created successfully!
-                </p>
-                
-                {/* Rewards Section */}
-                {registrationData && (
-                  <div className="bg-gradient-to-r from-green-500/10 to-blue-500/10 p-4 rounded-lg border border-green-500/30">
-                    <h3 className="text-green-300 font-mono font-bold mb-3">🎁 REWARDS EARNED</h3>
-                    <div className="space-y-2 text-sm">
-                      <div className="flex justify-between items-center">
-                        <span className="text-green-300">Default Cubes:</span>
-                        <span className="text-green-200 font-bold">+{registrationData.totalCubes - (registrationData.referralReward || 0)}</span>
-                      </div>
-                      {registrationData.referralReward > 0 && (
-                        <div className="flex justify-between items-center">
-                          <span className="text-blue-300">Referral Bonus:</span>
-                          <span className="text-blue-200 font-bold">+{registrationData.referralReward}</span>
-                        </div>
-                      )}
-                      <div className="border-t border-green-500/30 pt-2 mt-2">
-                        <div className="flex justify-between items-center">
-                          <span className="text-yellow-300 font-bold">Total Cubes:</span>
-                          <span className="text-yellow-200 font-bold text-lg">+{registrationData.totalCubes}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-                
-                <div className="bg-black/20 p-4 rounded-lg border border-yellow-500/20">
-                  <p className="text-yellow-300 font-mono text-sm mb-2">
-                    Please check your email <span className="text-yellow-200 font-bold">{formData.email}</span> and click the verification link to activate your account.
-                  </p>
-                  <div className="text-yellow-400 text-xs space-y-1">
-                    <p>📧 <strong>Email not received?</strong></p>
-                    <ul className="list-disc list-inside ml-2 space-y-1">
-                      <li>Check your <strong>spam/junk folder</strong></li>
-                      <li>Add <strong>noreply@hacker0x1-7efbc.firebaseapp.com</strong> to your contacts</li>
-                      <li>Wait a few minutes and try again</li>
-                    </ul>
-                  </div>
-                </div>
-                <div className="space-y-3">
-                  <Button
-                    onClick={handleResendVerification}
-                    className="w-full bg-yellow-500 text-black font-mono hover:bg-yellow-600"
-                  >
-                    RESEND VERIFICATION EMAIL
-                  </Button>
-                  <Button
-                    onClick={() => navigate('/login')}
-                    variant="outline"
-                    className="w-full border-green-500 text-green-500 font-mono hover:bg-green-500 hover:text-black"
-                  >
-                    GO TO LOGIN
-                  </Button>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <>
+
           <div className="mb-6">
             <div className="flex items-center gap-3 mb-4">
               <Zap className="w-6 h-6 text-primary" />
-              <h2 className="text-2xl font-bold text-primary font-mono">
+              <h2 className="text-2xl font-bold section-header">
                 JOIN THE MATRIX
               </h2>
             </div>
@@ -447,7 +405,7 @@ const Register = () => {
                 className="border-secondary/50 text-secondary hover:bg-secondary/10 hover:border-secondary font-mono h-12 group"
                     disabled={loading}
               >
-                <Chrome className="w-5 h-5 mr-2 group-hover:animate-spin" />
+                <GoogleIcon className="w-5 h-5 mr-2 group-hover:animate-spin" />
                 GOOGLE
               </Button>
               <Button
@@ -469,8 +427,7 @@ const Register = () => {
               By joining, you agree to our <a href="#" className="text-accent hover:text-primary transition-colors">Terms of Service</a> and <a href="#" className="text-accent hover:text-primary transition-colors">Privacy Policy</a>
             </p>
           </div>
-            </>
-          )}
+
         </div>
         <div className="text-center mt-6 animate-fade-in" style={{ animationDelay: '0.5s' }}>
           <Link to="/" className="text-primary/70 hover:text-primary font-mono text-sm transition-colors flex items-center justify-center gap-2 group">

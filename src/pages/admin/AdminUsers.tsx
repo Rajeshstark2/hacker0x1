@@ -115,58 +115,68 @@ export default function AdminUsers() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-bold text-[#39ff14]">Users</h2>
-        <button onClick={() => openModal()} className="bg-[#39ff14] text-black px-4 py-2 rounded font-mono font-bold shadow hover:bg-[#00ffff] transition">Add New User</button>
+        <h2 className="text-2xl font-bold section-header">Users</h2>
+        <button onClick={() => openModal()} className="bg-cyber-green text-black px-4 py-2 rounded-lg font-mono font-bold shadow hover:bg-cyber-green/80 transition">Add New User</button>
       </div>
-      <div className="bg-[#232b39] rounded-lg shadow-lg p-4 border border-cyan-400">
+      <div className="bg-[#2C2C2C] rounded-xl shadow-lg p-4 border border-cyber-green/30">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4 gap-2">
-          <input value={search} onChange={e => setSearch(e.target.value)} className="bg-black border border-green-400 rounded px-3 py-2 text-white font-mono focus:outline-none focus:ring-2 focus:ring-[#39ff14]" placeholder="Search users..." />
-          <select value={filter} onChange={e => setFilter(e.target.value)} className="bg-black border border-cyan-400 rounded px-3 py-2 text-cyan-400 font-mono">
+          <input value={search} onChange={e => setSearch(e.target.value)} className="bg-[#1A1A1A] border border-cyber-green/50 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green" placeholder="Search users..." />
+          <select value={filter} onChange={e => setFilter(e.target.value)} className="bg-[#1A1A1A] border border-cyber-green/50 rounded-lg px-3 py-2 text-cyber-green font-mono">
             <option value="All">Role: All</option>
             <option value="student">Student</option>
             <option value="admin">Admin</option>
           </select>
-          <select value={sort} onChange={e => setSort(e.target.value)} className="bg-black border border-cyan-400 rounded px-3 py-2 text-cyan-400 font-mono">
+          <select value={sort} onChange={e => setSort(e.target.value)} className="bg-[#1A1A1A] border border-cyber-green/50 rounded-lg px-3 py-2 text-cyber-green font-mono">
             <option value="name">Sort: Name</option>
             <option value="role">Sort: Role</option>
           </select>
         </div>
         {loading ? (
-          <div className="text-cyan-400 font-mono">Loading...</div>
+          <div className="text-cyber-green font-mono py-8 text-center">Loading users...</div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="min-w-full font-mono text-white">
+          <div className="overflow-x-auto rounded-lg">
+            <div className="min-w-[700px]">
+              <table className="w-full font-mono text-white">
               <thead>
-                <tr className="bg-[#181f2a] text-[#39ff14]">
-                  <th className="px-4 py-2">Name</th>
-                  <th className="px-4 py-2">Username</th>
-                  <th className="px-4 py-2">Email</th>
-                  <th className="px-4 py-2">Role</th>
-                  <th className="px-4 py-2">Actions</th>
+                <tr className="bg-[#181f2a] text-cyber-green">
+                  <th className="px-4 py-3 text-left">Name</th>
+                  <th className="px-4 py-3 text-left">Username</th>
+                  <th className="px-4 py-3 text-left">Email</th>
+                  <th className="px-4 py-3 text-center">Role</th>
+                  <th className="px-4 py-3 text-center">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {filtered.map(user => (
-                  <tr key={user._id} className="hover:bg-[#181f2a]">
-                    <td className="px-4 py-2 flex items-center gap-2">
+                  <tr key={user._id} className="border-b border-[#2a3441] hover:bg-[#2a3441] transition-colors">
+                    <td className="px-4 py-3 flex items-center gap-2">
                       {user.profileImage && /[\u{1F300}-\u{1FAFF}]/u.test(user.profileImage) ? (
                         <span className="text-xl">{user.profileImage}</span>
                       ) : user.profileImage ? (
-                        <img src={user.profileImage} alt="profile" className="w-6 h-6 rounded-full border border-cyan-400" />
+                        <img src={user.profileImage} alt="profile" className="w-6 h-6 rounded-full border border-cyber-green" />
                       ) : null}
-                      {user.name}
+                      <span className="font-medium text-cyber-green">{user.name}</span>
                     </td>
-                    <td className="px-4 py-2">{user.username}</td>
-                    <td className="px-4 py-2">{user.email}</td>
-                    <td className="px-4 py-2">{user.role}</td>
-                    <td className="px-4 py-2 space-x-2">
-                      <button onClick={() => openModal(user)} className="text-cyan-400 hover:text-[#39ff14]">Edit</button>
-                      <button onClick={() => setConfirmDelete(user._id)} className="text-red-400 hover:text-red-600">Delete</button>
+                    <td className="px-4 py-3">{user.username}</td>
+                    <td className="px-4 py-3">{user.email}</td>
+                    <td className="px-4 py-3 text-center">
+                      <span className={`px-2 py-1 rounded-lg font-mono text-xs ${
+                        user.role === 'admin'
+                          ? 'bg-purple-500/20 text-purple-400'
+                          : 'bg-blue-500/20 text-blue-400'
+                      }`}>
+                        {user.role}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 text-center space-x-2">
+                      <button onClick={() => openModal(user)} className="text-cyber-green hover:text-cyber-green/80 font-mono">Edit</button>
+                      <button onClick={() => setConfirmDelete(user._id)} className="text-red-400 hover:text-red-300 font-mono">Delete</button>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         )}
         {error && <div className="text-red-400 mt-2 font-mono">{error}</div>}
@@ -183,7 +193,7 @@ export default function AdminUsers() {
       {modalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4">
           <form onSubmit={handleSubmit(onSubmit)} className="bg-[#232b39] border border-green-400 rounded-lg p-8 w-full max-w-lg shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <h3 className="text-xl font-bold text-[#39ff14] mb-4">{editId ? 'Edit User' : 'Add New User'}</h3>
+            <h3 className="text-xl font-bold section-header mb-4">{editId ? 'Edit User' : 'Add New User'}</h3>
             <label className="block text-green-400 mb-1">Name</label>
             <input {...register('name', { required: true })} className="w-full mb-3 px-3 py-2 rounded bg-black border border-green-400 text-white font-mono" />
             {errors.name && <div className="text-red-400 mb-2">Name is required</div>}

@@ -9,6 +9,15 @@ const { generateUniqueReferralCode, isValidReferralCode } = require('../utils/re
 const admin = require('../firebase');
 const router = express.Router();
 
+// Test endpoint for connectivity
+router.get('/test', (req, res) => {
+  res.json({
+    message: 'Backend connectivity test successful',
+    timestamp: new Date().toISOString(),
+    status: 'OK'
+  });
+});
+
 // Register new user
 router.post('/register', async (req, res) => {
   try {
@@ -79,43 +88,46 @@ router.post('/register', async (req, res) => {
     });
 
     // Process referral if provided
-    let referralReward = 0;
     if (referralCode) {
       const referrer = await User.findOne({ referralCode });
       if (referrer) {
         const config = await ReferralConfig.findOne();
         if (config) {
-          // Give additional signup reward to new user
-          referralReward = config.cubesForReferrer || 5;
-          user.cubes += referralReward;
+          // Increment referral count first
+          referrer.referralCount += 1;
 
           // Give referral reward to referrer
+          // First check for tier-based reward
           const referrerTier = await ReferralTier.findOne({
             referralsRequired: { $lte: referrer.referralCount }
           }).sort({ referralsRequired: -1 });
 
+          let referrerReward = 0;
           if (referrerTier) {
-            const referrerReward = referrerTier.cubesReward;
-            referrer.cubes += referrerReward;
-            referrer.referralCount += 1;
-            await referrer.save();
-
-            // Record referrer's transaction
-            const referrerTransaction = new CubeTransaction({
-              userId: referrer._id,
-              type: 'earn',
-              amount: referrerReward,
-              balanceBefore: referrer.cubes - referrerReward,
-              balanceAfter: referrer.cubes,
-              description: `Referral reward for ${user.username}`,
-              relatedItem: {
-                type: 'referral',
-                itemId: user._id,
-                itemName: user.username
-              }
-            });
-            await referrerTransaction.save();
+            referrerReward = referrerTier.cubesReward;
+          } else {
+            // Fallback to basic referral reward from config if no tier found
+            referrerReward = config.cubesForReferrer || 5;
           }
+
+          referrer.cubes += referrerReward;
+          await referrer.save();
+
+          // Record referrer's transaction
+          const referrerTransaction = new CubeTransaction({
+            userId: referrer._id,
+            type: 'earn',
+            amount: referrerReward,
+            balanceBefore: referrer.cubes - referrerReward,
+            balanceAfter: referrer.cubes,
+            description: `Referral reward for ${user.username}`,
+            relatedItem: {
+              type: 'referral',
+              itemId: user._id,
+              itemName: user.username
+            }
+          });
+          await referrerTransaction.save();
 
           // Set referrer for new user
           user.referrer = referrer._id;
@@ -124,24 +136,6 @@ router.post('/register', async (req, res) => {
     }
 
     await user.save();
-
-    // Record new user's signup reward transaction
-    if (referralReward > 0) {
-      const signupTransaction = new CubeTransaction({
-        userId: user._id,
-        type: 'earn',
-        amount: referralReward,
-        balanceBefore: defaultCubes,
-        balanceAfter: user.cubes,
-        description: 'Referral signup bonus',
-        relatedItem: {
-          type: 'referral',
-          itemId: user._id,
-          itemName: 'Account Creation'
-        }
-      });
-      await signupTransaction.save();
-    }
 
     // Record default cubes transaction
     const defaultTransaction = new CubeTransaction({
@@ -184,7 +178,6 @@ router.post('/register', async (req, res) => {
       message: 'User registered successfully',
       user: userResponse,
       token,
-      referralReward,
       totalCubes: user.cubes
     });
   } catch (err) {
@@ -230,10 +223,20 @@ router.post('/login', async (req, res) => {
       });
     }
 
-    // Find user by firebaseUid
-    const user = await User.findOne({ firebaseUid: uid });
+    // Find user by firebaseUid first, then fallback to email
+    let user = await User.findOne({ firebaseUid: uid });
     if (!user) {
-      return res.status(404).json({ message: 'User not found in MongoDB' });
+      console.log(`No user found with firebaseUid: ${uid}, trying email: ${email}`);
+      // Fallback: try to find user by email and update with firebaseUid
+      user = await User.findOne({ email: email });
+      if (user) {
+        console.log(`Found user by email, updating firebaseUid`);
+        user.firebaseUid = uid;
+        await user.save();
+      } else {
+        console.log(`No user found with email: ${email}`);
+        return res.status(404).json({ message: 'User not found in MongoDB. Please register first.' });
+      }
     }
     if (!user.isActive) {
       return res.status(401).json({ message: 'Account is deactivated' });

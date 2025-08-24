@@ -183,7 +183,7 @@ const CubeTransactionHistory: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="flex flex-col items-end mb-4">
-        <div className="font-mono text-green-400 text-lg flex items-center gap-2">
+        <div className="font-mono text-cyber-green text-lg flex items-center gap-2">
           Available Cubes:
           <CubesDisplay />
         </div>
@@ -196,7 +196,7 @@ const CubeTransactionHistory: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           className="grid grid-cols-1 md:grid-cols-4 gap-4"
         >
-          <Card className="bg-[#232b39] border-green-500/30">
+          <Card className="bg-[#2C2C2C] border-green-500/30">
             <CardContent className="p-4">
               <div className="flex items-center gap-2">
                 <Plus className="w-5 h-5 text-green-400" />
@@ -208,7 +208,7 @@ const CubeTransactionHistory: React.FC = () => {
             </CardContent>
           </Card>
 
-          <Card className="bg-[#232b39] border-red-500/30">
+          <Card className="bg-[#2C2C2C] border-red-500/30">
             <CardContent className="p-4">
               <div className="flex items-center gap-2">
                 <Minus className="w-5 h-5 text-red-400" />
@@ -220,7 +220,7 @@ const CubeTransactionHistory: React.FC = () => {
             </CardContent>
           </Card>
 
-          <Card className="bg-[#232b39] border-blue-500/30">
+          <Card className="bg-[#2C2C2C] border-blue-500/30">
             <CardContent className="p-4">
               <div className="flex items-center gap-2">
                 <TrendingUp className="w-5 h-5 text-blue-400" />
@@ -232,7 +232,7 @@ const CubeTransactionHistory: React.FC = () => {
             </CardContent>
           </Card>
 
-          <Card className="bg-[#232b39] border-cyan-500/30">
+          <Card className="bg-[#2C2C2C] border-cyan-500/30">
             <CardContent className="p-4">
               <div className="flex items-center gap-2">
                 <TrendingDown className="w-5 h-5 text-cyan-400" />
@@ -247,7 +247,7 @@ const CubeTransactionHistory: React.FC = () => {
       )}
 
       {/* Filters */}
-      <Card className="bg-[#232b39] border-primary/20">
+      <Card className="bg-[#2C2C2C] border-primary/20">
         <CardHeader>
           <CardTitle className="text-primary flex items-center gap-2">
             <Filter className="w-5 h-5" />
@@ -301,7 +301,7 @@ const CubeTransactionHistory: React.FC = () => {
       </Card>
 
       {/* Transaction List */}
-      <Card className="bg-[#232b39] border-primary/20">
+      <Card className="bg-[#2C2C2C] border-primary/20">
         <CardHeader>
           <CardTitle className="text-primary">Transaction History</CardTitle>
         </CardHeader>
@@ -317,7 +317,7 @@ const CubeTransactionHistory: React.FC = () => {
                   key={transaction._id}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  className="flex items-center justify-between p-4 bg-[#181f2a] rounded-lg border border-primary/10 hover:border-primary/30 transition-all"
+                  className="flex items-center justify-between p-4 bg-[#1A1A1A] rounded-lg border border-primary/10 hover:border-primary/30 transition-all"
                 >
                   <div className="flex items-center gap-4">
                     <div className="flex items-center gap-2">

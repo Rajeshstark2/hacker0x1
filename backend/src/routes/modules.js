@@ -195,7 +195,18 @@ router.get('/:moduleId/lessons/:lessonIndex/question', auth, async (req, res) =>
       return res.status(404).json({ message: 'Lesson not found' });
     }
     const lesson = module.lessons[lessonIndexNum];
-    res.json({ lesson });
+    // Shape question for frontend expectations
+    const question = (lesson && (lesson.questionText || lesson.correctAnswer || lesson.hint))
+      ? {
+          text: lesson.questionText,
+          answer: lesson.correctAnswer,
+          cubeReward: lesson.cubeReward || 0,
+          xpReward: lesson.xpReward || 0,
+          hint: lesson.hint || '',
+          explanation: lesson.explanation || ''
+        }
+      : null;
+    res.json({ question, lesson });
   } catch (err) {
     console.error('Error fetching lesson question:', err);
     res.status(500).json({ message: 'Server error while fetching lesson question' });
@@ -218,18 +229,104 @@ router.post('/:moduleId/lessons/:lessonIndex/answer', auth, async (req, res) => 
     const lesson = module.lessons[lessonIndexNum];
     // Use lesson.correctAnswer if present, otherwise null
     const correctAnswer = lesson.correctAnswer ?? null;
-    // Always compare by stripping HTML, trimming, and lowercasing
-    const correct = correctAnswer !== null ? String(correctAnswer).replace(/<[^>]+>/g, '').trim().toLowerCase() : null;
-    const user = answer !== undefined ? String(answer).replace(/<[^>]+>/g, '').trim().toLowerCase() : null;
+    // Always compare by stripping HTML, trimming, and lowercasing (string compare only)
+    const normalize = (val) => val === null || val === undefined ? null : String(val).replace(/<[^>]+>/g, '').trim().toLowerCase();
+    const correct = normalize(correctAnswer);
+    const user = normalize(answer);
     const isCorrect = correct !== null && user !== null && correct === user;
+
+    // If correct, credit user rewards (cubes/xp) with transactions
+    let cubesRewarded = 0;
+    let xpRewarded = 0;
+    if (isCorrect) {
+      const User = require('../models/User');
+      const CubeTransaction = require('../models/CubeTransaction');
+      const XpTransaction = require('../models/XpTransaction');
+      const user = await User.findById(req.user._id);
+      if (user) {
+        // Credit cubes
+        const cubeDelta = Number(lesson.cubeReward || 0);
+        if (cubeDelta > 0) {
+          const before = user.cubes || 0;
+          user.cubes = before + cubeDelta;
+          await user.save();
+          const tx = new CubeTransaction({
+            userId: user._id,
+            type: 'earn',
+            amount: cubeDelta,
+            balanceBefore: before,
+            balanceAfter: user.cubes,
+            description: `Lesson reward for module ${module.title || module._id}`,
+            relatedItem: { type: 'course', itemId: module.courseId, itemName: module.title || 'Module' }
+          });
+          await tx.save();
+          cubesRewarded = cubeDelta;
+        }
+        // Credit XP
+        const xpDelta = Number(lesson.xpReward || 0);
+        if (xpDelta > 0) {
+          const beforeXp = user.xp || 0;
+          user.xp = beforeXp + xpDelta;
+          await user.save();
+          const xpTx = new XpTransaction({
+            userId: user._id,
+            type: 'earn',
+            amount: xpDelta,
+            balanceBefore: beforeXp,
+            balanceAfter: user.xp,
+            description: `Lesson reward for module ${module.title || module._id}`,
+            relatedItem: { type: 'module', itemId: module._id, itemName: module.title || 'Module' }
+          });
+          await xpTx.save();
+          xpRewarded = xpDelta;
+        }
+      }
+    }
+
+    // Response aligned to frontend expectations
     res.json({
-      isCorrect,
-      correctAnswer,
+      correct: isCorrect,
+      rewardGiven: isCorrect && (cubesRewarded > 0 || xpRewarded > 0),
+      cubesRewarded,
+      xpRewarded,
       explanation: lesson.explanation || null
     });
   } catch (err) {
     console.error('Error submitting lesson answer:', err);
     res.status(500).json({ message: 'Server error while submitting lesson answer' });
+  }
+});
+
+// Add or update lesson-end question
+router.put('/:moduleId/lessons/:lessonIndex/question', auth, async (req, res) => {
+  try {
+    const { moduleId, lessonIndex } = req.params;
+    const { text, answer, cubeReward = 0, xpReward = 0, hint = '', explanation = '' } = req.body;
+
+    const module = await Module.findById(moduleId);
+    if (!module) return res.status(404).json({ message: 'Module not found' });
+
+    const lessonIndexNum = parseInt(lessonIndex);
+    if (lessonIndexNum < 0 || lessonIndexNum >= (module.lessons?.length || 0)) {
+      return res.status(404).json({ message: 'Lesson not found' });
+    }
+
+    const lesson = module.lessons[lessonIndexNum] || {};
+    lesson.questionText = text || '';
+    lesson.correctAnswer = answer ?? null;
+    lesson.cubeReward = Number(cubeReward) || 0;
+    lesson.xpReward = Number(xpReward) || 0;
+    lesson.hint = hint || '';
+    lesson.explanation = explanation || '';
+    module.lessons[lessonIndexNum] = lesson;
+    // Ensure Mongoose detects nested changes
+    module.markModified('lessons');
+    await module.save();
+
+    res.json({ message: 'Lesson question saved', lessonIndex: lessonIndexNum });
+  } catch (err) {
+    console.error('Error saving lesson question:', err);
+    res.status(500).json({ message: 'Server error while saving lesson question' });
   }
 });
 

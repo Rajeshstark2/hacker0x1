@@ -790,7 +790,10 @@ const CourseLearning = () => {
             </span>
           )}
         </div>
-        <div className="font-mono text-white text-base mb-2">{question.text}</div>
+        <div 
+          className="font-mono text-white text-base mb-2"
+          dangerouslySetInnerHTML={{ __html: question.text }}
+        />
         {question.hint && (
           <button
             className="text-xs text-yellow-400 underline mb-2"
@@ -800,7 +803,10 @@ const CourseLearning = () => {
           </button>
         )}
         {showHint && question.hint && (
-          <div className="text-sm text-yellow-300 bg-yellow-500/10 border border-yellow-500/30 rounded p-2 mb-2 font-mono">{question.hint}</div>
+          <div 
+            className="text-sm text-yellow-300 bg-yellow-500/10 border border-yellow-500/30 rounded p-2 mb-2 font-mono"
+            dangerouslySetInnerHTML={{ __html: question.hint }}
+          />
         )}
         <div className="flex gap-2 items-center mt-2">
           <input
@@ -957,7 +963,7 @@ const CourseLearning = () => {
               className="font-mono"
             >
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Courses
+              Back to Coursesr
             </Button>
             <div className="flex-1">
               <h1 className="text-3xl font-bold text-white drop-shadow-[0_0_8px_rgba(0,255,65,0.8)]">
@@ -1584,7 +1590,10 @@ const ExamComponent = ({
                         }}
                         className="text-primary"
                       />
-                      <span className="font-mono text-sm">{option}</span>
+                      <span 
+                        className="font-mono text-sm"
+                        dangerouslySetInnerHTML={{ __html: option }}
+                      />
                     </label>
                   ))}
                 </div>
@@ -1600,7 +1609,10 @@ const ExamComponent = ({
                 )}
                 {isLessonModuleExam && showHints[index] && (question as any).hint && (
                   <div className="mt-3 p-3 bg-yellow-500/10 border border-yellow-500/30 rounded-lg">
-                    <p className="text-sm text-yellow-400 font-mono">{(question as any).hint}</p>
+                    <div 
+                      className="text-sm text-yellow-400 font-mono"
+                      dangerouslySetInnerHTML={{ __html: (question as any).hint }}
+                    />
                   </div>
                 )}
               </div>
@@ -1637,7 +1649,10 @@ const ExamComponent = ({
                 </div>
                 {isLessonModuleExam && showHints[index] && (question as any).hint && (
                   <div className="mt-3 p-3 bg-yellow-500/10 border border-yellow-500/30 rounded-lg">
-                    <p className="text-sm text-yellow-400 font-mono">{(question as any).hint}</p>
+                    <div 
+                      className="text-sm text-yellow-400 font-mono"
+                      dangerouslySetInnerHTML={{ __html: (question as any).hint }}
+                    />
                   </div>
                 )}
               </div>
@@ -1653,7 +1668,7 @@ const ExamComponent = ({
                 <div className="grid grid-cols-2 gap-2 mb-4">
                   {question.options?.map((item: string, itemIndex: number) => (
                     <div key={itemIndex} className="bg-muted/20 border border-primary/20 rounded p-2 text-sm font-mono">
-                      {itemIndex}: {item}
+                      {itemIndex}: <span dangerouslySetInnerHTML={{ __html: item }} />
                     </div>
                   ))}
                 </div>
@@ -1681,7 +1696,10 @@ const ExamComponent = ({
                 </div>
                 {isLessonModuleExam && showHints[index] && (question as any).hint && (
                   <div className="mt-3 p-3 bg-yellow-500/10 border border-yellow-500/30 rounded-lg">
-                    <p className="text-sm text-yellow-400 font-mono">{(question as any).hint}</p>
+                    <div 
+                      className="text-sm text-yellow-400 font-mono"
+                      dangerouslySetInnerHTML={{ __html: (question as any).hint }}
+                    />
                   </div>
                 )}
               </div>
@@ -1719,7 +1737,10 @@ const ExamComponent = ({
                 </div>
                 {isLessonModuleExam && showHints[index] && (question as any).hint && (
                   <div className="mt-3 p-3 bg-yellow-500/10 border border-yellow-500/30 rounded-lg">
-                    <p className="text-sm text-yellow-400 font-mono">{(question as any).hint}</p>
+                    <div 
+                      className="text-sm text-yellow-400 font-mono"
+                      dangerouslySetInnerHTML={{ __html: (question as any).hint }}
+                    />
                   </div>
                 )}
               </div>
@@ -1751,7 +1772,10 @@ const ExamComponent = ({
                       }}
                       className="text-primary"
                     />
-                    <span className="font-mono text-sm">{option}</span>
+                                          <span 
+                        className="font-mono text-sm"
+                        dangerouslySetInnerHTML={{ __html: option }}
+                      />
                   </label>
                 ))}
               </div>
@@ -1768,7 +1792,7 @@ const ExamComponent = ({
               <div className="grid grid-cols-2 gap-2 mb-4">
                 {question.items?.map((item: string, itemIndex: number) => (
                   <div key={itemIndex} className="bg-muted/20 border border-primary/20 rounded p-2 text-sm font-mono">
-                    {itemIndex}: {item}
+                    {itemIndex}: <span dangerouslySetInnerHTML={{ __html: item }} />
                   </div>
                 ))}
               </div>
@@ -1792,7 +1816,10 @@ const ExamComponent = ({
           <div className="space-y-4">
             <div className="bg-muted/10 border border-primary/20 rounded-lg p-4">
               <h4 className="text-sm font-semibold text-primary mb-2">Command Task</h4>
-              <p className="text-xs text-muted-foreground mb-3">{question.instruction}</p>
+              <div 
+                className="text-xs text-muted-foreground mb-3"
+                dangerouslySetInnerHTML={{ __html: question.instruction }}
+              />
               <input
                 type="text"
                 value={answers[index] || ''}
@@ -1837,7 +1864,10 @@ const ExamComponent = ({
         <div className="flex items-center justify-between">
           <div>
             <CardTitle className="text-primary">{examData.title}</CardTitle>
-            <p className="text-muted-foreground font-mono mt-2">{examData.description}</p>
+            <div 
+              className="text-muted-foreground font-mono mt-2"
+              dangerouslySetInnerHTML={{ __html: examData.description }}
+            />
             {isLessonModuleExam && (
               <div className="flex items-center gap-2 mt-2">
                 <span className="text-xs text-yellow-400 font-mono">💡 Hints used: {hintUsage.filter(h => h > 0).length}</span>
@@ -1906,11 +1936,15 @@ const ExamComponent = ({
               
               <div className="bg-muted/20 border border-primary/20 rounded-lg p-6">
                 <div className="mb-4">
-                  <p className="text-lg mb-2">{examData.questions[currentQuestion].question}</p>
+                  <div 
+                    className="text-lg mb-2"
+                    dangerouslySetInnerHTML={{ __html: examData.questions[currentQuestion].question }}
+                  />
                   {(examData.questions[currentQuestion] as any).hint && (
-                    <p className="text-sm text-muted-foreground italic">
-                      💡 {(examData.questions[currentQuestion] as any).hint}
-                    </p>
+                    <div 
+                      className="text-sm text-muted-foreground italic"
+                      dangerouslySetInnerHTML={{ __html: `💡 ${(examData.questions[currentQuestion] as any).hint}` }}
+                    />
                   )}
                 </div>
                 {renderQuestion(examData.questions[currentQuestion], currentQuestion)}

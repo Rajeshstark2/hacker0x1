@@ -1,5 +1,5 @@
 import React from 'react';
-import { Lock } from 'lucide-react';
+import { LockClosedIcon as Lock } from '@heroicons/react/24/outline';
 
 // CubeIcon definition
 const CubeIcon = ({ className = '', size = 20 }) => (

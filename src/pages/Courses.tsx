@@ -1,5 +1,17 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Search, Filter, Star, Lock, Play, Heart, Clock, User, Award, Zap, BarChart3 } from 'lucide-react';
+import {
+  MagnifyingGlassIcon as Search,
+  FunnelIcon as Filter,
+  StarIcon as Star,
+  LockClosedIcon as Lock,
+  PlayIcon as Play,
+  HeartIcon as Heart,
+  ClockIcon as Clock,
+  UserIcon as User,
+  TrophyIcon as Award,
+  BoltIcon as Zap,
+  ChartBarIcon as BarChart3
+} from '@heroicons/react/24/outline';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -79,13 +91,13 @@ const Courses = () => {
   const CubeIcon = ({ className = "", size = 20 }) => (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
       <g filter="url(#glow)">
-        <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="#80FF00" strokeWidth="2" fill="#101c11"/>
-        <path d="M12 22V12" stroke="#80FF00" strokeWidth="2"/>
-        <path d="M21 7L12 12L3 7" stroke="#80FF00" strokeWidth="2"/>
+        <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="#94fc13" strokeWidth="2" fill="#2A2E33"/>
+        <path d="M12 22V12" stroke="#94fc13" strokeWidth="2"/>
+        <path d="M21 7L12 12L3 7" stroke="#94fc13" strokeWidth="2"/>
       </g>
       <defs>
         <filter id="glow" x="-10" y="-10" width="44" height="44" filterUnits="userSpaceOnUse">
-          <feDropShadow dx="0" dy="0" stdDeviation="2" floodColor="#80FF00"/>
+          <feDropShadow dx="0" dy="0" stdDeviation="2" floodColor="#94fc13"/>
         </filter>
       </defs>
     </svg>
@@ -376,10 +388,10 @@ const Courses = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background pt-20">
+      <div className="min-h-screen bg-background pt-20 section-transition">
         <div className="container mx-auto px-4 py-8">
           <div className="text-center">
-            <div className="text-2xl text-primary font-mono">Loading courses...</div>
+            <div className="text-2xl text-primary">Loading courses...</div>
           </div>
         </div>
       </div>
@@ -388,10 +400,10 @@ const Courses = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-background pt-20">
+      <div className="min-h-screen bg-background pt-20 section-transition">
         <div className="container mx-auto px-4 py-8">
           <div className="text-center">
-            <div className="text-xl text-red-400 font-mono">{error}</div>
+            <div className="text-xl text-red-400">{error}</div>
             <Button onClick={() => window.location.reload()} className="mt-4">
               Try Again
             </Button>
@@ -402,7 +414,7 @@ const Courses = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background pt-20">
+    <div className="min-h-screen bg-background pt-20 section-transition">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <motion.div 
@@ -410,8 +422,8 @@ const Courses = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">
-            <span className="text-white drop-shadow-[0_0_8px_rgba(0,255,65,0.8)]">Cyber Courses</span>
+          <h1 className="text-4xl md:text-6xl font-bold mb-4 section-header">
+            Cyber Courses
           </h1>
           <p className="text-xl text-muted-foreground font-mono">
             Master the art of ethical hacking through expert-led courses
@@ -423,15 +435,15 @@ const Courses = () => {
               transition={{ delay: 0.3 }}
               className="mt-6 flex justify-center"
             >
-              <div className="flex items-center gap-6 bg-gradient-to-r from-[#1a2230] to-[#162a2a] border border-[#80FF00]/30 rounded-2xl px-6 py-4 shadow-lg backdrop-blur-sm">
+              <div className="flex items-center gap-3 md:gap-6 bg-gradient-to-r from-[#2A2E33] to-[#1A1A1A] border border-[#94fc13]/30 rounded-2xl px-3 md:px-6 py-4 shadow-lg backdrop-blur-sm overflow-x-auto">
                 {/* User Cubes */}
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 md:gap-3 flex-shrink-0">
                   <div className="relative">
-                    <CubeIcon size={24} className="text-[#80FF00] drop-shadow-[0_0_8px_#80FF00]" />
-                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-[#80FF00] rounded-full animate-pulse"></div>
+                    <CubeIcon size={20} className="text-[#94fc13] md:w-6 md:h-6" />
+                    <div className="absolute -top-1 -right-1 w-2 h-2 md:w-3 md:h-3 bg-[#94fc13] rounded-full animate-pulse"></div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-[#80FF00] font-mono">
+                    <div className="text-lg md:text-2xl font-bold text-[#94fc13] font-mono">
                       {user.cubes || 0}
                     </div>
                     <div className="text-xs text-gray-400 font-mono uppercase tracking-wider">
@@ -439,20 +451,20 @@ const Courses = () => {
                     </div>
                   </div>
                 </div>
-                
+
                 {/* Separator */}
-                <div className="w-px h-8 bg-gradient-to-b from-transparent via-[#80FF00]/50 to-transparent"></div>
+                <div className="w-px h-6 md:h-8 bg-gradient-to-b from-transparent via-[#94fc13]/50 to-transparent flex-shrink-0"></div>
                 
                 {/* Unlocked Courses */}
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 md:gap-3 flex-shrink-0">
                   <div className="relative">
-                    <svg className="w-6 h-6 text-cyan-400 drop-shadow-[0_0_8px_#00FFFF]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 md:w-6 md:h-6 text-cyan-400 drop-shadow-[0_0_8px_#00FFFF]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-cyan-400 rounded-full animate-pulse"></div>
+                    <div className="absolute -top-1 -right-1 w-2 h-2 md:w-3 md:h-3 bg-cyan-400 rounded-full animate-pulse"></div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-cyan-400 font-mono">
+                    <div className="text-lg md:text-2xl font-bold text-cyan-400 font-mono">
                       {user.unlockedCourses?.length || 0}
                     </div>
                     <div className="text-xs text-gray-400 font-mono uppercase tracking-wider">
@@ -460,20 +472,20 @@ const Courses = () => {
                     </div>
                   </div>
                 </div>
-                
+
                 {/* Separator */}
-                <div className="w-px h-8 bg-gradient-to-b from-transparent via-[#80FF00]/50 to-transparent"></div>
+                <div className="w-px h-6 md:h-8 bg-gradient-to-b from-transparent via-[#94fc13]/50 to-transparent flex-shrink-0"></div>
                 
                 {/* User Level/Progress */}
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 md:gap-3 flex-shrink-0">
                   <div className="relative">
-                    <svg className="w-6 h-6 text-yellow-400 drop-shadow-[0_0_8px_#FFD700]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 md:w-6 md:h-6 text-yellow-400 drop-shadow-[0_0_8px_#FFD700]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
-                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></div>
+                    <div className="absolute -top-1 -right-1 w-2 h-2 md:w-3 md:h-3 bg-yellow-400 rounded-full animate-pulse"></div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-yellow-400 font-mono">
+                    <div className="text-lg md:text-2xl font-bold text-yellow-400 font-mono">
                       {user.xp || 0}
                     </div>
                     <div className="text-xs text-gray-400 font-mono uppercase tracking-wider">
@@ -481,20 +493,20 @@ const Courses = () => {
                     </div>
                   </div>
                 </div>
-                
+
                 {/* Separator */}
-                <div className="w-px h-8 bg-gradient-to-b from-transparent via-[#80FF00]/50 to-transparent"></div>
+                <div className="w-px h-6 md:h-8 bg-gradient-to-b from-transparent via-[#94fc13]/50 to-transparent flex-shrink-0"></div>
                 
                 {/* XP Obtained */}
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 md:gap-3 flex-shrink-0">
                   <div className="relative">
-                    <svg className="w-6 h-6 text-orange-400 drop-shadow-[0_0_8px_#FF8C00]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 md:w-6 md:h-6 text-orange-400 drop-shadow-[0_0_8px_#FF8C00]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                     </svg>
-                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-orange-400 rounded-full animate-pulse"></div>
+                    <div className="absolute -top-1 -right-1 w-2 h-2 md:w-3 md:h-3 bg-orange-400 rounded-full animate-pulse"></div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-orange-400 font-mono">
+                    <div className="text-lg md:text-2xl font-bold text-orange-400 font-mono">
                       {user.allocatedXp || 0}
                     </div>
                     <div className="text-xs text-gray-400 font-mono uppercase tracking-wider">
@@ -502,17 +514,17 @@ const Courses = () => {
                     </div>
                   </div>
                 </div>
-                
+
                 {/* Separator */}
-                <div className="w-px h-8 bg-gradient-to-b from-transparent via-[#80FF00]/50 to-transparent"></div>
+                <div className="w-px h-6 md:h-8 bg-gradient-to-b from-transparent via-[#94fc13]/50 to-transparent flex-shrink-0"></div>
                 
                 {/* XP Details Button */}
                 <button
                   onClick={() => setXpAllocationModalOpen(true)}
-                  className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30 rounded-lg hover:from-purple-500/30 hover:to-pink-500/30 transition-all duration-300 group"
+                  className="flex items-center gap-1 md:gap-2 px-2 md:px-4 py-2 bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30 rounded-lg hover:from-purple-500/30 hover:to-pink-500/30 transition-all duration-300 group flex-shrink-0"
                 >
-                  <BarChart3 className="h-5 w-5 text-purple-400 group-hover:text-purple-300" />
-                  <span className="text-purple-400 group-hover:text-purple-300 font-mono text-sm">
+                  <BarChart3 className="h-4 w-4 md:h-5 md:w-5 text-purple-400 group-hover:text-purple-300" />
+                  <span className="text-purple-400 group-hover:text-purple-300 font-mono text-xs md:text-sm">
                     XP Details
                   </span>
                 </button>
@@ -567,12 +579,16 @@ const Courses = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
               whileHover={{ y: -5, scale: 1.02 }}
-              className="group"
+              className="group cursor-pointer"
+              onClick={() => navigate(`/course/${course._id}`)}
             >
               <Card className="flex flex-col h-[500px] max-h-[500px] min-h-[500px] w-full bg-[#10151c] border border-[#232b39] rounded-2xl shadow-lg overflow-hidden relative">
                 {/* Favorite Heart */}
                 <button 
-                  onClick={() => toggleFavorite(course._id)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleFavorite(course._id);
+                  }}
                   className="absolute top-4 right-4 z-10 text-muted-foreground hover:text-red-500 transition-colors"
                 >
                   <Heart className={`h-6 w-6 ${favorites.includes(course._id) ? 'fill-red-500 text-red-500' : ''}`} />
@@ -619,7 +635,7 @@ const Courses = () => {
                     {course.tags.map((tag, tagIndex) => (
                       <span 
                         key={tagIndex}
-                        className="px-2 py-1 bg-[#1a2a1a] text-[#80FF00] text-xs font-mono rounded shadow"
+                        className="px-2 py-1 bg-[#2A2E33] text-[#94fc13] text-xs font-mono rounded shadow"
                       >
                         {tag}
                       </span>
@@ -651,14 +667,18 @@ const Courses = () => {
                     <div className="flex items-center gap-6 mt-auto">
                       <span className="flex items-center bg-[#1a2230] rounded-lg px-4 py-2 font-mono text-base text-white select-none">
                         Unlocks For
-                        <span className="flex items-center ml-2 px-2 py-1 rounded transition-transform hover:scale-110 hover:shadow-[0_0_8px_#80FF00] cursor-pointer">
+                        <span className="flex items-center ml-2 px-2 py-1 rounded transition-transform hover:scale-110 cursor-pointer">
                           <CubeIcon size={18} className="mr-1" />
-                          <span className="text-[#80FF00] font-bold">{course.cubeCost}</span>
+                          <span className="text-[#94fc13] font-bold">{course.cubeCost}</span>
                         </span>
                       </span>
                       <Button
-                        className="border border-[#80FF00] text-[#80FF00] bg-transparent font-mono font-bold px-8 py-2 rounded hover:bg-[#80FF00] hover:text-black transition flex items-center gap-2"
-                        onClick={() => { setSelectedCourse(course); setUnlockModalOpen(true); }}
+                        className="border border-[#94fc13] text-[#94fc13] bg-transparent font-mono font-bold px-8 py-2 rounded hover:bg-[#94fc13] hover:text-black transition flex items-center gap-2"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedCourse(course);
+                          setUnlockModalOpen(true);
+                        }}
                         disabled={user?.cubes < course.cubeCost}
                       >
                         <CubeIcon size={18} />
@@ -681,8 +701,11 @@ const Courses = () => {
                         <div className="px-4 py-2 text-green-400 font-mono text-sm rounded-lg">Completed</div>
                       ) : (
                         <Button 
-                          className="bg-[#80FF00] text-black font-mono font-bold px-8 py-2 rounded hover:brightness-110 hover:shadow-[0_0_8px_#80FF00] transition"
-                          onClick={() => handleStartCourse(course._id)}
+                          className="bg-[#94fc13] text-black font-mono font-bold px-8 py-2 rounded hover:brightness-110 transition"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleStartCourse(course._id);
+                          }}
                         >
                           Continue
                         </Button>
@@ -728,12 +751,12 @@ const Courses = () => {
       {showUnlockToast && (
         <div className="fixed inset-0 z-50 flex items-end justify-center pointer-events-none">
           <div className="mb-8 pointer-events-auto">
-            <div className="relative bg-white/10 backdrop-blur-lg border border-[#80FF00] rounded-xl shadow-lg px-6 py-4 flex items-center gap-4 min-w-[280px] max-w-xs animate-fade-in-up">
-              <svg className="h-8 w-8 text-[#80FF00] flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <div className="relative bg-white/10 backdrop-blur-lg border border-[#94fc13] rounded-xl shadow-lg px-6 py-4 flex items-center gap-4 min-w-[280px] max-w-xs animate-fade-in-up">
+              <svg className="h-8 w-8 text-[#94fc13] flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <div className="flex-1">
-                <div className="text-lg font-bold text-[#80FF00] font-mono leading-tight">Course Unlocked!</div>
+                <div className="text-lg font-bold text-[#94fc13] font-mono leading-tight">Course Unlocked!</div>
                 <div className="text-sm text-white font-mono">{unlockedCourseName}</div>
               </div>
               <button

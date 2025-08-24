@@ -1,4 +1,18 @@
-import { Shield, Terminal, Bug, Search } from 'lucide-react';
+import {
+  ShieldCheckIcon as Shield,
+  CommandLineIcon as Terminal,
+  BugAntIcon as Bug,
+  MagnifyingGlassIcon as Search
+} from '@heroicons/react/24/outline';
+import {
+  HTBCard,
+  HTBCardHeader,
+  HTBCardContent,
+  HTBCardFooter,
+  HTBCardTitle,
+  HTBCardDescription,
+  HTBCardButton,
+} from '@/components/ui/htb-card';
 
 const LearningPaths = () => {
   const paths = [
@@ -49,74 +63,76 @@ const LearningPaths = () => {
   ];
 
   return (
-    <section className="py-20 relative overflow-hidden">
+    <section className="py-12 sm:py-20 relative overflow-hidden">
       <div className="container mx-auto px-4">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">
-            <span className="text-white drop-shadow-[0_0_8px_rgba(0,255,65,0.8)]">Choose Your Path</span>
+        {/* Section Header - Mobile Optimized */}
+        <div className="text-center mb-8 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4 font-identity-primary">
+            <span className="text-cyber-green">Choose Your Path</span>
           </h2>
-          <p className="text-xl text-muted-foreground font-mono max-w-2xl mx-auto">
+          <p className="text-base sm:text-xl text-gray-400 font-mono max-w-2xl mx-auto px-4">
             AI-curated learning journeys designed for every skill level
           </p>
         </div>
 
-        {/* Learning Paths Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Learning Paths Grid - Mobile Optimized */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {paths.map((path, index) => (
-            <div
+            <HTBCard
               key={index}
-              className={`glass-card p-6 rounded-lg border ${path.borderColor} hover:border-primary/60 transition-all duration-500 group cursor-pointer`}
+              variant={index === 0 ? 'featured' : 'default'}
+              className="h-full"
             >
-              {/* Background Gradient */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${path.color} rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
-              
-              <div className="relative z-10">
+              <HTBCardHeader>
                 {/* Icon */}
                 <div className="mb-4">
-                  <path.icon className="h-12 w-12 text-primary group-hover:scale-110 transition-transform duration-300" />
+                  <path.icon className="h-10 w-10 sm:h-12 sm:w-12 text-cyber-green group-hover:scale-110 transition-transform duration-300" />
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xl font-bold text-foreground mb-2">{path.title}</h3>
-                <p className="text-primary font-mono text-sm mb-3">{path.subtitle}</p>
-                
+                <HTBCardTitle className="text-lg sm:text-xl">{path.title}</HTBCardTitle>
+                <p className="text-cyber-green/80 font-mono text-xs sm:text-sm mb-3">{path.subtitle}</p>
+              </HTBCardHeader>
+
+              <HTBCardContent>
                 {/* Description */}
-                <p className="text-muted-foreground text-sm mb-6 leading-relaxed">
+                <HTBCardDescription className="mb-4 sm:mb-6">
                   {path.description}
-                </p>
+                </HTBCardDescription>
 
                 {/* Stats */}
-                <div className="space-y-2 mb-6">
+                <div className="space-y-2 mb-4 sm:mb-6">
                   <div className="flex justify-between items-center">
-                    <span className="text-xs text-muted-foreground font-mono">Duration:</span>
-                    <span className="text-xs text-foreground font-mono">{path.duration}</span>
+                    <span className="text-xs text-gray-400 font-mono">Duration:</span>
+                    <span className="text-xs text-gray-200 font-mono">{path.duration}</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-xs text-muted-foreground font-mono">Labs:</span>
-                    <span className="text-xs text-foreground font-mono">{path.labs}</span>
+                    <span className="text-xs text-gray-400 font-mono">Labs:</span>
+                    <span className="text-xs text-gray-200 font-mono">{path.labs}</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-xs text-muted-foreground font-mono">Level:</span>
-                    <span className="text-xs text-primary font-mono">{path.difficulty}</span>
+                    <span className="text-xs text-gray-400 font-mono">Level:</span>
+                    <span className="text-xs text-cyber-green font-mono">{path.difficulty}</span>
                   </div>
                 </div>
+              </HTBCardContent>
 
+              <HTBCardFooter>
                 {/* CTA Button */}
-                <button className="w-full py-2 border border-primary text-primary rounded-md hover:bg-primary hover:text-background transition-all duration-300 font-mono text-sm group-hover:border-primary/80">
-                  Start Journey
-                </button>
-              </div>
-            </div>
+                <HTBCardButton variant="primary">
+                  Start Mission
+                </HTBCardButton>
+              </HTBCardFooter>
+            </HTBCard>
           ))}
         </div>
 
-        {/* Bottom CTA */}
-        <div className="text-center mt-12">
-          <p className="text-muted-foreground font-mono mb-4">
+        {/* Bottom CTA - Mobile Optimized */}
+        <div className="text-center mt-8 sm:mt-12 px-4">
+          <p className="text-gray-400 font-mono mb-4 text-sm sm:text-base">
             Not sure which path to choose?
           </p>
-          <button className="px-6 py-3 bg-secondary text-background rounded-lg hover:bg-secondary/90 transition-all duration-300 font-mono">
+          <button className="w-full sm:w-auto px-6 py-3 bg-cyber-green text-black rounded-lg hover:bg-cyber-green/80 transition-all duration-300 font-mono text-sm sm:text-base">
             Take Assessment Quiz
           </button>
         </div>

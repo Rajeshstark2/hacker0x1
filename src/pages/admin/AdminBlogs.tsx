@@ -97,52 +97,71 @@ export default function AdminBlogs() {
   };
 
   // Add a reusable input class for better visibility
-  const inputClass = "w-full px-4 py-2 rounded bg-black border border-cyan-400 text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyan-400 placeholder-gray-400 transition";
+  const inputClass = "w-full px-4 py-2 rounded-lg bg-[#1A1A1A] border border-cyber-green/50 text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green placeholder-gray-400 transition";
 
   return (
-    <div className="p-8">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold">Admin Blog Management</h1>
-        <Button onClick={openAdd}>Add Blog</Button>
-      </div>
-      {error && <div className="text-red-500 mb-4">{error}</div>}
-      {loading ? <div>Loading...</div> : (
-        <div className="overflow-x-auto">
-          <table className="min-w-full bg-card border">
-            <thead>
-              <tr>
-                <th className="p-2 border">Title</th>
-                <th className="p-2 border">Author</th>
-                <th className="p-2 border">Category</th>
-                <th className="p-2 border">Trending</th>
-                <th className="p-2 border">Publish Date</th>
-                <th className="p-2 border">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {blogs.map(blog => (
-                <tr key={blog._id}>
-                  <td className="p-2 border">{blog.title}</td>
-                  <td className="p-2 border">{blog.author}</td>
-                  <td className="p-2 border">{blog.category}</td>
-                  <td className="p-2 border">{blog.trending ? 'Yes' : 'No'}</td>
-                  <td className="p-2 border">{new Date(blog.publishDate).toLocaleDateString()}</td>
-                  <td className="p-2 border space-x-2">
-                    <Button size="sm" variant="outline" onClick={() => openEdit(blog)}>Edit</Button>
-                    <Button size="sm" variant="destructive" onClick={() => handleDelete(blog._id)}>Delete</Button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+    <div className="min-h-screen pt-20 px-4 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex justify-between items-center mb-6">
+          <h1 className="text-3xl font-bold text-cyber-green font-mono">📝 Blog Management</h1>
+          <Button onClick={openAdd} className="bg-cyber-green text-black hover:bg-cyber-green/80 font-mono">Add Blog</Button>
         </div>
-      )}
-      {/* Modal for Add/Edit */}
-      {modalOpen && (
-        <Dialog open={modalOpen} onOpenChange={closeModal}>
-          <div className="fixed inset-0 bg-black/40 z-40 flex items-center justify-center">
-            <form onSubmit={handleSubmit} className="bg-card p-8 rounded-lg shadow-lg w-full max-w-lg z-50">
-              <h2 className="text-xl font-bold mb-4">{editBlog ? 'Edit Blog' : 'Add Blog'}</h2>
+        {error && <div className="text-red-400 mb-4 font-mono bg-red-500/10 border border-red-500/30 rounded-lg p-3">{error}</div>}
+        {loading ? (
+          <div className="text-cyber-green font-mono py-8 text-center">Loading blogs...</div>
+        ) : (
+          <div className="bg-[#2C2C2C] rounded-xl shadow-lg p-4 border border-cyber-green/30">
+            <div className="overflow-x-auto rounded-lg">
+              <div className="min-w-[700px]">
+                <table className="w-full font-mono text-white">
+                <thead>
+                  <tr className="bg-[#181f2a] text-cyber-green">
+                    <th className="px-4 py-3 text-left">Title</th>
+                    <th className="px-4 py-3 text-left">Author</th>
+                    <th className="px-4 py-3 text-center">Category</th>
+                    <th className="px-4 py-3 text-center">Trending</th>
+                    <th className="px-4 py-3 text-center">Publish Date</th>
+                    <th className="px-4 py-3 text-center">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {blogs.map(blog => (
+                    <tr key={blog._id} className="border-b border-[#2a3441] hover:bg-[#2a3441] transition-colors">
+                      <td className="px-4 py-3 font-medium text-cyber-green">{blog.title}</td>
+                      <td className="px-4 py-3">{blog.author}</td>
+                      <td className="px-4 py-3 text-center">
+                        <span className="px-2 py-1 rounded-lg font-mono text-xs bg-blue-500/20 text-blue-400">
+                          {blog.category}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 text-center">
+                        <span className={`px-2 py-1 rounded-lg font-mono text-xs ${
+                          blog.trending
+                            ? 'bg-yellow-500/20 text-yellow-400'
+                            : 'bg-gray-500/20 text-gray-400'
+                        }`}>
+                          {blog.trending ? 'Yes' : 'No'}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 text-center">{new Date(blog.publishDate).toLocaleDateString()}</td>
+                      <td className="px-4 py-3 text-center space-x-2">
+                        <Button size="sm" variant="outline" onClick={() => openEdit(blog)} className="border-cyber-green text-cyber-green hover:bg-cyber-green/10 font-mono">Edit</Button>
+                        <Button size="sm" variant="destructive" onClick={() => handleDelete(blog._id)} className="bg-red-500/20 text-red-400 border-red-400 hover:bg-red-500/30 font-mono">Delete</Button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              </div>
+            </div>
+          </div>
+        )}
+        {/* Modal for Add/Edit */}
+        {modalOpen && (
+          <Dialog open={modalOpen} onOpenChange={closeModal}>
+            <div className="fixed inset-0 bg-black/80 z-40 flex items-center justify-center p-4">
+              <form onSubmit={handleSubmit} className="bg-[#2C2C2C] border border-cyber-green/50 rounded-xl p-8 shadow-lg w-full max-w-lg z-50 max-h-[90vh] overflow-y-auto">
+                <h2 className="text-xl font-bold mb-4 text-cyber-green font-mono">{editBlog ? 'Edit Blog' : 'Add Blog'}</h2>
               <div className="grid gap-3">
                 <input name="title" value={form.title} onChange={handleChange} placeholder="Title" className={inputClass} required />
                 <input name="summary" value={form.summary} onChange={handleChange} placeholder="Summary" className={inputClass} required />
@@ -160,15 +179,16 @@ export default function AdminBlogs() {
                   <input type="checkbox" name="trending" checked={form.trending} onChange={handleChange} /> Trending
                 </label>
               </div>
-              <div className="flex justify-end gap-2 mt-4">
-                <Button type="button" variant="outline" onClick={closeModal}>Cancel</Button>
-                <Button type="submit">{editBlog ? 'Update' : 'Add'}</Button>
-              </div>
-              {error && <div className="text-red-500 mt-2">{error}</div>}
-            </form>
-          </div>
-        </Dialog>
-      )}
+                <div className="flex justify-end gap-2 mt-4">
+                  <Button type="button" variant="outline" onClick={closeModal} className="border-gray-500 text-gray-400 hover:bg-gray-500/20 font-mono">Cancel</Button>
+                  <Button type="submit" className="bg-cyber-green text-black hover:bg-cyber-green/80 font-mono">{editBlog ? 'Update' : 'Add'}</Button>
+                </div>
+                {error && <div className="text-red-400 mt-2 font-mono bg-red-500/10 border border-red-500/30 rounded-lg p-3">{error}</div>}
+              </form>
+            </div>
+          </Dialog>
+        )}
+      </div>
     </div>
   );
 } 

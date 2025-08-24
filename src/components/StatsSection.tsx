@@ -9,12 +9,35 @@ const StatsSection = () => {
     success: 0
   });
 
-  const finalValues = {
-    students: 10000,
-    labs: 500,
-    certificates: 8500,
-    success: 94
-  };
+  const [finalValues, setFinalValues] = useState({
+    students: 7000,
+    labs: 350,
+    certificates: 5950,
+    success: 65
+  });
+
+  useEffect(() => {
+    // Fetch homepage statistics
+    const fetchStats = async () => {
+      try {
+        const response = await fetch('/api/homepage-stats');
+        if (response.ok) {
+          const data = await response.json();
+          setFinalValues({
+            students: data.activeStudents,
+            labs: data.handsOnLabs,
+            certificates: data.certificatesEarned,
+            success: data.statsSuccessRate
+          });
+        }
+      } catch (error) {
+        console.error('Error fetching homepage stats:', error);
+        // Keep default values if fetch fails
+      }
+    };
+
+    fetchStats();
+  }, []);
 
   useEffect(() => {
     const duration = 2000; // 2 seconds
@@ -33,7 +56,7 @@ const StatsSection = () => {
     setTimeout(() => clearInterval(timer), duration);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [finalValues]);
 
   const stats = [
     {
@@ -78,8 +101,8 @@ const StatsSection = () => {
       <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">
-            Trusted by <span className="text-primary neon-text">Thousands</span>
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 font-identity-primary">
+            Trusted by <span className="text-primary">Thousands</span>
           </h2>
           <p className="text-xl text-muted-foreground font-mono">
             Join the fastest-growing cybersecurity community
@@ -111,7 +134,7 @@ const StatsSection = () => {
         {/* Call to Action */}
         <div className="text-center mt-16">
           <div className="glass-card p-8 rounded-lg border border-primary/30 max-w-2xl mx-auto">
-            <h3 className="text-2xl font-bold text-foreground mb-4">
+            <h3 className="text-2xl font-bold text-foreground mb-4 section-header">
               Ready to Join the Elite?
             </h3>
             <p className="text-muted-foreground mb-6 font-mono">

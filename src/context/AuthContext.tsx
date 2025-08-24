@@ -92,9 +92,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setLoading(true);
     setError(null);
     try {
+      console.log('Starting login process for:', email);
       // Sign in with Firebase Auth
       const userCred = await signInWithEmailAndPassword(auth, email, password);
+      console.log('Firebase auth successful');
       const token = await userCred.user.getIdToken();
+      console.log('Got Firebase token');
+
       // Send token to backend
       const res = await fetch('/api/auth/login', {
         method: 'POST',
@@ -104,7 +108,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         },
         body: JSON.stringify({ email })
       });
+
+      console.log('Backend response status:', res.status);
       const data = await res.json();
+      console.log('Backend response data:', data);
+
       if (!res.ok) throw new Error(data.message || 'Login failed');
       // Ensure all required fields are included
       const userObj = { 
@@ -118,6 +126,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUser(userObj);
       localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(userObj));
+
+      // Navigate based on role
       if (data.user.role === 'admin') {
         navigate('/admin');
       } else {
@@ -143,6 +153,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       } else {
         setError(err.message || 'Login failed. Please try again.');
       }
+
+      // Clear any stored data on login failure
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      setToken(null);
+      setUser(null);
+
+      throw err;
     } finally {
       setLoading(false);
     }
@@ -153,25 +171,86 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setError(null);
     try {
       console.log('Starting registration for:', email);
-      // Create user in Firebase Auth
-      const userCred = await createUserWithEmailAndPassword(auth, email, password);
-      console.log('Firebase user created:', userCred.user.uid);
+      console.log('Firebase config check:', {
+        apiKey: !!auth.app.options.apiKey,
+        authDomain: auth.app.options.authDomain,
+        projectId: auth.app.options.projectId
+      });
+
+      // Create user in Firebase Auth with retry logic
+      let userCred;
+      let retryCount = 0;
+      const maxRetries = 3;
+
+      while (retryCount < maxRetries) {
+        try {
+          console.log(`Registration attempt ${retryCount + 1}/${maxRetries}`);
+          userCred = await createUserWithEmailAndPassword(auth, email, password);
+          console.log('Firebase user created:', userCred.user.uid);
+          break;
+        } catch (firebaseError: any) {
+          retryCount++;
+          console.error(`Firebase registration attempt ${retryCount} failed:`, firebaseError);
+
+          if (firebaseError.code === 'auth/network-request-failed' && retryCount < maxRetries) {
+            console.log(`Retrying in ${retryCount * 2} seconds...`);
+            await new Promise(resolve => setTimeout(resolve, retryCount * 2000));
+            continue;
+          }
+          throw firebaseError;
+        }
+      }
+
+      if (!userCred) {
+        throw new Error('Failed to create Firebase user after multiple attempts');
+      }
+
       const token = await userCred.user.getIdToken();
       console.log('Got Firebase token');
-      // Send token to backend
-      const res = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify({ fullName, username, email, referralCode })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'Registration failed');
+      // Send token to backend with retry logic
+      let backendResponse;
+      let backendRetryCount = 0;
+      const maxBackendRetries = 2;
+
+      while (backendRetryCount < maxBackendRetries) {
+        try {
+          console.log(`Backend registration attempt ${backendRetryCount + 1}/${maxBackendRetries}`);
+          const res = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ fullName, username, email, referralCode })
+          });
+
+          const data = await res.json();
+          if (!res.ok) {
+            console.error('Backend registration error:', data);
+            throw new Error(data.message || 'Registration failed');
+          }
+
+          backendResponse = data;
+          break;
+        } catch (backendError: any) {
+          backendRetryCount++;
+          console.error(`Backend registration attempt ${backendRetryCount} failed:`, backendError);
+
+          if (backendRetryCount < maxBackendRetries) {
+            console.log(`Retrying backend call in 2 seconds...`);
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            continue;
+          }
+          throw backendError;
+        }
+      }
+
+      if (!backendResponse) {
+        throw new Error('Failed to register with backend after multiple attempts');
+      }
       console.log('Backend registration successful');
       // Return registration data for frontend
-      return data;
+      return backendResponse;
     } catch (err: any) {
       console.error('Registration error details:', err);
       // Handle specific Firebase registration errors
@@ -183,6 +262,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setError('Password is too weak. Please use a stronger password (at least 6 characters).');
       } else if (err.code === 'auth/operation-not-allowed') {
         setError('Email/password accounts are not enabled. Please contact support.');
+      } else if (err.code === 'auth/network-request-failed') {
+        setError('Network connection failed. Please check your internet connection and try again. If the problem persists, try using a different network or VPN.');
+      } else if (err.code === 'auth/timeout') {
+        setError('Request timed out. Please check your internet connection and try again.');
+      } else if (err.code === 'auth/too-many-requests') {
+        setError('Too many failed attempts. Please wait a few minutes before trying again.');
       } else {
         setError(err.message || 'Registration failed. Please try again.');
       }
@@ -375,21 +460,46 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Helper for authenticated fetch
   const fetchWithAuth = useCallback(async (input: RequestInfo, init: RequestInit = {}) => {
-    if (!token) throw new Error('No access token');
-    
+    if (!token) {
+      console.error('No access token available');
+      throw new Error('No access token');
+    }
+
+    console.log('Making authenticated request to:', input);
+    console.log('Token exists:', !!token);
+    console.log('Token length:', token.length);
+
+    // Prepare headers - don't override Content-Type for FormData
+    const headers: Record<string, string> = {
+      'Authorization': `Bearer ${token}`
+    };
+
+    // Only add other headers if they exist and aren't Content-Type for FormData
+    if (init.headers) {
+      Object.entries(init.headers).forEach(([key, value]) => {
+        if (typeof value === 'string') {
+          // Don't override Content-Type for FormData uploads
+          if (key.toLowerCase() === 'content-type' && init.body instanceof FormData) {
+            return;
+          }
+          headers[key] = value;
+        }
+      });
+    }
+
     const response = await fetch(input, {
       ...init,
-      headers: {
-        ...(init.headers || {}),
-        'Authorization': `Bearer ${token}`
-      }
+      headers
     });
-    
+
+    console.log('Response status:', response.status);
+
     if (response.status === 401) {
+        console.error('Authentication failed, logging out');
         logout();
         throw new Error('Session expired, please login again');
     }
-    
+
     return response;
   }, [token, logout]);
 

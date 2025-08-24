@@ -7,6 +7,7 @@ const Course = require('../models/Course');
 const Module = require('../models/Module');
 const CubeTransaction = require('../models/CubeTransaction');
 const router = express.Router();
+const XpTransaction = require('../models/XpTransaction');
 
 // Get user progress for a specific course
 router.get('/user/:userId/course/:courseId', async (req, res) => {
@@ -284,6 +285,29 @@ router.post('/lesson/:moduleId/:lessonIndex', auth, async (req, res) => {
   }
 });
 
+// Get user's XP transaction history
+router.get('/xp-history/:userId', auth, async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const { page = 1, limit = 50 } = req.query;
+    if (req.user._id.toString() !== userId && req.user.role !== 'admin') {
+      return res.status(403).json({ message: 'Access denied' });
+    }
+    const transactions = await XpTransaction.find({ userId })
+      .sort({ timestamp: -1 })
+      .limit(parseInt(limit))
+      .skip((parseInt(page) - 1) * parseInt(limit));
+    const total = await XpTransaction.countDocuments({ userId });
+    res.json({
+      transactions,
+      pagination: { page: parseInt(page), limit: parseInt(limit), total, pages: Math.ceil(total / parseInt(limit)) }
+    });
+  } catch (err) {
+    console.error('Error fetching XP history:', err);
+    res.status(500).json({ message: 'Server error while fetching XP history' });
+  }
+});
+
 // Get exam progress
 router.get('/exam/:moduleId', auth, async (req, res) => {
   try {
@@ -516,6 +540,13 @@ router.get('/course/:courseId', auth, async (req, res) => {
     }
     // Find all progress docs for this user and course
     const progressDocs = await UserProgress.find({ userId, courseId }).populate('moduleId', 'title type order');
+    // Get all modules for this course to calculate correct progress
+    const allModules = await Module.find({ courseId }).sort({ order: 1 });
+    // Check if user is enrolled - check both unlockedCourses and progress records
+    const user = await User.findById(userId);
+    const hasUnlockedCourse = user?.unlockedCourses?.some(id => id.toString() === courseId.toString());
+    const hasProgressRecords = progressDocs.length > 0;
+    const enrolled = hasUnlockedCourse || hasProgressRecords;
     // Compose a single object with moduleProgress array
     const moduleProgress = progressDocs.map(doc => ({
       moduleId: doc.moduleId,
@@ -524,14 +555,29 @@ router.get('/course/:courseId', auth, async (req, res) => {
       lessonProgress: doc.lessonProgress || [],
       examResult: doc.examData || undefined
     }));
-    // Compose overall progress (simple example: percent of modules completed)
-    const overallProgress = moduleProgress.length > 0 ? Math.round((moduleProgress.filter(mp => mp.completed).length / moduleProgress.length) * 100) : 0;
+    // Calculate overall progress based on all modules, not just those with progress records
+    const totalModules = allModules.length;
+    const completedModules = progressDocs.filter(doc => doc.completed).length;
+    const overallProgress = totalModules > 0 ? Math.round((completedModules / totalModules) * 100) : 0;
     // Compose response object
     const response = {
       userId,
       courseId,
       moduleProgress,
       overallProgress,
+      completionPercentage: overallProgress, // Add this for frontend compatibility
+      completed: overallProgress === 100,
+      enrolled,
+      modules: allModules.map(module => {
+        const progress = progressDocs.find(p => p.moduleId._id.toString() === module._id.toString());
+        return {
+          _id: module._id,
+          title: module.title,
+          description: module.description,
+          completed: progress?.completed || false
+        };
+      }),
+      certificateAvailable: overallProgress === 100, // Certificate available when course is 100% complete
       // Add more fields as needed
     };
     res.json(response);

@@ -93,15 +93,39 @@ router.post('/referrals/send-invites', auth, async (req, res) => {
 
 router.get('/leaderboard', async (req, res) => {
   try {
+    const { by = 'xp', limit = 10 } = req.query;
+    const sortField = by === 'cubes' ? 'cubes' : 'xp';
     const users = await User.find({ isActive: true })
-      .select('name username cubes profileImage')
-      .sort({ cubes: -1 })
-      .limit(10);
-    
-    res.json(users);
+      .select(`name username ${sortField} profileImage`)
+      .sort({ [sortField]: -1 })
+      .limit(parseInt(limit));
+    res.json(users.map((u, idx) => ({
+      rank: idx + 1,
+      _id: u._id,
+      name: u.name,
+      username: u.username,
+      xp: u.xp || 0,
+      cubes: u.cubes || 0,
+      profileImage: u.profileImage || null
+    })));
   } catch (err) {
     console.error('Error fetching leaderboard:', err);
     res.status(500).json({ message: 'Server error while fetching leaderboard' });
+  }
+});
+
+// Get a user's global rank by XP
+router.get('/:id/rank', async (req, res) => {
+  try {
+    const user = await User.findById(req.params.id).select('xp');
+    if (!user) return res.status(404).json({ message: 'User not found' });
+    const userXp = user.xp || 0;
+    const higher = await User.countDocuments({ xp: { $gt: userXp } });
+    const totalUsers = await User.countDocuments();
+    res.json({ rank: higher + 1, totalUsers, xp: userXp });
+  } catch (err) {
+    console.error('Error fetching user rank:', err);
+    res.status(500).json({ message: 'Server error while fetching user rank' });
   }
 });
 
@@ -263,6 +287,49 @@ router.get('/check-username', async (req, res) => {
     res.json({ available: !exists });
   } catch (err) {
     res.status(500).json({ available: false, message: 'Server error' });
+  }
+});
+
+// Get current user's profile
+router.get('/me', auth, async (req, res) => {
+  try {
+    if (!req.user || !req.user._id) {
+      return res.status(401).json({ message: 'User not authenticated' });
+    }
+
+    // Generate referral code if user doesn't have one
+    if (!req.user.referralCode) {
+      const { generateUniqueReferralCode } = require('../utils/referralCode');
+      const referralCode = await generateUniqueReferralCode(
+        req.user.username,
+        async (code) => {
+          const existingUser = await User.findOne({ referralCode: code });
+          return !!existingUser;
+        }
+      );
+
+      // Update user with new referral code
+      await User.findByIdAndUpdate(req.user._id, { referralCode });
+      req.user.referralCode = referralCode;
+    }
+
+    // Get referral stats
+    const referralStats = {
+      totalReferrals: req.user.referralCount || 0,
+      successfulReferrals: req.user.referralCount || 0,
+      cubesEarned: 0, // This could be calculated from transactions
+      currentRank: 0
+    };
+
+    const userResponse = {
+      ...req.user.toObject(),
+      referralStats
+    };
+
+    res.json(userResponse);
+  } catch (err) {
+    console.error('Error fetching user profile:', err);
+    res.status(500).json({ message: 'Server error while fetching profile' });
   }
 });
 

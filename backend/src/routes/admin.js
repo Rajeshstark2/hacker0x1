@@ -11,8 +11,12 @@ const mongoose = require('mongoose');
 const router = express.Router();
 const Gift = require('../models/Gift');
 const CubeTransaction = require('../models/CubeTransaction');
+const AITutorSettings = require('../models/AITutorSettings');
+const AITutorUsage = require('../models/AITutorUsage');
+const HomepageStats = require('../models/HomepageStats');
 const multer = require('multer');
 const path = require('path');
+const fs = require('fs');
 
 // Multer storage config for certificate templates
 const storage = multer.diskStorage({
@@ -27,7 +31,6 @@ const storage = multer.diskStorage({
 const upload = multer({ storage: storage });
 
 // Ensure upload directory exists
-const fs = require('fs');
 const uploadDir = path.join(__dirname, '../../uploads/certificates');
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
@@ -513,7 +516,8 @@ router.post('/create-course', async (req, res) => {
       imageUrl,
       certificate,
       isNew,
-      isTrending
+      isTrending,
+      cubeCost
     } = req.body;
 
     // Validation
@@ -546,13 +550,26 @@ router.post('/create-course', async (req, res) => {
       }
     }
 
+    // Validate cubeCost if provided - convert to number first
+    let normalizedCubeCost = 0;
+    if (cubeCost !== undefined) {
+      console.log('Received cubeCost:', cubeCost, 'Type:', typeof cubeCost);
+      const parsedCubeCost = Number(cubeCost);
+      console.log('Parsed cubeCost:', parsedCubeCost, 'IsNaN:', isNaN(parsedCubeCost));
+      if (isNaN(parsedCubeCost) || parsedCubeCost < 0) {
+        return res.status(400).json({ message: 'cubeCost must be a non-negative number' });
+      }
+      normalizedCubeCost = parsedCubeCost;
+    }
+
     const courseData = {
       title: title.trim(),
       instructor: instructor.trim(),
       description: description.trim(),
       duration: duration.trim(),
       xp: Number(xp),
-      price,
+      // Ensure price aligns with cubeCost: any cubeCost > 0 implies Premium
+      price: normalizedCubeCost > 0 ? 'Premium' : price,
       level: level.trim(),
       type,
       tags: Array.isArray(tags) ? tags : (tags ? tags.split(',').map(t => t.trim()).filter(Boolean) : []),
@@ -560,9 +577,13 @@ router.post('/create-course', async (req, res) => {
       imageUrl: imageUrl || '',
       certificate: certificate || { enabled: false, minScore: 70 },
       isNew: Boolean(isNew),
-      isTrending: Boolean(isTrending)
+      isTrending: Boolean(isTrending),
+      cubeCost: normalizedCubeCost
     };
 
+    console.log('Course creation - Final courseData:', courseData);
+    console.log('Course creation - Certificate data:', courseData.certificate);
+    
     const course = new Course(courseData);
     const savedCourse = await course.save();
 
@@ -626,6 +647,29 @@ router.put('/update-course/:id', async (req, res) => {
       updateData.tags = updateData.tags.split(',').map(t => t.trim()).filter(Boolean);
     }
 
+    // Validate and convert cubeCost if provided
+    if (updateData.cubeCost !== undefined) {
+      console.log('Update - Received cubeCost:', updateData.cubeCost, 'Type:', typeof updateData.cubeCost);
+      const parsedCubeCost = Number(updateData.cubeCost);
+      console.log('Update - Parsed cubeCost:', parsedCubeCost, 'IsNaN:', isNaN(parsedCubeCost));
+      if (isNaN(parsedCubeCost) || parsedCubeCost < 0) {
+        return res.status(400).json({ message: 'cubeCost must be a non-negative number' });
+      }
+      updateData.cubeCost = parsedCubeCost;
+    }
+
+    // Validate and convert XP if provided
+    if (updateData.xp !== undefined) {
+      const parsedXp = Number(updateData.xp);
+      if (isNaN(parsedXp) || parsedXp < 0) {
+        return res.status(400).json({ message: 'XP must be a positive number' });
+      }
+      updateData.xp = parsedXp;
+    }
+
+    console.log('Course update - Final updateData:', updateData);
+    console.log('Course update - Certificate data:', updateData.certificate);
+    
     const updatedCourse = await Course.findByIdAndUpdate(
       courseId, 
       updateData, 
@@ -1145,4 +1189,331 @@ router.post('/courses/:id/certificate-template', upload.single('certificate'), a
   }
 });
 
-module.exports = router; 
+// Upload certificate template (admin only)
+router.post('/upload-certificate-template', upload.single('template'), async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ message: 'No template file provided' });
+    }
+
+    // Validate file type
+    if (req.file.mimetype !== 'application/pdf') {
+      return res.status(400).json({ message: 'Only PDF files are allowed' });
+    }
+
+    // Validate file size (max 10MB)
+    if (req.file.size > 10 * 1024 * 1024) {
+      return res.status(400).json({ message: 'File size must be less than 10MB' });
+    }
+
+    const courseId = req.body.courseId;
+    
+    // File is already saved by multer disk storage
+    // Generate public URL for the saved file
+    const templatePath = `/uploads/certificates/${req.file.filename}`;
+    
+    console.log('Template upload - File saved:', req.file.filename);
+    console.log('Template upload - Generated path:', templatePath);
+    
+    res.status(200).json({
+      message: 'Certificate template uploaded successfully',
+      templatePath,
+      fileName: req.file.filename
+    });
+  } catch (error) {
+    console.error('Error uploading certificate template:', error);
+    res.status(500).json({ message: 'Server error while uploading template' });
+  }
+});
+
+// AI Tutor Settings Management
+
+// Get AI tutor settings
+router.get('/ai-tutor-settings', async (req, res) => {
+  try {
+    let settings = await AITutorSettings.findOne();
+    if (!settings) {
+      settings = new AITutorSettings();
+      await settings.save();
+    }
+    res.json(settings);
+  } catch (err) {
+    console.error('Error fetching AI tutor settings:', err);
+    res.status(500).json({ message: 'Server error while fetching AI tutor settings' });
+  }
+});
+
+// Update AI tutor settings
+router.put('/ai-tutor-settings', async (req, res) => {
+  try {
+    const { freeQueriesPerDay, queriesPerCube, isEnabled } = req.body;
+
+    // Validation
+    if (freeQueriesPerDay !== undefined && freeQueriesPerDay < 0) {
+      return res.status(400).json({ message: 'Free queries per day must be non-negative' });
+    }
+    if (queriesPerCube !== undefined && queriesPerCube < 1) {
+      return res.status(400).json({ message: 'Queries per cube must be at least 1' });
+    }
+
+    let settings = await AITutorSettings.findOne();
+    if (!settings) {
+      settings = new AITutorSettings();
+    }
+
+    if (freeQueriesPerDay !== undefined) settings.freeQueriesPerDay = freeQueriesPerDay;
+    if (queriesPerCube !== undefined) settings.queriesPerCube = queriesPerCube;
+    if (isEnabled !== undefined) settings.isEnabled = isEnabled;
+
+    await settings.save();
+
+    res.json({ message: 'AI tutor settings updated successfully', settings });
+  } catch (err) {
+    console.error('Error updating AI tutor settings:', err);
+    res.status(500).json({ message: 'Server error while updating AI tutor settings' });
+  }
+});
+
+// Get AI tutor usage statistics
+router.get('/ai-tutor-stats', async (req, res) => {
+  try {
+    const { from, to } = req.query;
+
+    // Build date filter
+    let dateFilter = {};
+    if (from || to) {
+      if (from) dateFilter.$gte = from;
+      if (to) dateFilter.$lte = to;
+    }
+
+    const matchStage = dateFilter.length ? { date: dateFilter } : {};
+
+    // Get usage statistics
+    const totalUsage = await AITutorUsage.aggregate([
+      { $match: matchStage },
+      {
+        $group: {
+          _id: null,
+          totalFreeQueries: { $sum: '$freeQueriesUsed' },
+          totalPaidQueries: { $sum: '$paidQueriesUsed' },
+          totalCubesSpent: { $sum: '$totalCubesSpent' },
+          uniqueUsers: { $addToSet: '$userId' }
+        }
+      }
+    ]);
+
+    // Get daily breakdown
+    const dailyUsage = await AITutorUsage.aggregate([
+      { $match: matchStage },
+      {
+        $group: {
+          _id: '$date',
+          freeQueries: { $sum: '$freeQueriesUsed' },
+          paidQueries: { $sum: '$paidQueriesUsed' },
+          cubesSpent: { $sum: '$totalCubesSpent' },
+          users: { $addToSet: '$userId' }
+        }
+      },
+      { $sort: { _id: -1 } }
+    ]);
+
+    // Get top users
+    const topUsers = await AITutorUsage.aggregate([
+      { $match: matchStage },
+      {
+        $group: {
+          _id: '$userId',
+          totalQueries: { $sum: { $add: ['$freeQueriesUsed', '$paidQueriesUsed'] } },
+          cubesSpent: { $sum: '$totalCubesSpent' }
+        }
+      },
+      {
+        $lookup: {
+          from: 'users',
+          localField: '_id',
+          foreignField: '_id',
+          as: 'user'
+        }
+      },
+      { $unwind: '$user' },
+      { $sort: { totalQueries: -1 } },
+      { $limit: 10 }
+    ]);
+
+    const stats = totalUsage[0] || {
+      totalFreeQueries: 0,
+      totalPaidQueries: 0,
+      totalCubesSpent: 0,
+      uniqueUsers: []
+    };
+
+    res.json({
+      totalFreeQueries: stats.totalFreeQueries,
+      totalPaidQueries: stats.totalPaidQueries,
+      totalQueries: stats.totalFreeQueries + stats.totalPaidQueries,
+      totalCubesSpent: stats.totalCubesSpent,
+      uniqueUsers: stats.uniqueUsers.length,
+      dailyUsage,
+      topUsers
+    });
+  } catch (err) {
+    console.error('Error fetching AI tutor stats:', err);
+    res.status(500).json({ message: 'Server error while fetching AI tutor stats' });
+  }
+});
+
+// Homepage Statistics Management
+
+// Get homepage statistics
+router.get('/homepage-stats', async (req, res) => {
+  try {
+    let stats = await HomepageStats.findOne();
+    if (!stats) {
+      stats = new HomepageStats();
+      await stats.save();
+    }
+    res.json(stats);
+  } catch (err) {
+    console.error('Error fetching homepage stats:', err);
+    res.status(500).json({ message: 'Server error while fetching homepage stats' });
+  }
+});
+
+// Update homepage statistics
+router.put('/homepage-stats', async (req, res) => {
+  try {
+    const {
+      activeHackers,
+      labEnvironments,
+      ctfChallenges,
+      heroSuccessRate,
+      activeStudents,
+      handsOnLabs,
+      certificatesEarned,
+      statsSuccessRate,
+      isEnabled
+    } = req.body;
+
+    // Validation
+    const numericFields = {
+      activeHackers,
+      labEnvironments,
+      ctfChallenges,
+      heroSuccessRate,
+      activeStudents,
+      handsOnLabs,
+      certificatesEarned,
+      statsSuccessRate
+    };
+
+    for (const [field, value] of Object.entries(numericFields)) {
+      if (value !== undefined && (typeof value !== 'number' || value < 0)) {
+        return res.status(400).json({ message: `${field} must be a non-negative number` });
+      }
+    }
+
+    let stats = await HomepageStats.findOne();
+    if (!stats) {
+      stats = new HomepageStats();
+    }
+
+    // Update fields if provided
+    if (activeHackers !== undefined) stats.activeHackers = activeHackers;
+    if (labEnvironments !== undefined) stats.labEnvironments = labEnvironments;
+    if (ctfChallenges !== undefined) stats.ctfChallenges = ctfChallenges;
+    if (heroSuccessRate !== undefined) stats.heroSuccessRate = heroSuccessRate;
+    if (activeStudents !== undefined) stats.activeStudents = activeStudents;
+    if (handsOnLabs !== undefined) stats.handsOnLabs = handsOnLabs;
+    if (certificatesEarned !== undefined) stats.certificatesEarned = certificatesEarned;
+    if (statsSuccessRate !== undefined) stats.statsSuccessRate = statsSuccessRate;
+    if (isEnabled !== undefined) stats.isEnabled = isEnabled;
+
+    await stats.save();
+
+    res.json({ message: 'Homepage statistics updated successfully', stats });
+  } catch (err) {
+    console.error('Error updating homepage stats:', err);
+    res.status(500).json({ message: 'Server error while updating homepage stats' });
+  }
+});
+
+// Fix fractional cubes endpoint
+router.post('/fix-fractional-cubes', async (req, res) => {
+  try {
+    // Find all users with fractional cubes
+    const users = await User.find({});
+
+    let fixedCount = 0;
+    const bulkOps = [];
+    const fixedUsers = [];
+
+    for (const user of users) {
+      if (user.cubes % 1 !== 0) { // Has fractional part
+        const originalCubes = user.cubes;
+        const roundedCubes = Math.ceil(user.cubes); // Round UP to benefit users
+
+        bulkOps.push({
+          updateOne: {
+            filter: { _id: user._id },
+            update: { cubes: roundedCubes }
+          }
+        });
+
+        fixedUsers.push({
+          username: user.username || user.email,
+          originalCubes,
+          roundedCubes
+        });
+
+        fixedCount++;
+      }
+    }
+
+    if (bulkOps.length > 0) {
+      await User.bulkWrite(bulkOps);
+
+      res.json({
+        message: `Successfully fixed ${fixedCount} user accounts with fractional cubes`,
+        fixedCount,
+        fixedUsers
+      });
+    } else {
+      res.json({
+        message: 'No users with fractional cubes found. All cube balances are already whole numbers.',
+        fixedCount: 0,
+        fixedUsers: []
+      });
+    }
+
+  } catch (err) {
+    console.error('Error fixing fractional cubes:', err);
+    res.status(500).json({ message: 'Server error while fixing fractional cubes' });
+  }
+});
+
+// List existing certificate templates (admin only)
+router.get('/certificate-templates', async (req, res) => {
+  try {
+    const dir = path.join(__dirname, '../../uploads/certificates');
+    if (!fs.existsSync(dir)) {
+      return res.json([]);
+    }
+    const files = fs.readdirSync(dir).filter(name => name.toLowerCase().endsWith('.pdf'));
+    const items = files.map((name) => {
+      const fullPath = path.join(dir, name);
+      const stats = fs.statSync(fullPath);
+      return {
+        fileName: name,
+        templatePath: `/uploads/certificates/${name}`,
+        size: stats.size,
+        uploadedAt: stats.mtime
+      };
+    }).sort((a, b) => new Date(b.uploadedAt) - new Date(a.uploadedAt));
+    res.json(items);
+  } catch (error) {
+    console.error('Error listing certificate templates:', error);
+    res.status(500).json({ message: 'Server error while listing templates' });
+  }
+});
+
+module.exports = router;

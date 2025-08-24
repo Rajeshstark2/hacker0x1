@@ -1,6 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Zap, Award, Calendar, TrendingUp, BarChart3 } from 'lucide-react';
+import {
+  XMarkIcon as X,
+  BoltIcon as Zap,
+  TrophyIcon as Award,
+  CalendarIcon as Calendar,
+  ArrowTrendingUpIcon as TrendingUp,
+  ChartBarIcon as BarChart3
+} from '@heroicons/react/24/outline';
 import { useAuth } from '@/context/AuthContext';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 

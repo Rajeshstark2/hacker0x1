@@ -30,7 +30,7 @@ const CubeTransactionSchema = new mongoose.Schema({
   relatedItem: {
     type: {
       type: String,
-      enum: ['course', 'lab', 'game', 'ai_tutor', 'hint', 'certificate', 'bonus', 'purchase', 'signup', 'referral']
+      enum: ['course', 'lab', 'game', 'ai_tutor', 'hint', 'certificate', 'bonus', 'purchase', 'signup', 'referral', 'gift']
     },
     itemId: mongoose.Schema.Types.ObjectId,
     itemName: String

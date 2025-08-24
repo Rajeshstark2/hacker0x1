@@ -1,10 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { 
-  Plus, Edit, Trash2, Eye, Search, Filter, 
-  Trophy, Zap, Clock, Users, Tag, FileText,
-  Save, X, AlertCircle, CheckCircle, Play
-} from 'lucide-react';
+import {
+  PlusIcon as Plus,
+  PencilIcon as Edit,
+  TrashIcon as Trash2,
+  EyeIcon as Eye,
+  MagnifyingGlassIcon as Search,
+  FunnelIcon as Filter,
+  TrophyIcon as Trophy,
+  BoltIcon as Zap,
+  ClockIcon as Clock,
+  UsersIcon as Users,
+  TagIcon as Tag,
+  DocumentTextIcon as FileText,
+  CheckIcon as Save,
+  XMarkIcon as X,
+  ExclamationTriangleIcon as AlertCircle,
+  CheckCircleIcon as CheckCircle,
+  PlayIcon as Play
+} from '@heroicons/react/24/outline';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -207,12 +221,12 @@ const AdminGames = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#181f2a] pt-20 px-4 lg:px-8">
+    <div className="min-h-screen pt-20 px-4 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-8 gap-4">
           <div>
-            <h1 className="text-3xl lg:text-4xl font-bold text-green-400 mb-2">
+            <h1 className="text-3xl lg:text-4xl font-bold section-header mb-2">
               🎮 Games Management
             </h1>
             <p className="text-gray-400 font-mono">
@@ -225,7 +239,7 @@ const AdminGames = () => {
               resetForm();
               setShowModal(true);
             }}
-            className="bg-green-500 hover:bg-green-600 text-black font-bold px-6 py-3"
+            className="bg-cyber-green hover:bg-cyber-green/80 text-black font-bold px-6 py-3"
           >
             <Plus className="w-5 h-5 mr-2" />
             Add New Game
@@ -233,11 +247,11 @@ const AdminGames = () => {
         </div>
 
         {/* Filters */}
-        <Card className="glass-card border-green-400/30 mb-6">
+        <Card className="bg-[#2C2C2C] border-cyber-green/30 mb-6">
           <CardContent className="p-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
               <div>
-                <label className="text-green-400 text-sm font-mono mb-2 block">Search</label>
+                <label className="text-cyber-green text-sm font-mono mb-2 block">Search</label>
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                   <input
@@ -245,17 +259,17 @@ const AdminGames = () => {
                     placeholder="Search games..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2 bg-black border border-green-400 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
+                    className="w-full pl-10 pr-4 py-2 bg-[#1A1A1A] border border-cyber-green/50 rounded-lg text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                   />
                 </div>
               </div>
               
     <div>
-                <label className="text-green-400 text-sm font-mono mb-2 block">Difficulty</label>
+                <label className="text-cyber-green text-sm font-mono mb-2 block">Difficulty</label>
                 <select
                   value={filterDifficulty}
                   onChange={(e) => setFilterDifficulty(e.target.value)}
-                  className="w-full px-4 py-2 bg-black border border-green-400 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
+                  className="w-full px-4 py-2 bg-[#1A1A1A] border border-cyber-green/50 rounded-lg text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                 >
                   <option value="">All Difficulties</option>
                   {difficulties.map(diff => (
@@ -265,11 +279,11 @@ const AdminGames = () => {
       </div>
               
               <div>
-                <label className="text-green-400 text-sm font-mono mb-2 block">Category</label>
+                <label className="text-cyber-green text-sm font-mono mb-2 block">Category</label>
                 <select
                   value={filterCategory}
                   onChange={(e) => setFilterCategory(e.target.value)}
-                  className="w-full px-4 py-2 bg-black border border-green-400 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
+                  className="w-full px-4 py-2 bg-[#1A1A1A] border border-cyber-green/50 rounded-lg text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                 >
                   <option value="">All Categories</option>
                   {categories.map(cat => (
@@ -279,11 +293,11 @@ const AdminGames = () => {
               </div>
               
               <div>
-                <label className="text-green-400 text-sm font-mono mb-2 block">Status</label>
+                <label className="text-cyber-green text-sm font-mono mb-2 block">Status</label>
                 <select
                   value={filterStatus}
                   onChange={(e) => setFilterStatus(e.target.value)}
-                  className="w-full px-4 py-2 bg-black border border-green-400 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
+                  className="w-full px-4 py-2 bg-[#1A1A1A] border border-cyber-green/50 rounded-lg text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                 >
                   <option value="">All Status</option>
                   <option value="active">Active</option>
@@ -300,7 +314,7 @@ const AdminGames = () => {
                     setFilterStatus('');
                   }}
                   variant="outline"
-                  className="w-full border-green-400 text-green-400 hover:bg-green-400 hover:text-black"
+                  className="w-full border-cyber-green text-cyber-green hover:bg-cyber-green hover:text-black font-mono"
                 >
                   <Filter className="w-4 h-4 mr-2" />
                   Clear Filters
@@ -321,13 +335,13 @@ const AdminGames = () => {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ delay: index * 0.1 }}
               >
-                <Card className={`glass-card border-green-400/30 hover:border-green-400/60 transition-all duration-300 ${
+                <Card className={`bg-[#2C2C2C] border-cyber-green/30 hover:border-cyber-green/60 transition-all duration-300 ${
                   !game.isActive ? 'opacity-60' : ''
                 }`}>
                   <CardHeader>
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
-                        <CardTitle className="text-green-400 text-lg mb-2">
+                        <CardTitle className="text-cyber-green text-lg mb-2 font-mono">
                           {game.title}
                         </CardTitle>
                         <p className="text-gray-400 text-sm mb-3 line-clamp-2">
@@ -425,11 +439,11 @@ const AdminGames = () => {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-[#232b39] rounded-lg border border-green-400/30 w-full max-w-4xl max-h-[90vh] overflow-y-auto"
+              className="bg-[#2C2C2C] rounded-xl border border-cyber-green/30 w-full max-w-4xl max-h-[90vh] overflow-y-auto"
             >
               <div className="p-6">
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-2xl font-bold text-green-400">
+                  <h2 className="text-2xl font-bold section-header">
                     {editingGame ? 'Edit Game' : 'Add New Game'}
                   </h2>
                   <Button
@@ -445,34 +459,34 @@ const AdminGames = () => {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                      <label className="text-green-400 text-sm font-mono mb-2 block">Title</label>
+                      <label className="text-cyber-green text-sm font-mono mb-2 block">Title</label>
                       <input
                         type="text"
                         value={formData.title}
                         onChange={(e) => setFormData({...formData, title: e.target.value})}
-                        className="w-full px-4 py-2 bg-black border border-green-400 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
+                        className="w-full px-4 py-2 bg-[#1A1A1A] border border-cyber-green/50 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                         required
                       />
                     </div>
-                    
+
                     <div>
-                      <label className="text-green-400 text-sm font-mono mb-2 block">Slug</label>
+                      <label className="text-cyber-green text-sm font-mono mb-2 block">Slug</label>
                       <input
                         type="text"
                         value={formData.slug}
                         onChange={(e) => setFormData({...formData, slug: e.target.value})}
-                        className="w-full px-4 py-2 bg-black border border-green-400 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
+                        className="w-full px-4 py-2 bg-[#1A1A1A] border border-cyber-green/50 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                         placeholder="my-awesome-game"
                         required
                       />
                     </div>
                     
                     <div>
-                      <label className="text-green-400 text-sm font-mono mb-2 block">Difficulty</label>
+                      <label className="text-cyber-green text-sm font-mono mb-2 block">Difficulty</label>
                       <select
                         value={formData.difficulty}
                         onChange={(e) => setFormData({...formData, difficulty: e.target.value as any})}
-                        className="w-full px-4 py-2 bg-black border border-green-400 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
+                        className="w-full px-4 py-2 bg-[#1A1A1A] border border-cyber-green/50 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                         required
                       >
                         {difficulties.map(diff => (
@@ -480,13 +494,13 @@ const AdminGames = () => {
                         ))}
                       </select>
                     </div>
-                    
+
                     <div>
-                      <label className="text-green-400 text-sm font-mono mb-2 block">Category</label>
+                      <label className="text-cyber-green text-sm font-mono mb-2 block">Category</label>
                       <select
                         value={formData.category}
                         onChange={(e) => setFormData({...formData, category: e.target.value})}
-                        className="w-full px-4 py-2 bg-black border border-green-400 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
+                        className="w-full px-4 py-2 bg-[#1A1A1A] border border-cyber-green/50 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                         required
                       >
                         {categories.map(cat => (
@@ -494,110 +508,110 @@ const AdminGames = () => {
                         ))}
                       </select>
                     </div>
-                    
+
                     <div>
-                      <label className="text-green-400 text-sm font-mono mb-2 block">Reward Cubes</label>
+                      <label className="text-cyber-green text-sm font-mono mb-2 block">Reward Cubes</label>
                       <input
                         type="number"
                         value={formData.rewardCubes}
                         onChange={(e) => setFormData({...formData, rewardCubes: parseInt(e.target.value)})}
-                        className="w-full px-4 py-2 bg-black border border-green-400 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
+                        className="w-full px-4 py-2 bg-[#1A1A1A] border border-cyber-green/50 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                         min="0"
                         required
                       />
                     </div>
                     
                     <div>
-                      <label className="text-green-400 text-sm font-mono mb-2 block">Reward XP</label>
+                      <label className="text-cyber-green text-sm font-mono mb-2 block">Reward XP</label>
                       <input
                         type="number"
                         value={formData.rewardXP}
                         onChange={(e) => setFormData({...formData, rewardXP: parseInt(e.target.value)})}
-                        className="w-full px-4 py-2 bg-black border border-green-400 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
+                        className="w-full px-4 py-2 bg-[#1A1A1A] border border-cyber-green/50 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                         min="0"
                         required
                       />
                     </div>
-                    
+
                     <div>
-                      <label className="text-green-400 text-sm font-mono mb-2 block">Time Limit (minutes)</label>
+                      <label className="text-cyber-green text-sm font-mono mb-2 block">Time Limit (minutes)</label>
                       <input
                         type="number"
                         value={formData.timeLimit}
                         onChange={(e) => setFormData({...formData, timeLimit: parseInt(e.target.value)})}
-                        className="w-full px-4 py-2 bg-black border border-green-400 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
+                        className="w-full px-4 py-2 bg-[#1A1A1A] border border-cyber-green/50 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                         min="1"
                         required
                       />
                     </div>
-                    
+
                     <div>
-                      <label className="text-green-400 text-sm font-mono mb-2 block">HTML File Path</label>
+                      <label className="text-cyber-green text-sm font-mono mb-2 block">HTML File Path</label>
                       <input
                         type="text"
                         value={formData.htmlFile}
                         onChange={(e) => setFormData({...formData, htmlFile: e.target.value})}
-                        className="w-full px-4 py-2 bg-black border border-green-400 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
+                        className="w-full px-4 py-2 bg-[#1A1A1A] border border-cyber-green/50 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                         placeholder="/games/[slug]/index.html"
                         required
                       />
                     </div>
                   </div>
-                  
+
                   <div>
-                    <label className="text-green-400 text-sm font-mono mb-2 block">Description</label>
+                    <label className="text-cyber-green text-sm font-mono mb-2 block">Description</label>
                     <textarea
                       value={formData.description}
                       onChange={(e) => setFormData({...formData, description: e.target.value})}
-                      className="w-full px-4 py-2 bg-black border border-green-400 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
+                      className="w-full px-4 py-2 bg-[#1A1A1A] border border-cyber-green/50 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                       rows={3}
                       required
                     />
                   </div>
-                  
+
                   <div>
-                    <label className="text-green-400 text-sm font-mono mb-2 block">Flag</label>
+                    <label className="text-cyber-green text-sm font-mono mb-2 block">Flag</label>
                     <input
                       type="text"
                       value={formData.flag}
                       onChange={(e) => setFormData({...formData, flag: e.target.value})}
-                      className="w-full px-4 py-2 bg-black border border-green-400 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
+                      className="w-full px-4 py-2 bg-[#1A1A1A] border border-cyber-green/50 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                       placeholder="flag{example_flag_here}"
                       required
                     />
                   </div>
                   
                   <div>
-                    <label className="text-green-400 text-sm font-mono mb-2 block">Hint (Optional)</label>
+                    <label className="text-cyber-green text-sm font-mono mb-2 block">Hint (Optional)</label>
                     <input
                       type="text"
                       value={formData.hint}
                       onChange={(e) => setFormData({...formData, hint: e.target.value})}
-                      className="w-full px-4 py-2 bg-black border border-green-400 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
+                      className="w-full px-4 py-2 bg-[#1A1A1A] border border-cyber-green/50 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                       placeholder="A helpful hint for players"
                     />
                   </div>
-                  
+
                   <div>
-                    <label className="text-green-400 text-sm font-mono mb-2 block">Tags (comma-separated)</label>
+                    <label className="text-cyber-green text-sm font-mono mb-2 block">Tags (comma-separated)</label>
                     <input
                       type="text"
                       value={formData.tags.join(', ')}
                       onChange={(e) => setFormData({...formData, tags: e.target.value.split(',').map(tag => tag.trim()).filter(tag => tag)})}
-                      className="w-full px-4 py-2 bg-black border border-green-400 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
+                      className="w-full px-4 py-2 bg-[#1A1A1A] border border-cyber-green/50 rounded text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                       placeholder="web, xss, javascript"
                     />
                   </div>
-                  
+
                   <div className="flex items-center gap-2">
                     <input
                       type="checkbox"
                       id="isActive"
                       checked={formData.isActive}
                       onChange={(e) => setFormData({...formData, isActive: e.target.checked})}
-                      className="w-4 h-4 text-green-400 bg-black border-green-400 rounded focus:ring-green-500"
+                      className="w-4 h-4 text-cyber-green bg-[#1A1A1A] border-cyber-green/50 rounded focus:ring-cyber-green"
                     />
-                    <label htmlFor="isActive" className="text-green-400 text-sm font-mono">
+                    <label htmlFor="isActive" className="text-cyber-green text-sm font-mono">
                       Active (visible to players)
                     </label>
                   </div>
@@ -605,7 +619,7 @@ const AdminGames = () => {
                   <div className="flex gap-4 pt-4">
                     <Button
                       type="submit"
-                      className="flex-1 bg-green-500 hover:bg-green-600 text-black font-bold"
+                      className="flex-1 bg-cyber-green hover:bg-cyber-green/80 text-black font-bold font-mono"
                     >
                       <Save className="w-4 h-4 mr-2" />
                       {editingGame ? 'Update Game' : 'Create Game'}
@@ -614,7 +628,7 @@ const AdminGames = () => {
                       type="button"
                       onClick={() => setShowModal(false)}
                       variant="outline"
-                      className="border-green-400 text-green-400 hover:bg-green-400 hover:text-black"
+                      className="border-cyber-green/50 text-cyber-green hover:bg-cyber-green hover:text-black font-mono"
                     >
                       Cancel
                     </Button>

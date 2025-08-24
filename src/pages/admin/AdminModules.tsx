@@ -1,7 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useForm } from 'react-hook-form';
-import { Plus, Edit, Trash2, BookOpen, Brain, Code, FileText, Video } from 'lucide-react';
+import {
+  PlusIcon as Plus,
+  PencilIcon as Edit,
+  TrashIcon as Trash2,
+  BookOpenIcon as BookOpen,
+  CpuChipIcon as Brain,
+  CodeBracketIcon as Code,
+  DocumentTextIcon as FileText,
+  VideoCameraIcon as Video
+} from '@heroicons/react/24/outline';
 import { useNavigate, useParams } from 'react-router-dom';
 import EditExamModal from './EditExamModal';
 import LegacyExamModal from './LegacyExamModal';
@@ -69,7 +78,7 @@ const SortableModuleItem = ({ module, onEdit, onDelete, onAddLesson, onAddExam, 
   };
 
   return (
-    <div ref={setNodeRef} style={style} className="bg-[#232b39] border border-green-400 rounded-lg p-6">
+    <div ref={setNodeRef} style={style} className="bg-[#2C2C2C] border border-cyber-green/30 rounded-xl p-6">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-3">
           <button
@@ -81,7 +90,7 @@ const SortableModuleItem = ({ module, onEdit, onDelete, onAddLesson, onAddExam, 
             <GripVertical className="h-5 w-5" />
           </button>
           <div>
-            <h3 className="text-xl font-bold text-[#39ff14] mb-2">{module.title}</h3>
+            <h3 className="text-xl font-bold section-header mb-2">{module.title}</h3>
             <p className="text-muted-foreground font-mono">{module.description}</p>
             <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
               <span>Order: {module.order}</span>
@@ -98,10 +107,10 @@ const SortableModuleItem = ({ module, onEdit, onDelete, onAddLesson, onAddExam, 
           </div>
         </div>
         <div className="flex gap-2">
-          <button onClick={() => onEdit(module)} className="text-cyan-400 hover:text-[#39ff14]">
+          <button onClick={() => onEdit(module)} className="text-cyber-green hover:text-cyber-green/80">
             <Edit className="h-4 w-4" />
           </button>
-          <button onClick={() => onDelete(module._id)} className="text-red-400 hover:text-red-600">
+          <button onClick={() => onDelete(module._id)} className="text-red-400 hover:text-red-300">
             <Trash2 className="h-4 w-4" />
           </button>
         </div>
@@ -114,12 +123,12 @@ const SortableModuleItem = ({ module, onEdit, onDelete, onAddLesson, onAddExam, 
           <div className="mb-4">
             <div className="flex items-center justify-between mb-2">
               <h4 className="text-lg font-semibold text-white">Exam</h4>
-              <button onClick={() => onAddExam(module)} className="text-[#39ff14] hover:text-[#00ffff] text-sm font-mono">
+              <button onClick={() => onAddExam(module)} className="text-cyber-green hover:text-cyber-green/80 text-sm font-mono">
                 <Brain className="h-3 w-3 inline mr-1" />
                 Edit Exam
               </button>
             </div>
-            <div className="bg-black/20 border border-green-400/30 rounded p-3">
+            <div className="bg-black/20 border border-cyber-green/30 rounded-lg p-3">
               <div className="font-mono text-sm mb-2">{module.title}</div>
               <div className="text-xs text-muted-foreground">
                 {module.questions?.length || 0} questions • Pass: {module.passingScore || 70}% • Time: {module.timeLimit || 30}min
@@ -135,7 +144,10 @@ const SortableModuleItem = ({ module, onEdit, onDelete, onAddLesson, onAddExam, 
             <div className="space-y-2">
               {module.questions?.map((question: any, qIndex: number) => (
                 <div key={qIndex} className="bg-black/20 border border-green-400/30 rounded p-3">
-                  <div className="font-mono text-sm mb-1">Q{qIndex + 1}: {question.question || question.instruction}</div>
+                  <div 
+                    className="font-mono text-sm mb-1"
+                    dangerouslySetInnerHTML={{ __html: `Q${qIndex + 1}: ${question.question || question.instruction}` }}
+                  />
                   <div className="text-xs text-muted-foreground">
                     Type: {question.type} • Points: {question.points || 1}
                   </div>
@@ -291,11 +303,12 @@ export default function AdminModules() {
     setEditingLessonIndex(lessonIndex);
     if (lesson) {
       resetLesson(lesson);
-      setQuestionText(lesson.question?.text || '');
-      setQuestionAnswer(lesson.question?.answer || '');
-      setCubeReward(lesson.question?.cubeReward || 0);
-      setXpReward(lesson.question?.xpReward || 0);
-      setQuestionHint(lesson.question?.hint || '');
+      // Map from lesson schema fields (questionText, correctAnswer, cubeReward, xpReward, hint)
+      setQuestionText(lesson.questionText || '');
+      setQuestionAnswer(lesson.correctAnswer || '');
+      setCubeReward(lesson.cubeReward || 0);
+      setXpReward(lesson.xpReward || 0);
+      setQuestionHint(lesson.hint || '');
     } else {
       resetLesson(initialLessonForm);
       setQuestionText('');
@@ -561,11 +574,11 @@ export default function AdminModules() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-bold text-[#39ff14]">Module Management</h2>
+        <h2 className="text-2xl font-bold section-header">Module Management</h2>
         {selectedCourse && (
           <button
             onClick={() => navigate(`/admin/courses/${selectedCourse}/add-module`)}
-            className="bg-[#39ff14] text-black px-6 py-3 rounded-lg font-mono font-bold shadow-lg hover:bg-[#00ffff] transition-all duration-300 transform hover:scale-105"
+            className="bg-cyber-green text-black px-6 py-3 rounded-lg font-mono font-bold shadow-lg hover:bg-cyber-green/80 transition-all duration-300 transform hover:scale-105"
           >
             ➕ Add Module
           </button>
@@ -574,11 +587,11 @@ export default function AdminModules() {
 
       {/* Course Selection */}
       <div className="mb-6">
-        <label className="block text-green-400 mb-2 font-mono">Select Course</label>
+        <label className="block text-cyber-green mb-2 font-mono text-sm">📚 Select Course</label>
         <select 
           value={selectedCourse} 
           onChange={e => setSelectedCourse(e.target.value)}
-          className="bg-black border border-green-400 rounded px-3 py-2 text-white font-mono focus:outline-none focus:ring-2 focus:ring-[#39ff14] w-full md:w-64"
+          className="bg-[#1A1A1A] border border-cyber-green/50 rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green w-full md:w-64"
         >
           <option value="">Choose a course...</option>
           {courses.map(course => (
@@ -635,8 +648,8 @@ export default function AdminModules() {
       {/* Module Modal */}
       {modalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4">
-          <form onSubmit={handleSubmit(onSubmit)} className="bg-[#232b39] border border-green-400 rounded-lg p-8 w-full max-w-lg shadow-2xl relative max-h-[90vh] overflow-y-auto modal-scroll">
-            <h3 className="text-xl font-bold text-[#39ff14] mb-4">{editId ? 'Edit Module' : 'Add New Module'}</h3>
+          <form onSubmit={handleSubmit(onSubmit)} className="bg-[#2C2C2C] border border-cyber-green/50 rounded-xl p-8 w-full max-w-lg shadow-2xl relative max-h-[90vh] overflow-y-auto modal-scroll">
+            <h3 className="text-xl font-bold section-header mb-4">{editId ? 'Edit Module' : 'Add New Module'}</h3>
             
             <label className="block text-green-400 mb-1">Title</label>
             <input {...register('title', { required: true })} className="w-full mb-3 px-3 py-2 rounded bg-black border border-green-400 text-white font-mono" />
@@ -686,8 +699,8 @@ export default function AdminModules() {
       {/* Lesson Modal */}
       {lessonModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4">
-          <form onSubmit={handleSubmitLesson(onSubmitLesson)} className="bg-[#232b39] border border-green-400 rounded-lg p-8 w-full max-w-4xl shadow-2xl relative max-h-[90vh] overflow-y-auto modal-scroll">
-            <h3 className="text-xl font-bold text-[#39ff14] mb-4">Add/Edit Lesson</h3>
+          <form onSubmit={handleSubmitLesson(onSubmitLesson)} className="bg-[#2C2C2C] border border-cyber-green/50 rounded-xl p-8 w-full max-w-4xl shadow-2xl relative max-h-[90vh] overflow-y-auto modal-scroll">
+            <h3 className="text-xl font-bold section-header mb-4">Add/Edit Lesson</h3>
             
             <label className="block text-green-400 mb-1">Title</label>
             <input {...registerLesson('title', { required: true })} className="w-full mb-3 px-3 py-2 rounded bg-black border border-green-400 text-white font-mono" />
@@ -775,8 +788,8 @@ export default function AdminModules() {
       {/* Exam Modal */}
       {examModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4">
-          <form onSubmit={handleSubmitExam(onSubmitExam)} className="bg-[#232b39] border border-green-400 rounded-lg p-8 w-full max-w-lg shadow-2xl relative max-h-[90vh] overflow-y-auto modal-scroll">
-            <h3 className="text-xl font-bold text-[#39ff14] mb-4">Add/Edit Exam</h3>
+          <form onSubmit={handleSubmitExam(onSubmitExam)} className="bg-[#2C2C2C] border border-cyber-green/50 rounded-xl p-8 w-full max-w-lg shadow-2xl relative max-h-[90vh] overflow-y-auto modal-scroll">
+            <h3 className="text-xl font-bold section-header mb-4">Add/Edit Exam</h3>
             
             <label className="block text-green-400 mb-1">Title</label>
             <input {...registerExam('title', { required: true })} className="w-full mb-3 px-3 py-2 rounded bg-black border border-green-400 text-white font-mono" />
@@ -847,7 +860,7 @@ export default function AdminModules() {
       {/* Delete Confirmation */}
       {confirmDelete && (
         <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
-          <div className="bg-[#232b39] border border-red-400 rounded-lg p-8 w-full max-w-md shadow-2xl">
+          <div className="bg-[#2C2C2C] border border-red-400/50 rounded-xl p-8 w-full max-w-md shadow-2xl">
             <h3 className="text-xl font-bold text-red-400 mb-4">Confirm Delete</h3>
             <p className="text-white mb-6">Are you sure you want to delete this module? This action cannot be undone.</p>
             <div className="flex gap-2">

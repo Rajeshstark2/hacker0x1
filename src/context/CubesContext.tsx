@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { useAuth } from './AuthContext';
 
 interface CubesContextType {
   cubes: number | null;
@@ -16,39 +17,48 @@ export const useCubes = () => useContext(CubesContext);
 
 export const CubesProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [cubes, setCubes] = useState<number | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const { user, fetchWithAuth } = useAuth();
 
   const fetchCubes = async () => {
+    if (!user || !fetchWithAuth) {
+      setCubes(0);
+      return;
+    }
+
     setLoading(true);
     try {
-      // Try to get auth context safely
-      const authContext = (window as any).__AUTH_CONTEXT__;
-      if (!authContext?.fetchWithAuth) {
-        setCubes(0);
-        setLoading(false);
-        return;
-      }
-
-      const res = await authContext.fetchWithAuth('/api/cubes/user-cubes');
+      const res = await fetchWithAuth('/api/cubes/user-cubes');
       const data = await res.json();
       setCubes(data.cubes || 0);
     } catch (error) {
       console.error('Error fetching cubes:', error);
-      setCubes(0);
+      // Fallback to user.cubes from AuthContext
+      setCubes(user.cubes || 0);
     } finally {
       setLoading(false);
     }
   };
 
+  // Sync with user data from AuthContext
   useEffect(() => {
-    // Set default state without trying to fetch
+    if (user) {
+      setCubes(user.cubes || 0);
+    } else {
       setCubes(0);
-      setLoading(false);
-  }, []);
+    }
+  }, [user?.cubes]);
+
+  // Initial fetch when user becomes available
+  useEffect(() => {
+    if (user && fetchWithAuth) {
+      fetchCubes();
+    }
+  }, [user?._id]);
 
   return (
     <CubesContext.Provider value={{ cubes, refreshCubes: fetchCubes, loading }}>
       {children}
     </CubesContext.Provider>
   );
-}; 
+};

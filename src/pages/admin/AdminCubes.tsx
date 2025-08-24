@@ -144,13 +144,13 @@ export default function AdminCubes() {
   };
 
   return (
-    <div className="min-h-screen bg-[#181f2a] p-6">
-      <h2 className="text-3xl font-bold text-green-400 mb-6 font-mono text-center">Cube Control & Analytics</h2>
-      
+    <div className="min-h-screen p-6">
+      <h2 className="text-3xl font-bold section-header mb-6 text-center">🎲 Cube Control & Analytics</h2>
+
       {/* Default Cubes Section */}
-      <div className="bg-[#232b39] border border-green-400 rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-4 mb-8 shadow">
+      <div className="bg-[#2C2C2C] border border-cyber-green/30 rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-4 mb-8 shadow">
         <div>
-          <div className="text-green-400 font-mono font-bold text-lg mb-1">Default Cubes for New Users</div>
+          <div className="text-cyber-green font-mono font-bold text-lg mb-1">Default Cubes for New Users</div>
           <div className="text-xs text-gray-400 mb-2">This value is given to every new user on registration.</div>
         </div>
         <form
@@ -184,28 +184,28 @@ export default function AdminCubes() {
             value={defaultCubes}
             onChange={e => setDefaultCubes(Number(e.target.value))}
             ref={defaultInputRef}
-            className="w-24 px-3 py-2 rounded bg-black border border-green-400 text-green-400 font-mono text-lg text-center mr-2"
+            className="w-24 px-3 py-2 rounded-lg bg-[#1A1A1A] border border-cyber-green/50 text-cyber-green font-mono text-lg text-center mr-2 focus:outline-none focus:ring-2 focus:ring-cyber-green"
           />
-          <button type="submit" className="px-4 py-2 rounded bg-green-500 text-black font-mono font-bold hover:bg-green-600 transition" disabled={savingDefault}>
+          <button type="submit" className="px-4 py-2 rounded-lg bg-cyber-green text-black font-mono font-bold hover:bg-cyber-green/80 transition" disabled={savingDefault}>
             {savingDefault ? 'Saving...' : 'Save'}
           </button>
-          {defaultMsg && <span className="ml-2 text-green-400 font-mono">{defaultMsg}</span>}
+          {defaultMsg && <span className="ml-2 text-cyber-green font-mono">{defaultMsg}</span>}
         </form>
       </div>
 
       {/* Analytics Section */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-        <div className="bg-[#232b39] border border-green-400 rounded-xl p-6 flex flex-col items-center shadow">
-          <TrendingUp className="w-8 h-8 text-green-400 mb-2" />
-          <div className="text-2xl font-bold text-green-400">{totalCubes}</div>
+        <div className="bg-[#2C2C2C] border border-cyber-green/30 rounded-xl p-6 flex flex-col items-center shadow">
+          <TrendingUp className="w-8 h-8 text-cyber-green mb-2" />
+          <div className="text-2xl font-bold text-cyber-green">{totalCubes}</div>
           <div className="text-xs text-gray-400">Total Cubes</div>
         </div>
-        <div className="bg-[#232b39] border border-cyan-400 rounded-xl p-6 flex flex-col items-center shadow">
+        <div className="bg-[#2C2C2C] border border-cyber-green/30 rounded-xl p-6 flex flex-col items-center shadow">
           <User className="w-8 h-8 text-cyan-400 mb-2" />
           <div className="text-2xl font-bold text-cyan-400">{avgCubes}</div>
           <div className="text-xs text-gray-400">Average Cubes per User</div>
         </div>
-        <div className="bg-[#232b39] border border-yellow-400 rounded-xl p-6 flex flex-col items-center shadow">
+        <div className="bg-[#2C2C2C] border border-cyber-green/30 rounded-xl p-6 flex flex-col items-center shadow">
           <TrendingDown className="w-8 h-8 text-yellow-400 mb-2" />
           <div className="text-xs text-gray-400 mb-1">Top 5 Users</div>
           <ul className="text-yellow-300 text-sm font-mono">
@@ -217,7 +217,7 @@ export default function AdminCubes() {
       </div>
 
       {/* Search and Filter Section */}
-      <div className="bg-[#232b39] border border-green-700 rounded-lg shadow-lg p-4 mb-6">
+      <div className="bg-[#2C2C2C] border border-cyber-green/30 rounded-xl shadow-lg p-4 mb-6">
         <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
           <div className="relative flex-1 max-w-md">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
@@ -226,7 +226,7 @@ export default function AdminCubes() {
               placeholder="Search users by name, username, or email..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-black border border-green-400 rounded-lg text-white font-mono focus:outline-none focus:border-green-300"
+              className="w-full pl-10 pr-4 py-2 bg-[#1A1A1A] border border-cyber-green/50 rounded-lg text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
             />
           </div>
           <div className="text-sm text-gray-400 font-mono">
@@ -236,11 +236,12 @@ export default function AdminCubes() {
       </div>
 
       {/* Users Table */}
-      <div className="bg-[#232b39] border border-green-700 rounded-lg shadow-lg p-4">
+      <div className="bg-[#2C2C2C] border border-cyber-green/30 rounded-xl shadow-lg p-4">
         <div className="overflow-x-auto">
-          <table className="min-w-full font-mono text-white">
+          <div className="min-w-[800px]">
+            <table className="w-full font-mono text-white">
             <thead>
-              <tr className="bg-[#181f2a] text-green-400">
+              <tr className="bg-[#181f2a] text-cyber-green">
                 <th className="px-4 py-2 cursor-pointer hover:bg-[#2a3441] transition-colors" onClick={() => handleSort('rank')}>
                   <div className="flex items-center gap-1">
                     <Trophy className="w-4 h-4" />
@@ -337,6 +338,7 @@ export default function AdminCubes() {
               )}
             </tbody>
           </table>
+          </div>
         </div>
         {error && <div className="text-red-400 mt-2 font-mono">{error}</div>}
       </div>
@@ -344,8 +346,8 @@ export default function AdminCubes() {
       {/* Edit Cubes Modal */}
       {modalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4">
-          <form onSubmit={handleSubmit(onSubmit)} className="bg-[#232b39] border border-green-400 rounded-lg p-8 w-full max-w-sm shadow-2xl relative">
-            <h3 className="text-xl font-bold text-green-400 mb-4">Edit Cubes for {editUser.name || editUser.username}</h3>
+          <form onSubmit={handleSubmit(onSubmit)} className="bg-[#2C2C2C] border border-cyber-green/50 rounded-xl p-8 w-full max-w-sm shadow-2xl relative">
+            <h3 className="text-xl font-bold text-cyber-green mb-4 font-mono">Edit Cubes for {editUser.name || editUser.username}</h3>
             <div className="mb-4">
               <div className="text-sm text-gray-400 mb-1">Current Rank: #{getRank(editUser)}</div>
               <div className="text-sm text-gray-400">Current Cubes: {editUser.cubes}</div>

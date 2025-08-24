@@ -1,5 +1,15 @@
 import { useState, useEffect } from 'react';
-import { Check, Crown, Zap, Star, Download, HelpCircle, ChevronsRight } from 'lucide-react';
+import {
+  CheckIcon as Check,
+  BoltIcon as Zap,
+  StarIcon as Star,
+  ArrowDownTrayIcon as Download,
+  QuestionMarkCircleIcon as HelpCircle,
+  ChevronDoubleRightIcon as ChevronsRight
+} from '@heroicons/react/24/outline';
+
+// Crown component using Star icon
+const Crown = Star;
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -51,12 +61,12 @@ const Premium = () => {
   }, []);
 
   const cubeUsageExamples = [
-    { feature: 'Unlock a Premium Course', cost: 'Varies' },
-    { feature: 'Access an Advanced Lab', cost: 'Varies' },
-    { feature: 'Play a Hacking Game', cost: 'Varies' },
-    { feature: 'Full AI Tutor Session', cost: 'Varies' },
+    { feature: 'Unlock Premium Courses', cost: 'Varies' },
+    { feature: 'Access to Advanced Lab', cost: 'Varies' },
+    { feature: 'Play Hacking Games', cost: 'Varies' },
+    { feature: 'Full AI Tutor Sessions', cost: 'Varies' },
     { feature: 'Download Course Materials', cost: 'Varies' },
-    { feature: 'Get a Hint in a Lab', cost: 'Varies' }
+    { feature: 'Get Hints in a Lab', cost: 'Varies' }
   ];
 
   const testimonials = [
@@ -172,7 +182,7 @@ const Premium = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
-          <h1 className="text-4xl md:text-6xl font-bold mb-4 flex items-center justify-center gap-2">
+          <h1 className="text-4xl md:text-6xl font-bold mb-4 flex items-center justify-center gap-2 font-identity-primary">
             <CubeIcon size={32} /> <span className="text-white drop-shadow-[0_0_8px_rgba(0,255,65,0.8)]">Get Your Cubes</span>
           </h1>
           <p className="text-xl text-muted-foreground font-mono mb-8">
@@ -300,7 +310,7 @@ const Premium = () => {
           transition={{ delay: 0.5 }}
           className="mb-16"
         >
-          <h2 className="text-3xl font-bold text-center text-primary mb-8">Exclusive Premium Benefits</h2>
+          <h2 className="text-3xl font-bold text-center text-primary mb-8 section-header">Exclusive Premium Benefits</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {exclusiveBenefits.map((benefit, index) => (
               <motion.div
@@ -313,7 +323,7 @@ const Premium = () => {
                 <Card className="glass-card border-primary/20 hover:border-primary/60 transition-all duration-300 h-full">
                   <CardContent className="p-6 text-center">
                     <div className="text-4xl mb-4">{benefit.icon}</div>
-                    <h3 className="text-lg font-bold mb-2">{benefit.title}</h3>
+                    <h3 className="text-lg font-bold mb-2 font-identity-secondary">{benefit.title}</h3>
                     <p className="text-sm text-muted-foreground">{benefit.description}</p>
                   </CardContent>
                 </Card>
@@ -329,7 +339,7 @@ const Premium = () => {
           transition={{ delay: 0.6 }}
           className="mb-16"
         >
-          <h2 className="text-3xl font-bold text-center text-primary mb-8">What Our Members Say</h2>
+          <h2 className="text-3xl font-bold text-center text-primary mb-8 section-header">What Our Members Say</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {testimonials.map((testimonial, index) => (
               <motion.div
@@ -370,7 +380,7 @@ const Premium = () => {
         >
           <Card className="glass-card border-primary/30 bg-gradient-to-r from-primary/10 to-secondary/10 max-w-2xl mx-auto">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-bold text-primary mb-4">Ready to Start Hacking?</h3>
+              <h3 className="text-2xl font-bold text-primary mb-4 section-header">Ready to Start Hacking?</h3>
               <p className="text-muted-foreground mb-6">
                 Get your cubes and unlock instant access to our entire library of courses, labs, and games.
               </p>

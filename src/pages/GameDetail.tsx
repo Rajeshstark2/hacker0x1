@@ -1,10 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { 
-  Play, Flag, Clock, Trophy, Zap, Target, AlertCircle, 
-  CheckCircle, XCircle, Eye, EyeOff, RotateCcw, Home
-} from 'lucide-react';
+import {
+  PlayIcon as Play,
+  FlagIcon as Flag,
+  ClockIcon as Clock,
+  TrophyIcon as Trophy,
+  BoltIcon as Zap,
+  ArrowsPointingOutIcon as Target,
+  ExclamationTriangleIcon as AlertCircle,
+  CheckCircleIcon as CheckCircle,
+  XCircleIcon as XCircle,
+  EyeIcon as Eye,
+  EyeSlashIcon as EyeOff,
+  ArrowPathIcon as RotateCcw,
+  HomeIcon as Home
+} from '@heroicons/react/24/outline';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';

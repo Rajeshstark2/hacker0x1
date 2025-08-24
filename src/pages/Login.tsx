@@ -1,10 +1,21 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { Eye, EyeOff, Github, Chrome, Shield, Zap, Lock, User, Mail, Key } from 'lucide-react';
+import {
+  EyeIcon as Eye,
+  EyeSlashIcon as EyeOff,
+  ShieldCheckIcon as Shield,
+  BoltIcon as Zap,
+  LockClosedIcon as Lock,
+  UserIcon as User,
+  EnvelopeIcon as Mail,
+  KeyIcon as Key,
+  GlobeAltIcon as GoogleIcon,
+  CodeBracketIcon as Github
+} from '@heroicons/react/24/outline';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -17,7 +28,26 @@ const Login = () => {
   const [resetLoading, setResetLoading] = useState(false);
   const { login, loginWithGoogle, resendVerification, resetPassword } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const { toast } = useToast();
+
+  // Handle registration success message
+  useEffect(() => {
+    if (location.state?.message) {
+      toast({
+        title: "Registration Successful!",
+        description: location.state.message,
+      });
+
+      // Pre-fill email if provided
+      if (location.state?.email) {
+        setEmail(location.state.email);
+      }
+
+      // Clear the state to prevent showing the message again on refresh
+      navigate(location.pathname, { replace: true });
+    }
+  }, [location.state, toast, navigate, location.pathname]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,12 +55,11 @@ const Login = () => {
     setShowVerificationMessage(false);
 
     try {
-    await login(email, password);
-    toast({
-      title: "Access Granted",
-      description: "Welcome back to the matrix, hacker!",
-    });
+      await login(email, password);
+      // Success toast will be shown after successful login and navigation
+      // The AuthContext handles navigation to dashboard/admin
     } catch (error: any) {
+      console.error('Login error:', error);
       if (error.message?.includes('verify your email') || error.message?.includes('EMAIL_NOT_VERIFIED')) {
         setShowVerificationMessage(true);
         toast({
@@ -41,7 +70,7 @@ const Login = () => {
       } else {
         toast({
           title: "Login Failed",
-          description: error.message || "Invalid credentials",
+          description: error.message || "Invalid credentials. Please check your email and password.",
           variant: "destructive",
         });
       }
@@ -124,7 +153,7 @@ const Login = () => {
         <div className="text-center mb-8 animate-slide-up">
           <div className="inline-flex items-center gap-2 mb-4">
             <Shield className="w-8 h-8 text-primary animate-pulse" />
-            <h1 className="text-5xl font-bold text-primary font-mono tracking-wider">
+            <h1 className="text-5xl font-bold brand-text tracking-wider">
               HACKER<span className="text-secondary">0X1</span>
             </h1>
             <Zap className="w-8 h-8 text-secondary animate-pulse" />
@@ -143,7 +172,7 @@ const Login = () => {
           <div className="mb-6">
             <div className="flex items-center gap-3 mb-4">
               <Lock className="w-6 h-6 text-primary" />
-              <h2 className="text-2xl font-bold text-primary font-mono">
+              <h2 className="text-2xl font-bold section-header">
                 ACCESS CONTROL
               </h2>
             </div>
@@ -156,7 +185,7 @@ const Login = () => {
               <div className="flex items-center gap-3 mb-4">
                 <Mail className="w-6 h-6 text-yellow-500 animate-pulse" />
                 <div>
-                  <h3 className="text-yellow-500 font-mono text-lg font-bold">EMAIL VERIFICATION REQUIRED</h3>
+                  <h3 className="text-yellow-500 card-title text-lg font-bold">EMAIL VERIFICATION REQUIRED</h3>
                   <p className="text-yellow-400 text-sm">Please verify your email before logging in</p>
                 </div>
               </div>
@@ -279,7 +308,7 @@ const Login = () => {
                 className="border-secondary/50 text-secondary hover:bg-secondary/10 hover:border-secondary font-mono h-12 group"
                 disabled={loading}
               >
-                <Chrome className="w-5 h-5 mr-2 group-hover:animate-spin" />
+                <GoogleIcon className="w-5 h-5 mr-2 group-hover:animate-spin" />
                 GOOGLE
               </Button>
               <Button

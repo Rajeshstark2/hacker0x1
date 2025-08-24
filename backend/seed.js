@@ -62,31 +62,27 @@ const seedData = async () => {
     const referralTiers = [
       {
         name: 'Bronze',
-        minReferrals: 0,
-        maxReferrals: 4,
-        rewardCubes: 10,
-        rewardPercentage: 5
+        referralsRequired: 0,
+        cubesReward: 10,
+        order: 1
       },
       {
         name: 'Silver',
-        minReferrals: 5,
-        maxReferrals: 9,
-        rewardCubes: 25,
-        rewardPercentage: 10
+        referralsRequired: 5,
+        cubesReward: 25,
+        order: 2
       },
       {
         name: 'Gold',
-        minReferrals: 10,
-        maxReferrals: 19,
-        rewardCubes: 50,
-        rewardPercentage: 15
+        referralsRequired: 10,
+        cubesReward: 50,
+        order: 3
       },
       {
         name: 'Platinum',
-        minReferrals: 20,
-        maxReferrals: 999,
-        rewardCubes: 100,
-        rewardPercentage: 20
+        referralsRequired: 20,
+        cubesReward: 100,
+        order: 4
       }
     ];
 

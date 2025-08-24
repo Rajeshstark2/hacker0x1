@@ -1,5 +1,13 @@
 import { useState, useEffect } from 'react';
-import { User, Award, Zap, Clock, TrendingUp, Download, Settings } from 'lucide-react';
+import {
+  UserIcon as User,
+  TrophyIcon as Award,
+  BoltIcon as Zap,
+  ClockIcon as Clock,
+  ArrowTrendingUpIcon as TrendingUp,
+  ArrowDownTrayIcon as Download,
+  CogIcon as Settings
+} from '@heroicons/react/24/outline';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -60,7 +68,7 @@ const Dashboard = () => {
   }, [user, navigate]);
 
   return (
-    <div className="min-h-screen bg-background pt-20">
+    <div className="min-h-screen bg-background pt-20 section-transition scroll-mt-24 md:scroll-mt-28">
       <div className="container mx-auto px-4 py-8">
         <UserProfile />
         {/* Header */}
@@ -70,8 +78,8 @@ const Dashboard = () => {
           className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
         >
           <div>
-            <h1 className="text-3xl md:text-5xl font-bold mb-2">
-              Welcome back, <span className="text-primary neon-text">CyberHacker</span>
+            <h1 className="text-3xl md:text-5xl font-bold mb-2 font-identity-primary">
+              Welcome back, <span className="text-primary">CyberHacker</span>
             </h1>
             <p className="text-muted-foreground font-mono">
               Track your progress and continue your cybersecurity journey
@@ -139,7 +147,7 @@ const Dashboard = () => {
             >
               <Card className="glass-card border-primary/20">
                 <CardHeader>
-                  <CardTitle className="text-primary">Learning Progress</CardTitle>
+                  <CardTitle className="text-primary section-header">Learning Progress</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   {/* XP Progress */}

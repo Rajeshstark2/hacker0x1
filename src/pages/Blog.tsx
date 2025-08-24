@@ -1,5 +1,11 @@
 import { useState, useEffect } from 'react';
-import { Search, Calendar, User, Clock, TrendingUp } from 'lucide-react';
+import {
+  MagnifyingGlassIcon as Search,
+  CalendarIcon as Calendar,
+  UserIcon as User,
+  ClockIcon as Clock,
+  ArrowTrendingUpIcon as TrendingUp
+} from '@heroicons/react/24/outline';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import axios from 'axios';
@@ -51,8 +57,8 @@ const Blog = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">
-            📖 <span className="text-white drop-shadow-[0_0_8px_rgba(0,255,65,0.8)]">Cyber Blog</span>
+          <h1 className="text-4xl md:text-6xl font-bold mb-4 section-header">
+            📖 Cyber Blog
           </h1>
           <p className="text-xl text-muted-foreground font-mono">
             Latest insights, research, and threat intelligence
@@ -98,23 +104,23 @@ const Blog = () => {
 
         {error && <div className="text-red-500 mb-4">{error}</div>}
         {loading ? <div>Loading...</div> : (
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="grid lg:grid-cols-3 gap-6 sm:gap-8">
           {/* Main Content */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 space-y-6">
             {/* Featured Article */}
             {filteredPosts.length > 0 && filteredPosts[0].trending && (
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="mb-8"
+                className="mb-4 sm:mb-8"
               >
                 <Card className="glass-card border-primary/20 bg-gradient-to-r from-primary/10 to-secondary/10 overflow-hidden">
                   <div className="relative">
                     <img 
                       src={filteredPosts[0].image} 
                       alt={filteredPosts[0].title}
-                      className="w-full h-48 object-cover"
+                      className="w-full h-40 sm:h-48 object-cover"
                     />
                     <div className="absolute top-4 left-4">
                       <span className="px-3 py-1 bg-red-500 text-white text-sm font-mono rounded-full flex items-center gap-1">
@@ -168,7 +174,7 @@ const Blog = () => {
             )}
 
             {/* Article Grid */}
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               {filteredPosts.slice(filteredPosts[0]?.trending ? 1 : 0).map((post, index) => (
                 <motion.div
                   key={post.id}
@@ -184,10 +190,10 @@ const Blog = () => {
                         <img 
                           src={post.image} 
                           alt={post.title}
-                          className="w-full h-48 md:h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          className="w-full h-40 md:h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                       </div>
-                      <div className="md:w-2/3 p-6">
+                      <div className="md:w-2/3 p-4 sm:p-6">
                         <CardHeader className="p-0 mb-4">
                           <div className="flex justify-between items-start mb-2">
                             <span className="px-2 py-1 bg-primary/20 text-primary text-xs font-mono rounded">
@@ -304,7 +310,7 @@ const Blog = () => {
             >
               <Card className="glass-card border-primary/20">
                 <CardHeader>
-                  <CardTitle className="text-primary">📧 Stay Updated</CardTitle>
+                  <CardTitle className="text-primary text-lg sm:text-xl">📧 Stay Updated</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <p className="text-sm text-muted-foreground">

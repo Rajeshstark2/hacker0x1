@@ -2,7 +2,18 @@ import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Pencil, Trophy, Zap, User, Search, Crown, Target, BarChart3, Settings, Users, Star } from 'lucide-react';
+import {
+  PencilIcon as Pencil,
+  TrophyIcon as Trophy,
+  BoltIcon as Zap,
+  UserIcon as User,
+  MagnifyingGlassIcon as Search,
+  ArrowsPointingOutIcon as Target,
+  ChartBarIcon as BarChart3,
+  CogIcon as Settings,
+  UsersIcon as Users,
+  StarIcon as Star
+} from '@heroicons/react/24/outline';
 
 const API_BASE = '/api/admin';
 
@@ -218,13 +229,13 @@ const AdminXP = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#181f2a] pt-20 px-4">
+    <div className="min-h-screen pt-20 px-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <Card className="mb-8 border-green-400/30">
+        <Card className="mb-8 bg-[#2C2C2C] border-cyber-green/30">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-green-400">
-              <Trophy className="w-6 h-6" /> XP & Level Management System
+            <CardTitle className="flex items-center gap-2 text-cyber-green font-mono">
+              <Trophy className="w-6 h-6" /> ⚡ XP & Level Management System
             </CardTitle>
           </CardHeader>
         </Card>
@@ -232,39 +243,39 @@ const AdminXP = () => {
         {/* Level Management Section */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
           {/* Level Configuration */}
-          <Card className="border-blue-400/30">
+          <Card className="bg-[#2C2C2C] border-cyber-green/30">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-blue-400">
+              <CardTitle className="flex items-center gap-2 text-cyber-green font-mono">
                 <Settings className="w-5 h-5" /> Level Configuration
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <label className="text-sm text-gray-400">XP per Level</label>
+                <label className="text-sm text-cyber-green font-mono">XP per Level</label>
                 <Input
                   type="number"
                   value={levelConfig.xpPerLevel}
                   onChange={(e) => setLevelConfig(prev => ({ ...prev, xpPerLevel: Number(e.target.value) }))}
-                  className="mt-1"
+                  className="mt-1 bg-[#1A1A1A] border-cyber-green/50 text-white font-mono"
                 />
               </div>
               <div>
-                <label className="text-sm text-gray-400">Max Level</label>
+                <label className="text-sm text-cyber-green font-mono">Max Level</label>
                 <Input
                   type="number"
                   value={levelConfig.maxLevel}
                   onChange={(e) => setLevelConfig(prev => ({ ...prev, maxLevel: Number(e.target.value) }))}
-                  className="mt-1"
+                  className="mt-1 bg-[#1A1A1A] border-cyber-green/50 text-white font-mono"
                 />
               </div>
               <div>
-                <label className="text-sm text-gray-400">Level Multiplier</label>
+                <label className="text-sm text-cyber-green font-mono">Level Multiplier</label>
                 <Input
                   type="number"
                   step="0.1"
                   value={levelConfig.levelMultiplier}
                   onChange={(e) => setLevelConfig(prev => ({ ...prev, levelMultiplier: Number(e.target.value) }))}
-                  className="mt-1"
+                  className="mt-1 bg-[#1A1A1A] border-cyber-green/50 text-white font-mono"
                 />
               </div>
               <Button 
@@ -404,14 +415,15 @@ const AdminXP = () => {
               )}
             </div>
             {loading ? (
-              <div className="text-green-400 font-mono py-8 text-center">Loading leaderboard...</div>
+              <div className="text-cyber-green font-mono py-8 text-center">Loading leaderboard...</div>
             ) : error ? (
               <div className="text-red-400 font-mono py-8 text-center">{error}</div>
             ) : (
               <div className="overflow-x-auto rounded-lg shadow">
-                <table className="min-w-full bg-[#232b39] text-left rounded-lg">
+                <div className="min-w-[800px]">
+                  <table className="w-full bg-[#2C2C2C] text-left rounded-lg">
                   <thead>
-                    <tr className="text-green-400 text-xs uppercase">
+                    <tr className="text-cyber-green text-xs uppercase">
                       <th className="py-3 px-4">#</th>
                       {showBulkOperations && (
                         <th className="py-3 px-4">
@@ -506,6 +518,7 @@ const AdminXP = () => {
                     })}
                   </tbody>
                 </table>
+                </div>
               </div>
             )}
           </CardContent>

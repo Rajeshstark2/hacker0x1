@@ -5,9 +5,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Index from "./pages/Index";
 import Courses from "./pages/Courses";
+import CourseDetail from "./pages/CourseDetail";
 import CourseLearning from "./pages/CourseLearning";
 import Labs from "./pages/Labs";
 import Certificates from "./pages/Certificates";
+import CertificateVerification from "./pages/CertificateVerification";
 import Dashboard from "./pages/Dashboard";
 import AITutor from "./pages/AITutor";
 import Games from "./pages/Games";
@@ -28,6 +30,8 @@ import AdminCertificates from './pages/admin/AdminCertificates';
 import AdminCubes from './pages/admin/AdminCubes';
 import AdminPremium from './pages/admin/AdminPremium';
 import AdminXP from './pages/admin/AdminXP';
+import AdminAITutor from './pages/admin/AdminAITutor';
+import AdminHomepageStats from './pages/admin/AdminHomepageStats';
 import Header from './components/Header';
 import UserProfile from './pages/UserProfile';
 import RequireAuth from './components/RequireAuth';
@@ -36,13 +40,14 @@ import Billing from './pages/Billing';
 import AdminFeedback from './pages/admin/AdminFeedback';
 import { CubesProvider } from './context/CubesContext';
 import AdminReferrals from './pages/admin/AdminReferrals';
+import AdminAnnouncements from './pages/admin/AdminAnnouncements';
 import Refer from './pages/Refer';
 import SuccessCourseCompletion from './pages/SuccessCourseCompletion';
 import AdminGifts from './pages/admin/AdminGifts';
 import Gifts from './pages/Gifts';
 import { useEffect, useState } from 'react';
 import { useAuth } from './context/AuthContext';
-import { Gift as GiftIcon } from 'lucide-react';
+import { GiftIcon } from '@heroicons/react/24/outline';
 import { useNavigate } from 'react-router-dom';
 import { CourseAnalytics } from './pages/admin';
 import UserLevels from './pages/UserLevels';
@@ -133,6 +138,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/courses" element={<Courses />} />
+            <Route path="/course/:courseId" element={<CourseDetail />} />
             <Route path="/course/:courseId/learn" element={<CourseLearning />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
@@ -144,12 +150,14 @@ const App = () => (
             <Route element={<RequireAuth />}>
               <Route path="/labs" element={<Labs />} />
               <Route path="/certificates" element={<Certificates />} />
+              <Route path="/certificates/verify/:certificateNumber" element={<CertificateVerification />} />
               <Route path="/ai-tutor" element={<AITutor />} />
               <Route path="/games" element={<Games />} />
               <Route path="/games/:gameSlug" element={<GameDetail />} />
               <Route path="/purchase-cubes" element={<Premium />} />
               <Route path="/profile" element={<UserProfile />} />
               <Route path="/billing" element={<Billing />} />
+              <Route path="/refer" element={<Refer />} />
               <Route path="/user-levels" element={<UserLevels />} />
               <Route path="/settings" element={<Settings />} />
               {/* Admin Routes */}
@@ -162,19 +170,21 @@ const App = () => (
                 <Route path="courses/:courseId/modules" element={<AdminModules />} />
                 <Route path="users" element={<AdminUsers />} />
                 <Route path="cubes" element={<AdminCubes />} />
+                <Route path="ai-tutor" element={<AdminAITutor />} />
+                <Route path="homepage-stats" element={<AdminHomepageStats />} />
                 <Route path="premium" element={<AdminPremium />} />
                 <Route path="feedback" element={<AdminFeedback />} />
                 <Route path="games" element={<AdminGames />} />
                 <Route path="blogs" element={<AdminBlogs />} />
                 <Route path="certificates" element={<AdminCertificates />} />
                 <Route path="referrals" element={<AdminReferrals />} />
+                <Route path="announcements" element={<AdminAnnouncements />} />
                 <Route path="course-analytics" element={<CourseAnalytics />} />
                 <Route path="course-analytics/:courseId" element={<CourseAnalytics />} />
                 <Route path="xp" element={<AdminXP />} />
               </Route>
             </Route>
             <Route path="/blog" element={<Blog />} />
-            <Route path="/refer" element={<Refer />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </CubesProvider>

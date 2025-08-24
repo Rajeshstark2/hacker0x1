@@ -1,7 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useForm } from 'react-hook-form';
-import { Crown, Plus, Edit2, Trash2, TrendingUp, Package, DollarSign, Zap } from 'lucide-react';
+import {
+  PlusIcon as Plus,
+  PencilIcon as Edit2,
+  TrashIcon as Trash2,
+  ArrowTrendingUpIcon as TrendingUp,
+  CubeIcon as Package,
+  CurrencyDollarIcon as DollarSign,
+  BoltIcon as Zap,
+  StarIcon as Crown
+} from '@heroicons/react/24/outline';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -180,34 +189,34 @@ export default function AdminPremium() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#181f2a] p-6 flex items-center justify-center">
-        <div className="text-green-400 font-mono">Loading premium packages...</div>
+      <div className="min-h-screen p-6 flex items-center justify-center">
+        <div className="text-cyber-green font-mono">Loading premium packages...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#181f2a] p-6">
+    <div className="min-h-screen p-6">
       <div className="flex items-center gap-3 mb-8">
-        <Crown className="w-8 h-8 text-green-400" />
-        <h2 className="text-3xl font-bold text-green-400 font-mono">Premium Package Management</h2>
+        <Crown className="w-8 h-8 text-cyber-green" />
+        <h2 className="text-3xl font-bold section-header">👑 Premium Package Management</h2>
       </div>
 
       {/* Statistics Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-        <Card className="bg-[#232b39] border-green-400">
+        <Card className="bg-[#2C2C2C] border-cyber-green/30">
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
-              <Package className="w-8 h-8 text-green-400" />
+              <Package className="w-8 h-8 text-cyber-green" />
               <div>
-                <div className="text-2xl font-bold text-green-400">{stats.totalPackages || 0}</div>
+                <div className="text-2xl font-bold text-cyber-green">{stats.totalPackages || 0}</div>
                 <div className="text-xs text-gray-400">Total Packages</div>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-[#232b39] border-cyan-400">
+        <Card className="bg-[#2C2C2C] border-cyber-green/30">
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
               <TrendingUp className="w-8 h-8 text-cyan-400" />
@@ -219,7 +228,7 @@ export default function AdminPremium() {
           </CardContent>
         </Card>
 
-        <Card className="bg-[#232b39] border-yellow-400">
+        <Card className="bg-[#2C2C2C] border-cyber-green/30">
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
               <Crown className="w-8 h-8 text-yellow-400" />
@@ -231,7 +240,7 @@ export default function AdminPremium() {
           </CardContent>
         </Card>
 
-        <Card className="bg-[#232b39] border-purple-400">
+        <Card className="bg-[#2C2C2C] border-cyber-green/30">
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
               <DollarSign className="w-8 h-8 text-purple-400" />
@@ -246,9 +255,9 @@ export default function AdminPremium() {
 
       {/* Add Package Button */}
       <div className="mb-6">
-        <Button 
-          onClick={() => openModal()} 
-          className="bg-green-500 hover:bg-green-600 text-black font-mono"
+        <Button
+          onClick={() => openModal()}
+          className="bg-cyber-green hover:bg-cyber-green/80 text-black font-mono"
         >
           <Plus className="w-4 h-4 mr-2" />
           Add New Package
@@ -258,8 +267,8 @@ export default function AdminPremium() {
       {/* Packages Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {packages.map((pkg: PremiumPackage) => (
-          <Card key={pkg._id} className={`bg-[#232b39] border transition-all duration-300 ${
-            pkg.popular ? 'border-yellow-400/50 bg-yellow-400/5' : 'border-green-400/20 hover:border-green-400/60'
+          <Card key={pkg._id} className={`bg-[#2C2C2C] border transition-all duration-300 ${
+            pkg.popular ? 'border-yellow-400/50 bg-yellow-400/5' : 'border-cyber-green/30 hover:border-cyber-green/60'
           }`}>
             <CardHeader className="pb-4">
               <div className="flex items-center justify-between">
@@ -334,7 +343,7 @@ export default function AdminPremium() {
       {packages.length === 0 && !loading && (
         <div className="text-center py-12">
           <Package className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-          <h3 className="text-xl text-gray-400 mb-2">No Premium Packages</h3>
+          <h3 className="text-xl text-gray-400 mb-2 font-identity-secondary">No Premium Packages</h3>
           <p className="text-gray-500 mb-4">Create your first premium package to get started</p>
           <Button onClick={() => openModal()} className="bg-green-500 hover:bg-green-600 text-black">
             <Plus className="w-4 h-4 mr-2" />
@@ -345,18 +354,18 @@ export default function AdminPremium() {
 
       {/* Payments Analytics Section */}
       <div className="mt-12 mb-8">
-        <h3 className="text-2xl font-bold text-green-400 mb-4 font-mono flex items-center gap-2">
-          <DollarSign className="w-6 h-6 text-green-400" /> User Payments & Analytics
+        <h3 className="text-2xl font-bold section-header mb-4 flex items-center gap-2">
+          <DollarSign className="w-6 h-6 text-cyber-green" /> User Payments & Analytics
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-          <Card className="bg-[#232b39] border-green-400">
+          <Card className="bg-[#2C2C2C] border-cyber-green/30">
             <CardContent className="p-4">
-              <div className="text-lg text-green-400 font-mono">Total Revenue</div>
-              <div className="text-2xl font-bold text-green-400">₹{totalMoney}</div>
+              <div className="text-lg text-cyber-green font-mono">Total Revenue</div>
+              <div className="text-2xl font-bold text-cyber-green">₹{totalMoney}</div>
               <div className="text-xs text-gray-400">{totalCount} payments</div>
             </CardContent>
           </Card>
-          <Card className="bg-[#232b39] border-cyan-400">
+          <Card className="bg-[#2C2C2C] border-cyber-green/30">
             <CardContent className="p-4">
               <div className="text-lg text-cyan-400 font-mono">Today's Revenue</div>
               <div className="text-2xl font-bold text-cyan-400">₹{todayMoney}</div>
@@ -364,35 +373,37 @@ export default function AdminPremium() {
             </CardContent>
           </Card>
         </div>
-        <div className="overflow-x-auto rounded-lg shadow border border-green-400">
-          <table className="min-w-full divide-y divide-green-400/20 bg-[#232b39]">
+        <div className="overflow-x-auto rounded-lg shadow border border-cyber-green/30">
+          <div className="min-w-[700px]">
+            <table className="w-full divide-y divide-cyber-green/20 bg-[#2C2C2C]">
             <thead>
-              <tr>
-                <th className="px-4 py-2 text-left text-xs font-mono text-green-400">User</th>
-                <th className="px-4 py-2 text-left text-xs font-mono text-green-400">Email</th>
-                <th className="px-4 py-2 text-left text-xs font-mono text-green-400">Amount (₹)</th>
-                <th className="px-4 py-2 text-left text-xs font-mono text-green-400">Cubes</th>
-                <th className="px-4 py-2 text-left text-xs font-mono text-green-400">Package</th>
-                <th className="px-4 py-2 text-left text-xs font-mono text-green-400">Date</th>
+              <tr className="bg-[#181f2a]">
+                <th className="px-4 py-3 text-left text-xs font-mono text-cyber-green">User</th>
+                <th className="px-4 py-3 text-left text-xs font-mono text-cyber-green">Email</th>
+                <th className="px-4 py-3 text-left text-xs font-mono text-cyber-green">Amount (₹)</th>
+                <th className="px-4 py-3 text-left text-xs font-mono text-cyber-green">Cubes</th>
+                <th className="px-4 py-3 text-left text-xs font-mono text-cyber-green">Package</th>
+                <th className="px-4 py-3 text-left text-xs font-mono text-cyber-green">Date</th>
               </tr>
             </thead>
             <tbody>
               {payments.length === 0 ? (
-                <tr><td colSpan={6} className="text-center text-gray-400 py-6">No payments found.</td></tr>
+                <tr><td colSpan={6} className="text-center text-gray-400 py-6 font-mono">No payments found.</td></tr>
               ) : (
                 payments.map((p, i) => (
-                  <tr key={p._id || i} className="border-b border-green-400/10 hover:bg-green-400/5">
-                    <td className="px-4 py-2 text-white font-mono">{p.user?.name || 'User'}</td>
-                    <td className="px-4 py-2 text-gray-300 font-mono">{p.user?.email || ''}</td>
-                    <td className="px-4 py-2 text-green-400 font-bold font-mono">₹{p.amount}</td>
-                    <td className="px-4 py-2 text-green-400 font-mono flex items-center gap-1"><CubeIcon size={16} />{p.amount}</td>
-                    <td className="px-4 py-2 text-gray-300 font-mono">{p.metadata?.packageName || ''}</td>
-                    <td className="px-4 py-2 text-gray-400 font-mono">{new Date(p.createdAt).toLocaleString()}</td>
+                  <tr key={p._id || i} className="border-b border-[#2a3441] hover:bg-[#2a3441] transition-colors">
+                    <td className="px-4 py-3 text-cyber-green font-mono font-medium">{p.user?.name || 'User'}</td>
+                    <td className="px-4 py-3 text-gray-300 font-mono">{p.user?.email || ''}</td>
+                    <td className="px-4 py-3 text-cyber-green font-bold font-mono">₹{p.amount}</td>
+                    <td className="px-4 py-3 text-cyber-green font-mono flex items-center gap-1"><CubeIcon size={16} />{p.amount}</td>
+                    <td className="px-4 py-3 text-gray-300 font-mono">{p.metadata?.packageName || ''}</td>
+                    <td className="px-4 py-3 text-gray-400 font-mono">{new Date(p.createdAt).toLocaleString()}</td>
                   </tr>
                 ))
               )}
             </tbody>
           </table>
+          </div>
         </div>
       </div>
 

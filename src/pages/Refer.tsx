@@ -4,22 +4,23 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { 
-  Users, 
-  Gift, 
-  Trophy, 
-  Copy, 
-  Share2, 
-  Crown, 
-  Zap, 
-  Target,
-  Award,
-  TrendingUp,
-  Mail,
-  MessageCircle,
-  Twitter,
-  Facebook
-} from 'lucide-react';
+import {
+  UsersIcon as Users,
+  GiftIcon as Gift,
+  TrophyIcon as Trophy,
+  ClipboardDocumentIcon as Copy,
+  ShareIcon as Share2,
+  StarIcon as Crown,
+  BoltIcon as Zap,
+  ArrowsPointingOutIcon as Target,
+  TrophyIcon as Award,
+  ArrowTrendingUpIcon as TrendingUp,
+  EnvelopeIcon as Mail,
+  ChatBubbleLeftRightIcon as MessageCircle,
+  HashtagIcon as Twitter,
+  UserGroupIcon as Facebook,
+  CameraIcon as Instagram
+} from '@heroicons/react/24/outline';
 import { useToast } from '@/hooks/use-toast';
 import { Progress } from '@/components/ui/progress';
 import { CubeIcon } from '../components/CubesDisplay';
@@ -175,8 +176,8 @@ const ReferFriend = () => {
         animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">
-            <span className="text-primary neon-text">REFER</span>{' '}
+          <h1 className="text-4xl md:text-6xl font-bold mb-4 font-iceland">
+            <span className="text-primary">REFER</span>{' '}
             <span className="text-secondary">FRIENDS</span>
           </h1>
           <p className="text-xl text-muted-foreground font-mono max-w-2xl mx-auto">
@@ -190,7 +191,7 @@ const ReferFriend = () => {
         animate={{ opacity: 1, y: 0 }}
         className="mb-8 flex flex-col items-center justify-center"
       >
-        <div className="bg-black/70 border border-green-500 rounded-xl px-6 py-4 flex flex-col md:flex-row items-center gap-4 text-lg font-mono text-green-300 shadow-lg">
+        <div className="bg-cyber-charcoal/80 border border-green-500 rounded-xl px-6 py-4 flex flex-col md:flex-row items-center gap-4 text-lg font-mono text-green-300 shadow-lg">
           <span className="flex items-center gap-2"><CubeIcon size={20} /> You earn: <span className="font-bold text-green-400">+{referralConfig.cubesForReferrer} cubes</span></span>
           <span className="hidden md:inline-block text-green-500 mx-2">|</span>
           <span className="flex items-center gap-2"><CubeIcon size={20} /> Your friend earns: <span className="font-bold text-green-400">+{referralConfig.cubesForNewUser} cubes</span></span>
@@ -376,7 +377,7 @@ const ReferFriend = () => {
                       return (
                       <motion.div 
                           key={tier._id || tier.name} 
-                          className={`bg-black rounded-xl p-6 border border-gray-700 ${unlocked ? 'border-green-400' : ''}`}
+                          className={`bg-cyber-charcoal/80 rounded-xl p-6 border border-gray-700 ${unlocked ? 'border-green-400' : ''}`}
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: index * 0.1 }}

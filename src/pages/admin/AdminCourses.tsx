@@ -1,7 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useForm } from 'react-hook-form';
-import { Plus, Edit, Trash2, Search, Filter } from 'lucide-react';
+import {
+  PlusIcon as Plus,
+  PencilIcon as Edit,
+  TrashIcon as Trash2,
+  MagnifyingGlassIcon as Search,
+  FunnelIcon as Filter
+} from '@heroicons/react/24/outline';
 import RichTextEditor from '../../components/RichTextEditor';
 import { useNavigate } from 'react-router-dom';
 
@@ -40,6 +46,10 @@ export default function AdminCourses() {
   const [confirmDelete, setConfirmDelete] = useState(null);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [templateFile, setTemplateFile] = useState<File | null>(null);
+  const [templatePreview, setTemplatePreview] = useState<string>('');
+  const [availableTemplates, setAvailableTemplates] = useState<any[]>([]);
+
   const { register, handleSubmit, reset, setValue, watch, formState: { errors } } = useForm({
     defaultValues: {
       title: '',
@@ -74,18 +84,22 @@ export default function AdminCourses() {
     setLoading(true);
     Promise.all([
       fetchWithAuth('/api/admin/courses'),
-      fetchWithAuth('/api/courses/course-stats-detailed')
+      fetchWithAuth('/api/courses/course-stats-detailed'),
+      fetchWithAuth('/api/admin/certificate-templates')
     ])
-      .then(async ([coursesRes, statsRes]) => {
+      .then(async ([coursesRes, statsRes, templatesRes]) => {
         const coursesData = await coursesRes.json();
         const statsData = await statsRes.json();
+        const templatesData = templatesRes.ok ? await templatesRes.json() : [];
         setCourses(coursesData);
         setCourseStats(statsData);
+        setAvailableTemplates(Array.isArray(templatesData) ? templatesData : []);
       })
       .catch((err) => {
         console.error('Error fetching data:', err);
         setError('Failed to load courses');
         setCourseStats([]); // Ensure courseStats is always an array
+        setAvailableTemplates([]);
       })
       .finally(() => setLoading(false));
   }, [modalOpen, confirmDelete]);
@@ -115,54 +129,100 @@ export default function AdminCourses() {
 
   // Add/Edit course
   const onSubmit = async (data) => {
-    setError('');
-    setSuccess('');
-    
-    const payload = {
-      ...data,
-      xp: Number(data.xp),
-      tags: data.tags.split(',').map(t => t.trim()).filter(Boolean),
-      certificate: {
-        enabled: data.certificate.enabled,
-        minScore: data.certificate.enabled ? Number(data.certificate.minScore) : 70
-      },
-      price: Number(data.cubeCost) > 0 ? 'Premium' : 'Free'
-    };
-
     try {
-      if (editId) {
-        await fetchWithAuth(`/api/admin/update-course/${editId}`, {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-        await fetchWithAuth(`/api/admin/courses/${editId}/cube-cost`, {
-          method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({ cubeCost: data.cubeCost })
-        });
-        setSuccess('Course updated successfully!');
-      } else {
-        await fetchWithAuth('/api/admin/create-course', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-        setSuccess('Course created successfully!');
+      setError('');
+      setSuccess('');
+      
+      // Handle file upload if template is selected
+      let templatePath = data.certificate?.templatePath || '';
+      
+      // If editing and no new template uploaded, preserve existing template path
+      if (editId && !templateFile && data.certificate?.templatePath) {
+        templatePath = data.certificate.templatePath;
+        console.log('Preserving existing template path:', templatePath);
       }
       
-      setTimeout(() => {
-      setModalOpen(false);
-        setSuccess('');
-      }, 1500);
+      if (templateFile) {
+        const formData = new FormData();
+        formData.append('template', templateFile);
+        formData.append('courseId', editId || 'new');
+        
+        const uploadResponse = await fetchWithAuth('/api/admin/upload-certificate-template', {
+          method: 'POST',
+          body: formData
+          // Don't set Content-Type header for FormData uploads
+          // The browser will set it automatically with the correct boundary
+        });
+        
+        if (uploadResponse.ok) {
+          const uploadData = await uploadResponse.json();
+          templatePath = uploadData.templatePath;
+          console.log('New template uploaded, path:', templatePath);
+        } else {
+          throw new Error('Failed to upload template');
+        }
+      }
+      
+      // Update data with template path and ensure proper data types
+      console.log('Form data before conversion:', data);
+      console.log('cubeCost before conversion:', data.cubeCost, 'Type:', typeof data.cubeCost);
+      
+      const courseData = {
+        ...data,
+        xp: Number(data.xp),
+        cubeCost: Number(data.cubeCost),
+        certificate: {
+          ...data.certificate,
+          templatePath
+        }
+      };
+      
+      console.log('Course data after conversion:', courseData);
+      console.log('cubeCost after conversion:', courseData.cubeCost, 'Type:', typeof courseData.cubeCost);
+      
+      if (editId) {
+        // Update existing course
+        const response = await fetchWithAuth(`/api/admin/update-course/${editId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(courseData)
+        });
+        
+        if (response.ok) {
+          setSuccess('Course updated successfully!');
+          setModalOpen(false);
+          setEditId(null);
+          reset();
+          setTemplateFile(null);
+          setTemplatePreview('');
+          fetchWithAuth('/api/admin/courses'); // Re-fetch courses to update stats
+        } else {
+          const errorData = await response.json();
+          setError(errorData.message || 'Failed to update course');
+        }
+      } else {
+        // Create new course
+        const response = await fetchWithAuth(`/api/admin/create-course`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(courseData)
+        });
+        
+        if (response.ok) {
+          setSuccess('Course created successfully!');
+          setModalOpen(false);
+          reset();
+          setTemplateFile(null);
+          setTemplatePreview('');
+          fetchWithAuth('/api/admin/courses'); // Re-fetch courses to update stats
+        } else {
+          const errorData = await response.json();
+          setError(errorData.message || 'Failed to create course');
+        }
+      }
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to save course');
+      setError('An error occurred while saving the course');
+      console.error('Error saving course:', err);
     }
   };
 
@@ -207,10 +267,10 @@ export default function AdminCourses() {
     <div>
       {/* Page Header with Add Button */}
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-bold text-[#39ff14]">Course Management</h2>
-        <button 
-          onClick={() => openModal()} 
-          className="bg-[#39ff14] text-black px-6 py-3 rounded-lg font-mono font-bold shadow-lg hover:bg-[#00ffff] transition-all duration-300 transform hover:scale-105"
+        <h2 className="text-2xl font-bold section-header">Course Management</h2>
+        <button
+          onClick={() => openModal()}
+          className="bg-cyber-green text-black px-6 py-3 rounded-lg font-mono font-bold shadow-lg hover:bg-cyber-green/80 transition-all duration-300 transform hover:scale-105"
         >
           ➕ Add New Course
         </button>
@@ -224,28 +284,28 @@ export default function AdminCourses() {
       )}
 
       {/* Card Container */}
-      <div className="bg-[#232b39] rounded-lg shadow-lg p-6 border border-cyan-400">
+      <div className="bg-[#2C2C2C] rounded-xl shadow-lg p-6 border border-cyber-green/30">
         {/* Search and Filter Controls */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
-          <input 
-            value={search} 
-            onChange={e => setSearch(e.target.value)} 
-            className="flex-1 bg-black border border-green-400 rounded px-4 py-2 text-white font-mono focus:outline-none focus:ring-2 focus:ring-[#39ff14]" 
-            placeholder="Search courses..." 
+          <input
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+            className="flex-1 bg-[#1A1A1A] border border-cyber-green/50 rounded-lg px-4 py-2 text-white font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
+            placeholder="Search courses..."
           />
-          <select 
-            value={filter} 
-            onChange={e => setFilter(e.target.value)} 
-            className="bg-black border border-cyan-400 rounded px-4 py-2 text-cyan-400 font-mono"
+          <select
+            value={filter}
+            onChange={e => setFilter(e.target.value)}
+            className="bg-[#1A1A1A] border border-cyber-green/50 rounded-lg px-4 py-2 text-cyber-green font-mono"
           >
             <option value="All">Type: All</option>
             <option value="Free">Free</option>
             <option value="Premium">Premium</option>
           </select>
-          <select 
-            value={sort} 
-            onChange={e => setSort(e.target.value)} 
-            className="bg-black border border-cyan-400 rounded px-4 py-2 text-cyan-400 font-mono"
+          <select
+            value={sort}
+            onChange={e => setSort(e.target.value)}
+            className="bg-[#1A1A1A] border border-cyber-green/50 rounded-lg px-4 py-2 text-cyber-green font-mono"
           >
             <option value="title">Sort: Title</option>
             <option value="xp">Sort: XP</option>
@@ -255,13 +315,13 @@ export default function AdminCourses() {
         {/* Table */}
         {loading ? (
           <div className="text-center py-8">
-            <div className="text-cyan-400 font-mono text-lg">🔄 Loading courses...</div>
+            <div className="text-cyber-green font-mono text-lg">🔄 Loading courses...</div>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto rounded-lg">
             <table className="min-w-full font-mono text-white">
               <thead>
-                <tr className="bg-[#181f2a] text-[#39ff14]">
+                <tr className="bg-[#181f2a] text-cyber-green">
                   <th className="px-4 py-3 text-left">Title</th>
                   <th className="px-4 py-3 text-left">Instructor</th>
                   <th className="px-4 py-3 text-center">XP</th>
@@ -397,7 +457,13 @@ export default function AdminCourses() {
                   <label className="block text-green-400 mb-2 font-semibold">XP Points *</label>
                   <input 
                     type="number" 
-                    {...register('xp', { required: 'XP is required', min: { value: 0, message: 'XP must be positive' } })} 
+                    min={0}
+                    step={1}
+                    {...register('xp', { 
+                      required: 'XP is required', 
+                      min: { value: 0, message: 'XP must be positive' },
+                      valueAsNumber: true
+                    })} 
                     className="w-full px-4 py-2 rounded bg-black border border-green-400 text-white font-mono focus:outline-none focus:ring-2 focus:ring-[#39ff14]" 
                     placeholder="0"
                   />
@@ -409,7 +475,12 @@ export default function AdminCourses() {
                   <input
                     type="number"
                     min={0}
-                    {...register('cubeCost', { required: 'Cube cost is required', min: { value: 0, message: 'Cube cost must be 0 or more' } })}
+                    step={1}
+                    {...register('cubeCost', { 
+                      required: 'Cube cost is required', 
+                      min: { value: 0, message: 'Cube cost must be 0 or more' },
+                      valueAsNumber: true
+                    })}
                     className="w-full px-4 py-2 rounded bg-black border border-green-400 text-white font-mono focus:outline-none focus:ring-2 focus:ring-[#39ff14]"
                     placeholder="0"
                   />
@@ -502,42 +573,58 @@ export default function AdminCourses() {
                     </div>
                     {/* Certificate Template Upload */}
                     <div className="mt-4">
-                      <label className="block text-green-400 mb-2 font-semibold">Certificate Template PDF</label>
-                      <input
-                        type="file"
-                        accept="application/pdf"
-                        onChange={async (e) => {
-                          if (!e.target.files || !editId) return;
-                          const file = e.target.files[0];
-                          const formData = new FormData();
-                          formData.append('certificate', file);
-                          try {
-                            const res = await fetch(`/api/admin/courses/${editId}/certificate-template`, {
-                              method: 'POST',
-                              body: formData,
-                              headers: {
-                                Authorization: `Bearer ${localStorage.getItem('token')}`
+                      <label className="block text-green-400 mb-2 font-semibold">Certificate Template (PDF)</label>
+                      <div className="space-y-3">
+                        {/* Choose existing template */}
+                        {availableTemplates.length > 0 && (
+                          <div className="flex items-center gap-3">
+                            <select
+                              value={watch('certificate.templatePath') || ''}
+                              onChange={(e) => setValue('certificate.templatePath', e.target.value)}
+                              className="w-full bg-[#1A1A1A] border border-green-400/50 rounded px-3 py-2 text-gray-200"
+                            >
+                              <option value="">-- Select existing template --</option>
+                              {availableTemplates.map(t => (
+                                <option key={t.fileName} value={t.templatePath}>
+                                  {t.fileName} ({(t.size / 1024 / 1024).toFixed(2)} MB)
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                        )}
+                        {/* Or upload new */}
+                        <div className="flex items-center gap-3">
+                          <input
+                            type="file"
+                            accept=".pdf"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) {
+                                setTemplateFile(file);
+                                setValue('certificate.templatePath', ''); // prefer uploaded file
+                                const url = URL.createObjectURL(file);
+                                setTemplatePreview(url);
                               }
-                            });
-                            const data = await res.json();
-                            if (res.ok) {
-                              setValue('certificate', {
-                                ...watch('certificate'),
-                                templatePath: data.templatePath
-                              });
-                              setSuccess('Certificate template uploaded!');
-                            } else {
-                              setError(data.message || 'Failed to upload template');
-                            }
-                          } catch (err) {
-                            setError('Failed to upload template');
-                          }
-                        }}
-                        className="w-full px-4 py-2 rounded bg-black border border-green-400 text-white font-mono focus:outline-none focus:ring-2 focus:ring-[#39ff14]"
-                      />
-                      {watch('certificate')?.templatePath && (
-                        <div className="mt-2 text-cyan-400 text-sm">Current template: <a href={watch('certificate').templatePath} target="_blank" rel="noopener noreferrer" className="underline">View PDF</a></div>
-                      )}
+                            }}
+                            className="block w-full text-sm text-gray-300 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-green-400 file:text-black hover:file:bg-green-300"
+                          />
+                        </div>
+
+                        {/* Template Preview */}
+                        {(templatePreview || watch('certificate.templatePath')) && (
+                          <div className="mt-3">
+                            <p className="text-sm text-green-300 mb-2">Template Selected:</p>
+                            <div className="bg-gray-800 border border-green-400 rounded p-3">
+                              {templateFile ? (
+                                <p className="text-sm text-green-300">📄 {templateFile?.name} ({(templateFile?.size / 1024 / 1024).toFixed(2)} MB)</p>
+                              ) : (
+                                <p className="text-sm text-green-300">📄 {watch('certificate.templatePath')}</p>
+                              )}
+                              <p className="text-xs text-gray-400 mt-1">This template will be used to generate certificates for this course.</p>
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     </div>
                     {/* Google Drive URL Option */}
                     <div className="mt-4">

@@ -10,28 +10,28 @@ import TableCell from '@tiptap/extension-table-cell';
 import TableHeader from '@tiptap/extension-table-header';
 import Placeholder from '@tiptap/extension-placeholder';
 import TextAlign from '@tiptap/extension-text-align';
-import { 
-  Bold, 
-  Italic, 
-  List, 
-  ListOrdered, 
-  Quote, 
-  Code, 
-  Image as ImageIcon,
-  Link as LinkIcon,
-  Table as TableIcon,
-  AlignLeft,
-  AlignCenter,
-  AlignRight,
-  AlignJustify,
-  Minus,
-  Eye,
-  EyeOff,
-  Download,
-  Upload,
-  Play,
-  FileText
-} from 'lucide-react';
+import {
+  BoldIcon as Bold,
+  ItalicIcon as Italic,
+  ListBulletIcon as List,
+  QueueListIcon as ListOrdered,
+  ChatBubbleLeftIcon as Quote,
+  CodeBracketIcon as Code,
+  PhotoIcon as ImageIcon,
+  LinkIcon,
+  TableCellsIcon as TableIcon,
+  ArrowLeftIcon as AlignLeft, // Use a valid icon for left alignment
+  Bars3CenterLeftIcon as AlignCenter, // Use a valid icon for center alignment
+  ArrowRightIcon as AlignRight, // Use a valid icon for right alignment
+  Bars3Icon as AlignJustify, // Use a valid icon for justify alignment
+  MinusIcon as Minus,
+  EyeIcon as Eye,
+  EyeSlashIcon as EyeOff,
+  ArrowDownTrayIcon as Download,
+  ArrowUpTrayIcon as Upload,
+  PlayIcon as Play,
+  DocumentTextIcon as FileText
+} from '@heroicons/react/24/outline';
 
 interface RichTextEditorProps {
   content: string;

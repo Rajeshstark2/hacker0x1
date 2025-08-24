@@ -3,39 +3,59 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Custom Identity Font Classes */
+.font-identity-primary {
+  font-family: 'Iceland', cursive;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.font-identity-secondary {
+  font-family: 'Iceland', cursive;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+
 /* Cyberpunk Design System */
 
 @layer base {
   :root {
-    --background: 10 15% 8%;
-    --foreground: 120 100% 85%;
+    /* Deep charcoal background */
+    --background: 0 0% 10%;
+    --foreground: 0 0% 90%;
 
-    --card: 10 15% 12%;
-    --card-foreground: 120 100% 85%;
+    /* Dark panels with subtle warmth */
+    --card: 210 10% 15%;
+    --card-foreground: 0 0% 90%;
 
-    --popover: 10 15% 12%;
-    --popover-foreground: 120 100% 85%;
+    --popover: 210 10% 15%;
+    --popover-foreground: 0 0% 90%;
 
-    --primary: 120 100% 50%;
-    --primary-foreground: 10 15% 8%;
+    /* Bright green primary */
+    --primary: 84 96% 53%;
+    --primary-foreground: 0 0% 0%;
 
-    --secondary: 197 100% 45%;
-    --secondary-foreground: 10 15% 8%;
+    /* Bright green for secondary */
+    --secondary: 84 96% 53%;
+    --secondary-foreground: 0 0% 0%;
 
-    --muted: 10 15% 15%;
-    --muted-foreground: 120 20% 60%;
+    /* Subtle muted tones */
+    --muted: 210 10% 18%;
+    --muted-foreground: 0 0% 65%;
 
-    --accent: 120 100% 45%;
-    --accent-foreground: 10 15% 8%;
+    /* Accent with muted green */
+    --accent: 100 18% 40%;
+    --accent-foreground: 0 0% 98%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 120 30% 25%;
-    --input: 120 30% 20%;
-    --ring: 120 100% 50%;
+    /* Subtle borders */
+    --border: 210 15% 20%;
+    --input: 210 15% 18%;
+    --ring: 100 15% 35%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
   }
 }
 
@@ -46,7 +66,8 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    transition: background-color 0.3s ease;
   }
 
   /* Improve scrolling */
@@ -303,23 +324,7 @@
   }
 }
 
-@keyframes neon-glow {
-  0%, 100% {
-    text-shadow: 0 0 5px #00ff41, 0 0 10px #00ff41, 0 0 15px #00ff41;
-  }
-  50% {
-    text-shadow: 0 0 10px #00ff41, 0 0 20px #00ff41, 0 0 30px #00ff41;
-  }
-}
-
-@keyframes neon-pulse {
-  0%, 100% {
-    box-shadow: 0 0 5px #00ff41, 0 0 10px #00ff41;
-  }
-  50% {
-    box-shadow: 0 0 15px #00ff41, 0 0 25px #00ff41;
-  }
-}
+/* Removed neon glow animations - using flat colors now */
 
 @keyframes typing {
   from { width: 0 }
@@ -341,9 +346,21 @@
 }
 
 @keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0% {
+    background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%, 0% 0%;
+  }
+  25% {
+    background-position: 100% 20%, 80% 100%, 20% 80%, 80% 20%, 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%, 0% 100%, 100% 0%, 0% 0%, 0% 0%;
+  }
+  75% {
+    background-position: 20% 80%, 80% 20%, 80% 100%, 20% 80%, 0% 0%;
+  }
+  100% {
+    background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%, 0% 0%;
+  }
 }
 
 @keyframes grid-line-horizontal {
@@ -360,18 +377,12 @@
   animation: glitch 2s infinite;
 }
 
-.neon-text {
-  animation: neon-glow 2s ease-in-out infinite alternate;
-}
-
-.neon-border {
-  animation: neon-pulse 2s ease-in-out infinite alternate;
-}
+/* Removed neon classes - using flat colors now */
 
 .typing-effect {
   overflow: hidden;
   white-space: nowrap;
-  border-right: 2px solid #00ff41;
+  border-right: 2px solid #94fc13;
   animation: typing 3s steps(30, end), blink 0.75s step-end infinite;
 }
 
@@ -379,31 +390,110 @@
   animation: float 6s ease-in-out infinite;
 }
 
+/* Legacy glass-card for backward compatibility */
 .glass-card {
-  background: rgba(16, 20, 24, 0.8);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 255, 65, 0.2);
+  background: rgba(26, 26, 26, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid #94fc13;
+  border-radius: 12px;
   transition: all 0.3s ease;
 }
 
 .glass-card:hover {
-  box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
+  border-color: #94fc13;
+}
+
+/* HTB-style cards with semi-transparent background */
+.htb-card {
+  background: rgba(42, 46, 51, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(74, 112, 67, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.htb-card:hover {
+  background: rgba(42, 46, 51, 0.9);
+  border-color: rgba(91, 138, 86, 0.5);
+  box-shadow: 0 8px 25px rgba(74, 112, 67, 0.1);
+  transform: translateY(-4px);
+}
+
+.htb-card-premium {
+  background: linear-gradient(135deg, rgba(42, 46, 51, 0.8) 0%, rgba(58, 62, 67, 0.8) 100%);
+  border-color: rgba(255, 215, 0, 0.4);
+}
+
+.htb-card-featured {
+  background: linear-gradient(135deg, rgba(42, 46, 51, 0.9) 0%, rgba(26, 26, 26, 0.9) 100%);
+  border-color: rgba(74, 112, 67, 0.6);
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  .htb-card {
+    padding: 1rem;
+  }
+
+  .htb-card:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Reduce motion for mobile performance */
+  .htb-card {
+    transition: all 0.2s ease;
+  }
+
+  /* Optimize text sizes for mobile */
+  .font-identity-primary {
+    letter-spacing: 0.01em;
+  }
+
+  .font-identity-secondary {
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Improved responsive grid for cards */
+@media (min-width: 640px) and (max-width: 1024px) {
+  .htb-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .htb-card-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
 }
 
 .terminal-border {
-  border: 2px solid #00ff41;
-  box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+  border: 2px solid #94fc13;
 }
 
 .cyber-gradient {
-  background: linear-gradient(135deg, #00ff41 0%, #00bcd4 100%);
+  background: linear-gradient(135deg, #94fc13 0%, #94fc13 100%);
 }
 
 .matrix-bg {
-  background-image: 
-    radial-gradient(circle at 20% 50%, rgba(0, 255, 65, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(0, 188, 212, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 40% 80%, rgba(0, 255, 65, 0.05) 0%, transparent 50%);
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(148, 252, 19, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 80% at 80% 30%, rgba(74, 112, 67, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 60% at 40% 80%, rgba(53, 94, 63, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 120% 80% at 60% 20%, rgba(91, 138, 86, 0.06) 0%, transparent 50%),
+    linear-gradient(135deg,
+      rgba(26, 26, 26, 1) 0%,
+      rgba(20, 20, 20, 0.95) 25%,
+      rgba(15, 15, 15, 0.9) 50%,
+      rgba(10, 10, 10, 0.95) 75%,
+      rgba(5, 5, 5, 1) 100%
+    );
+  background-size: 100% 100%, 80% 80%, 120% 120%, 90% 90%, 100% 100%;
+  background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%, 0% 0%;
+  animation: gradient-shift 20s ease-in-out infinite;
 }
 
 /* Enhanced Animation Classes */
@@ -422,7 +512,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(45deg, transparent, rgba(0, 255, 65, 0.2), transparent);
+  background: linear-gradient(45deg, transparent, rgba(91, 138, 86, 0.25), transparent);
   transform: translateX(-100%);
   transition: transform 0.6s ease;
 }
@@ -466,8 +556,8 @@
 /* Grid Animation */
 .animate-grid {
   background-image:
-    linear-gradient(rgba(0, 255, 65, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 255, 65, 0.1) 1px, transparent 1px);
+    linear-gradient(rgba(148, 252, 19, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 252, 19, 0.15) 1px, transparent 1px);
   background-size: 50px 50px;
   animation: grid-line-horizontal 20s linear infinite, grid-line-vertical 20s linear infinite;
 }
@@ -480,13 +570,13 @@
   left: 0;
   width: 100%;
   height: 4px;
-  background-color: rgba(0, 255, 65, 0.3);
+  background-color: rgba(74, 112, 67, 0.25);
   animation: scan-line 3s linear infinite;
 }
 
 /* Text Gradients */
 .text-gradient {
-  background: linear-gradient(-45deg, #00ff41, #00bcd4, #9c27b0, #00ff41);
+  background: linear-gradient(-45deg, #4A7043, #355E3F, #5B8A56, #4A7043);
   background-size: 400% 400%;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -539,13 +629,13 @@
   transform-origin: bottom left;
 }
 
-/* Glow on hover */
+/* Hover effects without glow */
 .glow-hover {
   transition: all 0.3s ease;
 }
 
 .glow-hover:hover {
-  box-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
+  border-color: #94fc13;
 }
 
 /* Particle Background */
@@ -560,7 +650,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-image: radial-gradient(rgba(0, 255, 65, 0.15) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(74, 112, 67, 0.12) 1px, transparent 1px);
   background-size: 30px 30px;
   pointer-events: none;
 }
@@ -581,13 +671,13 @@
   pointer-events: none;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(0,255,65,0.08) 0px,
-    rgba(0,255,65,0.08) 2px,
+    rgba(74,112,67,0.06) 0px,
+    rgba(74,112,67,0.06) 2px,
     transparent 2px,
     transparent 20px
   );
   animation: matrix-fall 2s linear infinite;
-  opacity: 0.7;
+  opacity: 0.6;
 }
 
 @keyframes matrix-fall {
@@ -604,11 +694,11 @@
   background: linear-gradient(
     to bottom,
     rgba(0,0,0,0) 48%,
-    rgba(0,255,65,0.12) 50%,
+    rgba(74,112,67,0.1) 50%,
     rgba(0,0,0,0) 52%
   );
   mix-blend-mode: lighten;
-  opacity: 0.5;
+  opacity: 0.4;
   animation: scan-move 3s linear infinite;
 }
 
@@ -620,16 +710,16 @@
 /* Custom Cyberpunk Scrollbar for Auth Card */
 .auth-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #80FF0010 transparent;
+  scrollbar-color: rgba(74, 112, 67, 0.3) transparent;
 }
 .auth-scrollbar::-webkit-scrollbar {
   width: 8px;
   background: transparent;
 }
 .auth-scrollbar::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #80FF00 0%, #00bcd4 100%);
+  background: linear-gradient(135deg, #4A7043 0%, #355E3F 100%);
   border-radius: 8px;
-  box-shadow: 0 0 8px #80FF0044;
+  box-shadow: 0 0 6px rgba(74, 112, 67, 0.3);
 }
 .auth-scrollbar::-webkit-scrollbar-track {
   background: transparent;
@@ -641,4 +731,205 @@
 }
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Interactive Element Highlights */
+.interactive-highlight {
+  transition: all 0.3s ease;
+}
+
+.interactive-highlight:hover {
+  background-color: rgba(91, 138, 86, 0.25);
+  border-color: rgba(91, 138, 86, 0.5);
+}
+
+.interactive-highlight:active,
+.interactive-highlight:focus {
+  background-color: rgba(91, 138, 86, 0.3);
+  box-shadow: 0 0 0 2px rgba(74, 112, 67, 0.3);
+}
+
+/* Card Hover Effects */
+.card-hover {
+  transition: all 0.3s ease;
+  border: 1px solid rgba(74, 112, 67, 0.2);
+}
+
+.card-hover:hover {
+  border-color: rgba(91, 138, 86, 0.4);
+  box-shadow: 0 4px 12px rgba(74, 112, 67, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Button Active States */
+.btn-active {
+  background-color: rgba(91, 138, 86, 0.2) !important;
+  border-color: #5B8A56 !important;
+  color: #E6E6E6 !important;
+}
+
+/* Identity Font Enhancements for Key Areas */
+
+/* Main Brand/Logo Text */
+.brand-text {
+  font-family: 'Iceland', cursive;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #94fc13;
+}
+
+/* Section Headers */
+.section-header {
+  font-family: 'Iceland', cursive;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #94fc13;
+}
+
+/* Navigation Items */
+.nav-text {
+  font-family: 'Iceland', cursive;
+  font-weight: 500;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.nav-text:hover {
+  color: #94fc13;
+  transform: scale(1.05);
+}
+
+/* Button Text */
+.btn-text {
+  font-family: 'Iceland', cursive;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Card Titles */
+.card-title {
+  font-family: 'Iceland', cursive;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Hero Text */
+.hero-text {
+  font-family: 'Iceland', cursive;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #94fc13;
+}
+
+/* Cyberpunk Identity Enhancement */
+.cyber-identity {
+  font-family: 'Iceland', cursive;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #94fc13;
+}
+
+/* Enhanced Smooth Section Transitions */
+.section-transition {
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.section-fade-in {
+  position: relative;
+}
+
+.section-fade-in::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  background: linear-gradient(
+    to bottom,
+    rgba(26, 26, 26, 1) 0%,
+    rgba(26, 26, 26, 0.95) 20%,
+    rgba(26, 26, 26, 0.8) 40%,
+    rgba(26, 26, 26, 0.5) 60%,
+    rgba(26, 26, 26, 0.2) 80%,
+    rgba(26, 26, 26, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.section-fade-out {
+  position: relative;
+}
+
+.section-fade-out::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  background: linear-gradient(
+    to top,
+    rgba(26, 26, 26, 1) 0%,
+    rgba(26, 26, 26, 0.95) 20%,
+    rgba(26, 26, 26, 0.8) 40%,
+    rgba(26, 26, 26, 0.5) 60%,
+    rgba(26, 26, 26, 0.2) 80%,
+    rgba(26, 26, 26, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Enhanced Hero to Section Transition */
+.hero-to-section-transition {
+  background: linear-gradient(
+    to bottom,
+    rgba(26, 26, 26, 0.1) 0%,
+    rgba(26, 26, 26, 0.3) 20%,
+    rgba(26, 26, 26, 0.5) 40%,
+    rgba(26, 26, 26, 0.7) 60%,
+    rgba(26, 26, 26, 0.9) 80%,
+    rgba(26, 26, 26, 1) 100%
+  );
+}
+
+/* Sophisticated Home Page Gradient */
+.home-page-gradient {
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 0%, rgba(148, 252, 19, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 100% at 0% 50%, rgba(74, 112, 67, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 100% at 100% 50%, rgba(53, 94, 63, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 120% 80% at 50% 100%, rgba(91, 138, 86, 0.04) 0%, transparent 50%),
+    linear-gradient(180deg,
+      rgba(26, 26, 26, 1) 0%,
+      rgba(22, 22, 22, 0.98) 20%,
+      rgba(18, 18, 18, 0.95) 40%,
+      rgba(15, 15, 15, 0.92) 60%,
+      rgba(12, 12, 12, 0.95) 80%,
+      rgba(10, 10, 10, 1) 100%
+    );
+  min-height: 100vh;
+  position: relative;
+}
+
+.home-page-gradient::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(148, 252, 19, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(148, 252, 19, 0.02) 0%, transparent 40%),
+    radial-gradient(circle at 40% 60%, rgba(74, 112, 67, 0.02) 0%, transparent 40%);
+  animation: gradient-shift 30s ease-in-out infinite;
+  pointer-events: none;
 }

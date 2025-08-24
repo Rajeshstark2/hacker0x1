@@ -365,17 +365,17 @@ const AdminReferrals: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#181f2a] p-6 flex items-center justify-center">
-        <div className="text-green-400 text-xl font-mono">Loading referral analytics...</div>
+      <div className="min-h-screen p-6 flex items-center justify-center">
+        <div className="text-cyber-green text-xl font-mono">Loading referral analytics...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#181f2a] p-6">
+    <div className="min-h-screen p-6">
       {/* Header */}
       <div className="mb-8">
-        <h1 style={{ color: '#80FF00', fontFamily: 'Share Tech Mono, Fira Mono, VT323, monospace' }} className="text-4xl font-bold text-green-400 mb-2 font-mono text-center">
+        <h1 className="text-4xl font-bold text-cyber-green mb-2 font-mono text-center section-header">
           <FaChartLine className="inline mr-3" />
           Referral Analytics Dashboard
         </h1>
@@ -384,9 +384,9 @@ const AdminReferrals: React.FC = () => {
         </p>
       </div>
 
-      <div className="bg-[#232b39] border border-yellow-400 rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-4 mb-8 shadow">
+      <div className="bg-[#2C2C2C] border border-cyber-green/30 rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-4 mb-8 shadow">
         <div>
-          <div className="text-yellow-400 font-mono font-bold text-lg mb-1">Cubes for Referrer</div>
+          <div className="text-cyber-green font-mono font-bold text-lg mb-1">Cubes for Referrer</div>
           <div className="text-xs text-gray-400 mb-2">This value is given to the referrer when a new user signs up with their code.</div>
         </div>
         <form
@@ -419,43 +419,43 @@ const AdminReferrals: React.FC = () => {
             min="0"
             value={referralCubes}
             onChange={e => setReferralCubes(Number(e.target.value))}
-            className="w-24 px-3 py-2 rounded bg-black border border-yellow-400 text-yellow-400 font-mono text-lg text-center mr-2"
+            className="w-24 px-3 py-2 rounded-lg bg-[#1A1A1A] border border-cyber-green/50 text-cyber-green font-mono text-lg text-center mr-2 focus:outline-none focus:ring-2 focus:ring-cyber-green"
           />
-          <button type="submit" className="px-4 py-2 rounded bg-yellow-500 text-black font-mono font-bold hover:bg-yellow-600 transition" disabled={savingReferralCubes}>
+          <button type="submit" className="px-4 py-2 rounded-lg bg-cyber-green text-black font-mono font-bold hover:bg-cyber-green/80 transition" disabled={savingReferralCubes}>
             {savingReferralCubes ? 'Saving...' : 'Save'}
           </button>
-          {referralCubesMsg && <span className="ml-2 text-yellow-400 font-mono">{referralCubesMsg}</span>}
+          {referralCubesMsg && <span className="ml-2 text-cyber-green font-mono">{referralCubesMsg}</span>}
         </form>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-4 bg-[#232b39] border border-green-400 mb-6">
-          <TabsTrigger value="overview" className="text-green-400">Overview</TabsTrigger>
-          <TabsTrigger value="users" className="text-green-400">Users</TabsTrigger>
-          <TabsTrigger value="tiers" className="text-green-400">Tiers</TabsTrigger>
-          <TabsTrigger value="analytics" className="text-green-400">Analytics</TabsTrigger>
-          <TabsTrigger value="settings" className="text-green-400">Settings</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-5 bg-[#2C2C2C] border border-cyber-green/30 mb-6">
+          <TabsTrigger value="overview" className="text-cyber-green font-mono">Overview</TabsTrigger>
+          <TabsTrigger value="users" className="text-cyber-green font-mono">Users</TabsTrigger>
+          <TabsTrigger value="tiers" className="text-cyber-green font-mono">Tiers</TabsTrigger>
+          <TabsTrigger value="analytics" className="text-cyber-green font-mono">Analytics</TabsTrigger>
+          <TabsTrigger value="settings" className="text-cyber-green font-mono">Settings</TabsTrigger>
         </TabsList>
 
         {/* Overview Tab */}
         <TabsContent value="overview" className="space-y-6">
           {/* Key Metrics */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="bg-[#232b39] border-green-400">
+            <Card className="bg-[#2C2C2C] border-cyber-green/30">
               <CardHeader className="pb-2">
-                <CardTitle className="text-green-400 text-sm flex items-center gap-2">
+                <CardTitle className="text-cyber-green text-sm flex items-center gap-2 font-mono">
                   <FaUsers /> Total Referrals
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-green-400">{analytics.totalReferrals}</div>
+                <div className="text-3xl font-bold text-cyber-green">{analytics.totalReferrals}</div>
                 <div className="text-xs text-gray-400 mt-1">Across all users</div>
               </CardContent>
             </Card>
 
-            <Card className="bg-[#232b39] border-cyan-400">
+            <Card className="bg-[#2C2C2C] border-cyber-green/30">
               <CardHeader className="pb-2">
-                <CardTitle className="text-cyan-400 text-sm flex items-center gap-2">
+                <CardTitle className="text-cyan-400 text-sm flex items-center gap-2 font-mono">
                   <FaCube /> Cubes Awarded
                 </CardTitle>
               </CardHeader>
@@ -465,9 +465,9 @@ const AdminReferrals: React.FC = () => {
               </CardContent>
             </Card>
 
-            <Card className="bg-[#232b39] border-yellow-400">
+            <Card className="bg-[#2C2C2C] border-cyber-green/30">
               <CardHeader className="pb-2">
-                <CardTitle className="text-yellow-400 text-sm flex items-center gap-2">
+                <CardTitle className="text-yellow-400 text-sm flex items-center gap-2 font-mono">
                   <FaTrophy /> Active Referrers
                 </CardTitle>
               </CardHeader>
@@ -492,9 +492,9 @@ const AdminReferrals: React.FC = () => {
 
           {/* Top Referrers */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Card className="bg-[#232b39] border-yellow-400">
+            <Card className="bg-[#2C2C2C] border-cyber-green/30">
               <CardHeader>
-                <CardTitle className="text-yellow-400 flex items-center gap-2">
+                <CardTitle className="text-cyber-green flex items-center gap-2 font-mono">
                   <FaCrown /> Top Referrers
                 </CardTitle>
               </CardHeader>
@@ -528,9 +528,9 @@ const AdminReferrals: React.FC = () => {
               </CardContent>
             </Card>
 
-            <Card className="bg-[#232b39] border-green-400">
+            <Card className="bg-[#2C2C2C] border-cyber-green/30">
               <CardHeader>
-                <CardTitle className="text-green-400 flex items-center gap-2">
+                <CardTitle className="text-cyber-green flex items-center gap-2 font-mono">
                   <FaChartLine /> Quick Stats
                 </CardTitle>
               </CardHeader>
@@ -562,9 +562,9 @@ const AdminReferrals: React.FC = () => {
         {/* Users Tab */}
         <TabsContent value="users" className="space-y-6">
           {/* Filters and Search */}
-          <Card className="bg-[#232b39] border-green-400">
+          <Card className="bg-[#2C2C2C] border-cyber-green/30">
             <CardHeader>
-              <CardTitle className="text-green-400">User Management</CardTitle>
+              <CardTitle className="text-cyber-green font-mono">User Management</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex flex-col md:flex-row gap-4">
@@ -573,13 +573,13 @@ const AdminReferrals: React.FC = () => {
                     placeholder="Search users, emails, or referral codes..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="bg-black border-green-400 text-white"
+                    className="bg-[#1A1A1A] border-cyber-green/50 text-white font-mono focus:ring-cyber-green"
                   />
                 </div>
                 <select
                   value={filterStatus}
                   onChange={(e) => setFilterStatus(e.target.value)}
-                  className="px-3 py-2 bg-black border border-green-400 text-white rounded-md"
+                  className="px-3 py-2 bg-[#1A1A1A] border border-cyber-green/50 text-white rounded-lg font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                 >
                   <option value="all">All Users</option>
                   <option value="active">Active Referrers</option>
@@ -588,7 +588,7 @@ const AdminReferrals: React.FC = () => {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="px-3 py-2 bg-black border border-green-400 text-white rounded-md"
+                  className="px-3 py-2 bg-[#1A1A1A] border border-cyber-green/50 text-white rounded-lg font-mono focus:outline-none focus:ring-2 focus:ring-cyber-green"
                 >
                   <option value="referrals">Sort by Referrals</option>
                   <option value="cubes">Sort by Cubes</option>
@@ -597,17 +597,17 @@ const AdminReferrals: React.FC = () => {
                 </select>
                 <Button
                   onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
-                  className="bg-green-600 hover:bg-green-500"
+                  className="bg-cyber-green hover:bg-cyber-green/80 text-black font-mono"
                 >
                   {sortOrder === 'asc' ? '↑' : '↓'}
                 </Button>
               </div>
-              
+
               <div className="flex gap-2">
                 <Button
                   onClick={() => exportData('csv')}
                   disabled={exportLoading}
-                  className="bg-blue-600 hover:bg-blue-500"
+                  className="bg-cyber-green hover:bg-cyber-green/80 text-black font-mono"
                 >
                   <FaDownload className="mr-2" />
                   Export CSV
@@ -615,7 +615,7 @@ const AdminReferrals: React.FC = () => {
                 <Button
                   onClick={() => exportData('json')}
                   disabled={exportLoading}
-                  className="bg-purple-600 hover:bg-purple-500"
+                  className="bg-cyber-green hover:bg-cyber-green/80 text-black font-mono"
                 >
                   <FaDownload className="mr-2" />
                   Export JSON
@@ -625,12 +625,13 @@ const AdminReferrals: React.FC = () => {
           </Card>
 
           {/* Users Table */}
-          <Card className="bg-[#232b39] border-green-400">
+          <Card className="bg-[#2C2C2C] border-cyber-green/30">
             <CardContent className="p-0">
-              <div className="overflow-x-auto">
-                <table className="min-w-full font-mono text-white">
+              <div className="overflow-x-auto rounded-lg">
+                <div className="min-w-[800px]">
+                  <table className="w-full font-mono text-white">
                   <thead>
-                    <tr className="bg-[#181f2a] text-green-400">
+                    <tr className="bg-[#181f2a] text-cyber-green">
                       <th className="px-4 py-3 text-left">User</th>
                       <th className="px-4 py-3 text-left">Referral Code</th>
                       <th className="px-4 py-3 text-center">Referrals</th>
@@ -644,10 +645,10 @@ const AdminReferrals: React.FC = () => {
                     {filteredUsers.map((user) => {
                       const tier = getTierBadge(user.referralStats?.totalReferrals || 0);
                       return (
-                        <tr key={user._id} className="hover:bg-[#181f2a] border-b border-gray-700">
+                        <tr key={user._id} className="border-b border-[#2a3441] hover:bg-[#2a3441] transition-colors">
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 rounded-full bg-green-900 flex items-center justify-center text-green-300 font-bold">
+                              <div className="w-10 h-10 rounded-full bg-cyber-green/20 flex items-center justify-center text-cyber-green font-bold">
                                 {(user.name || user.username || '?')[0].toUpperCase()}
                               </div>
                               <div>
@@ -657,12 +658,12 @@ const AdminReferrals: React.FC = () => {
                             </div>
                           </td>
                           <td className="px-4 py-3">
-                            <code className="bg-black px-2 py-1 rounded text-green-400">
+                            <code className="bg-[#1A1A1A] px-2 py-1 rounded-lg text-cyber-green font-mono">
                               {user.referralCode}
                             </code>
                           </td>
                           <td className="px-4 py-3 text-center">
-                            <div className="text-green-400 font-bold">{user.referralStats?.totalReferrals || 0}</div>
+                            <div className="text-cyber-green font-bold">{user.referralStats?.totalReferrals || 0}</div>
                             <div className="text-xs text-gray-400">
                               {user.referralStats?.referrals?.length || 0} users
                             </div>
@@ -679,9 +680,9 @@ const AdminReferrals: React.FC = () => {
                           </td>
                           <td className="px-4 py-3 text-center">
                             {user.referralStats?.totalReferrals > 0 ? (
-                              <Badge className="bg-green-600">Active</Badge>
+                              <Badge className="bg-cyber-green/20 text-cyber-green border-cyber-green">Active</Badge>
                             ) : (
-                              <Badge className="bg-gray-600">Inactive</Badge>
+                              <Badge className="bg-gray-600/20 text-gray-400 border-gray-600">Inactive</Badge>
                             )}
                           </td>
                           <td className="px-4 py-3 text-center">
@@ -692,7 +693,7 @@ const AdminReferrals: React.FC = () => {
                                   setSelectedUser(user);
                                   setUserDetailsOpen(true);
                                 }}
-                                className="bg-blue-600 hover:bg-blue-500"
+                                className="bg-cyber-green hover:bg-cyber-green/80 text-black font-mono"
                               >
                                 <FaEye />
                               </Button>
@@ -703,6 +704,7 @@ const AdminReferrals: React.FC = () => {
                     })}
                   </tbody>
                 </table>
+                </div>
               </div>
               {filteredUsers.length === 0 && (
                 <div className="text-center py-8 text-gray-400">
@@ -727,7 +729,8 @@ const AdminReferrals: React.FC = () => {
                 <div className="text-gray-400">Loading...</div>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="min-w-full font-mono text-white">
+                  <div className="min-w-[600px]">
+                    <table className="w-full font-mono text-white">
                     <thead>
                       <tr className="bg-[#181f2a] text-green-400">
                         <th className="px-4 py-3 text-left">Name</th>
@@ -752,6 +755,7 @@ const AdminReferrals: React.FC = () => {
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 </div>
               )}
             </CardContent>
@@ -858,28 +862,28 @@ const AdminReferrals: React.FC = () => {
               </CardContent>
             </Card>
 
-            <Card className="bg-[#232b39] border-blue-400">
+            <Card className="bg-[#2C2C2C] border-cyber-green/30">
               <CardHeader>
-                <CardTitle className="text-blue-400">Performance Metrics</CardTitle>
+                <CardTitle className="text-cyber-green font-mono">Performance Metrics</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  <div className="bg-black rounded-lg p-4">
-                    <div className="text-2xl font-bold text-green-400">{analytics.topReferrer.name}</div>
-                    <div className="text-sm text-gray-400">Top Referrer</div>
-                    <div className="text-lg text-cyan-400 mt-1">
+                  <div className="bg-[#1A1A1A] rounded-lg p-4">
+                    <div className="text-2xl font-bold text-cyber-green">{analytics.topReferrer.name}</div>
+                    <div className="text-sm text-gray-400 font-mono">Top Referrer</div>
+                    <div className="text-lg text-cyan-400 mt-1 font-mono">
                       {analytics.topReferrer.referrals} referrals • {analytics.topReferrer.cubesEarned} cubes
                     </div>
                   </div>
-                  
+
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-black rounded-lg p-3 text-center">
+                    <div className="bg-[#1A1A1A] rounded-lg p-3 text-center">
                       <div className="text-lg font-bold text-yellow-400">{analytics.conversionRate}%</div>
-                      <div className="text-xs text-gray-400">Conversion Rate</div>
+                      <div className="text-xs text-gray-400 font-mono">Conversion Rate</div>
                     </div>
-                    <div className="bg-black rounded-lg p-3 text-center">
+                    <div className="bg-[#1A1A1A] rounded-lg p-3 text-center">
                       <div className="text-lg font-bold text-purple-400">{analytics.avgReferralsPerUser}</div>
-                      <div className="text-xs text-gray-400">Avg Per User</div>
+                      <div className="text-xs text-gray-400 font-mono">Avg Per User</div>
                     </div>
                   </div>
                 </div>
@@ -890,73 +894,73 @@ const AdminReferrals: React.FC = () => {
 
         {/* Settings Tab */}
         <TabsContent value="settings" className="space-y-6">
-          <Card className="bg-[#232b39] border-green-400">
+          <Card className="bg-[#2C2C2C] border-cyber-green/30">
             <CardHeader>
-              <CardTitle className="text-green-400">Referral System Settings</CardTitle>
+              <CardTitle className="text-cyber-green font-mono">Referral System Settings</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="text-sm text-gray-400 mb-2 block">Cubes for New User</label>
+                  <label className="text-sm text-gray-400 mb-2 block font-mono">Cubes for New User</label>
                   <Input
                     type="number"
                     name="cubesForNewUser"
                     value={referralConfig.cubesForNewUser}
                     onChange={handleConfigChange}
-                    className="bg-black border-green-400 text-white"
+                    className="bg-[#1A1A1A] border-cyber-green/50 text-white font-mono focus:border-cyber-green"
                     disabled={configLoading}
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-gray-400 mb-2 block">Cubes for Referrer</label>
+                  <label className="text-sm text-gray-400 mb-2 block font-mono">Cubes for Referrer</label>
                   <Input
                     type="number"
                     name="cubesForReferrer"
                     value={referralConfig.cubesForReferrer}
                     onChange={handleConfigChange}
-                    className="bg-black border-green-400 text-white"
+                    className="bg-[#1A1A1A] border-cyber-green/50 text-white font-mono focus:border-cyber-green"
                     disabled={configLoading}
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-gray-400 mb-2 block">Referral Reward (cubes)</label>
+                  <label className="text-sm text-gray-400 mb-2 block font-mono">Referral Reward (cubes)</label>
                   <Input
                     type="number"
                     defaultValue="20"
-                    className="bg-black border-green-400 text-white"
+                    className="bg-[#1A1A1A] border-cyber-green/50 text-white font-mono focus:border-cyber-green"
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-gray-400 mb-2 block">Max Referrals Per User</label>
+                  <label className="text-sm text-gray-400 mb-2 block font-mono">Max Referrals Per User</label>
                   <Input
                     type="number"
                     defaultValue="100"
-                    className="bg-black border-green-400 text-white"
+                    className="bg-[#1A1A1A] border-cyber-green/50 text-white font-mono focus:border-cyber-green"
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-gray-400 mb-2 block">Reward Expiry (days)</label>
+                  <label className="text-sm text-gray-400 mb-2 block font-mono">Reward Expiry (days)</label>
                   <Input
                     type="number"
                     defaultValue="30"
-                    className="bg-black border-green-400 text-white"
+                    className="bg-[#1A1A1A] border-cyber-green/50 text-white font-mono focus:border-cyber-green"
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-gray-400 mb-2 block">Minimum Referrals for Bonus</label>
+                  <label className="text-sm text-gray-400 mb-2 block font-mono">Minimum Referrals for Bonus</label>
                   <Input
                     type="number"
                     defaultValue="5"
-                    className="bg-black border-green-400 text-white"
+                    className="bg-[#1A1A1A] border-cyber-green/50 text-white font-mono focus:border-cyber-green"
                   />
                 </div>
               </div>
-              
+
               <div className="flex gap-4">
-                <Button className="bg-green-600 hover:bg-green-500" onClick={saveReferralConfig} disabled={configLoading}>
+                <Button className="bg-cyber-green hover:bg-cyber-green/80 text-black font-mono font-bold" onClick={saveReferralConfig} disabled={configLoading}>
                   Save Settings
                 </Button>
-                <Button variant="outline" className="border-gray-400 text-gray-400" disabled={configLoading}>
+                <Button variant="outline" className="border-gray-600 text-gray-400 hover:bg-gray-600/20 font-mono" disabled={configLoading}>
                   Reset to Defaults
                 </Button>
               </div>
@@ -967,9 +971,9 @@ const AdminReferrals: React.FC = () => {
 
       {/* User Details Modal */}
       <Dialog open={userDetailsOpen} onOpenChange={setUserDetailsOpen}>
-        <DialogContent className="bg-[#232b39] border border-green-400 rounded-xl p-6 max-w-2xl w-full">
+        <DialogContent className="bg-[#2C2C2C] border border-cyber-green/30 rounded-xl p-6 max-w-2xl w-full">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-green-400 mb-4">
+            <DialogTitle className="text-2xl font-bold text-cyber-green mb-4">
               User Details: {selectedUser?.name || selectedUser?.username}
             </DialogTitle>
           </DialogHeader>

@@ -2,7 +2,19 @@ import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Trophy, Zap, User, Search, Crown, Target, BarChart3, Star, TrendingUp, Award, Users } from 'lucide-react';
+import {
+  TrophyIcon as Trophy,
+  BoltIcon as Zap,
+  UserIcon as User,
+  MagnifyingGlassIcon as Search,
+  StarIcon as Crown,
+  ArrowsPointingOutIcon as Target,
+  ChartBarIcon as BarChart3,
+  StarIcon as Star,
+  ArrowTrendingUpIcon as TrendingUp,
+  TrophyIcon as Award,
+  UsersIcon as Users
+} from '@heroicons/react/24/outline';
 import { useAuth } from '../context/AuthContext';
 
 const UserLevels = () => {

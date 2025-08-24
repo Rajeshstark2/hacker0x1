@@ -6,7 +6,13 @@ const LessonSchema = new mongoose.Schema({
   type: String,
   duration: Number,
   order: Number,
-  // Add other lesson fields as needed
+  // Lesson-end question fields
+  questionText: { type: String, default: '' },
+  correctAnswer: { type: mongoose.Schema.Types.Mixed, default: null },
+  explanation: { type: String, default: '' },
+  cubeReward: { type: Number, default: 0, min: 0 },
+  xpReward: { type: Number, default: 0, min: 0 },
+  hint: { type: String, default: '' }
 }, { _id: false });
 
 const ExamQuestionSchema = new mongoose.Schema({

@@ -19,6 +19,10 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				'iceland': ['Iceland', 'cursive'],
+				'mono': ['JetBrains Mono', 'Consolas', 'monospace'],
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
@@ -54,15 +58,18 @@ export default {
 					foreground: 'hsl(var(--card-foreground))'
 				},
 				cyber: {
-					green: '#00ff41',
-					blue: '#00bcd4',
-					dark: '#0a0f14'
+					green: '#94fc13',
+					charcoal: '#1A1A1A',
+					slate: '#2A2E33',
+					offwhite: '#E6E6E6'
 				}
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
 				md: 'calc(var(--radius) - 2px)',
-				sm: 'calc(var(--radius) - 4px)'
+				sm: 'calc(var(--radius) - 4px)',
+				'4xl': '2rem',
+				'5xl': '2.5rem'
 			},
 			keyframes: {
 				'accordion-down': {

@@ -5,11 +5,12 @@ import { Award, Star as StarIcon, ArrowLeft, Zap, Trophy, Gift, Share2, BookOpen
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/AuthContext';
+import { generateAndDownloadCertificate } from '@/utils/certificate';
 
 const SuccessCourseCompletion = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { user, refreshUserData } = useAuth();
+  const { user, token, refreshUserData } = useAuth();
   // Accept course info via location.state or query params
   const {
     courseTitle = 'Course',
@@ -83,9 +84,9 @@ const SuccessCourseCompletion = () => {
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative fixed inset-0 z-20 flex flex-col items-center justify-center overflow-y-auto max-h-screen"
+        className="relative fixed inset-0 z-20 flex flex-col items-center justify-center overflow-y-auto max-h-screen hide-scrollbar scroll-smooth pt-16"
       >
-        <Card className="glass-card border-primary/30 p-0 px-2 sm:px-4 md:px-0 text-center shadow-2xl bg-transparent w-full h-full min-h-screen min-w-full rounded-none flex flex-col items-center justify-center">
+        <Card className="p-0 px-2 sm:px-4 md:px-0 text-center shadow-none w-full h-full min-h-screen min-w-full rounded-none flex flex-col items-center justify-center border-0 bg-[rgba(26,26,26,0.6)] backdrop-blur-2xl">
           <CardHeader className="mt-24">
             <div className="flex flex-col items-center gap-4">
               <motion.div
@@ -141,7 +142,7 @@ const SuccessCourseCompletion = () => {
                     <div className="text-xs text-muted-foreground font-mono">XP</div>
                   </motion.div>
                 </div>
-                <div className="w-full flex flex-col md:flex-row gap-4 justify-center mt-2">
+                <div className="w-full flex flex-col md:flex-row gap-4 justify-center mt-8">
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -168,21 +169,29 @@ const SuccessCourseCompletion = () => {
                       onClick={async () => {
                         if (!hasCertificate || !user?._id || !courseId) return;
                         try {
-                          const res = await fetch(`/api/certificates/download/${user._id}/${courseId}`);
-                          if (!res.ok) {
-                            alert('Certificate not available yet.');
-                            return;
+                          // Use backend API to download certificate with smart placeholder replacement
+                          const response = await fetch(`/api/certificates/generate-smart/${user._id}/${courseId}`, {
+                            headers: {
+                              Authorization: `Bearer ${token}`
+                            }
+                          });
+                          
+                          if (!response.ok) {
+                            const errorData = await response.json();
+                            throw new Error(errorData.message || 'Failed to download certificate');
                           }
-                          const blob = await res.blob();
+                          
+                          const blob = await response.blob();
                           const url = window.URL.createObjectURL(blob);
                           const a = document.createElement('a');
                           a.href = url;
-                          a.download = `certificate-${courseTitle}.pdf`;
+                          a.download = `certificate-${courseTitle.replace(/\s+/g, '_')}.pdf`;
                           document.body.appendChild(a);
                           a.click();
-                          a.remove();
                           window.URL.revokeObjectURL(url);
+                          document.body.removeChild(a);
                         } catch (err) {
+                          console.error('Error downloading certificate:', err);
                           alert('Failed to download certificate.');
                         }
                       }}

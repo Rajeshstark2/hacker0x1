@@ -19,7 +19,7 @@ const CubeIcon = ({ className = '', size = 20 }) => (
 const CubesDisplay: React.FC = () => {
   const { cubes, loading } = useCubes();
   return (
-    <div className="flex items-center gap-2 font-mono text-green-400 text-lg">
+    <div className="flex items-center gap-2 font-mono text-primary text-lg">
       <CubeIcon size={20} />
       {loading ? <span>...</span> : <span>{cubes ?? 0}</span>}
     </div>

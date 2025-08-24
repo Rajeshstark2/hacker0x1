@@ -1,11 +1,17 @@
 import { useState, useEffect } from 'react';
-import { Terminal, Play, RotateCcw, AlertTriangle, Info, Zap } from 'lucide-react';
+import {
+  CommandLineIcon as Terminal,
+  PlayIcon as Play,
+  ArrowPathIcon as RotateCcw,
+  ExclamationTriangleIcon as AlertTriangle,
+  InformationCircleIcon as Info,
+  BoltIcon as Zap
+} from '@heroicons/react/24/outline';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import Header from '@/components/Header';
 
 const Labs = () => {
   const { user } = useAuth();
@@ -107,7 +113,6 @@ const Labs = () => {
 
   return (
     <div className="relative min-h-screen bg-background pt-20">
-      <Header />
       {/* Coming Soon Overlay */}
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
@@ -121,7 +126,7 @@ const Labs = () => {
           transition={{ delay: 0.2, duration: 0.7, ease: 'easeOut' }}
           className="text-center w-full max-w-md mx-auto"
         >
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white drop-shadow-lg mb-3 sm:mb-4 leading-tight">Coming Soon</h1>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white drop-shadow-lg mb-3 sm:mb-4 leading-tight section-header">Coming Soon</h1>
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground font-mono">Labs will be available soon. Stay tuned!</p>
         </motion.div>
       </motion.div>
@@ -133,8 +138,8 @@ const Labs = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">
-            <span className="text-white drop-shadow-[0_0_8px_rgba(0,255,65,0.8)]">Hacking Labs</span>
+          <h1 className="text-4xl md:text-6xl font-bold mb-4 section-header">
+            Hacking Labs
           </h1>
           <p className="text-xl text-muted-foreground font-mono">
             Practice in real-world vulnerable environments

@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
+
 import { Zap, User, Mail, Key, Edit3, CheckCircle, XCircle, Loader2, Eye, EyeOff, Shield } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { motion } from 'framer-motion';
@@ -227,7 +228,7 @@ const Settings = () => {
           <Card className="glass-card border border-primary/30 rounded-xl shadow-2xl backdrop-blur-xl">
             <CardHeader className="flex flex-row items-center gap-3">
               <User className="w-7 h-7 text-primary" />
-              <CardTitle className="text-xl font-bold text-primary font-mono">Profile</CardTitle>
+              <CardTitle className="text-xl font-bold text-primary font-iceland">Profile</CardTitle>
               {profileSuccess && <CheckCircle className="w-5 h-5 text-green-400 ml-2 animate-bounce" />}
               {profileError && <XCircle className="w-5 h-5 text-red-400 ml-2 animate-shake" />}
             </CardHeader>
@@ -266,7 +267,7 @@ const Settings = () => {
           <Card className="glass-card border border-secondary/30 rounded-xl shadow-2xl backdrop-blur-xl">
             <CardHeader className="flex flex-row items-center gap-3">
               <Key className="w-7 h-7 text-secondary" />
-              <CardTitle className="text-xl font-bold text-secondary font-mono">Change Password</CardTitle>
+              <CardTitle className="text-xl font-bold text-secondary font-iceland">Change Password</CardTitle>
               {passwordSuccess && <CheckCircle className="w-5 h-5 text-green-400 ml-2 animate-bounce" />}
               {passwordError && <XCircle className="w-5 h-5 text-red-400 ml-2 animate-shake" />}
             </CardHeader>

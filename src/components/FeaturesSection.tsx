@@ -39,9 +39,9 @@ const FeaturesSection = () => {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-bold mb-6">
-            Why Choose <span className="text-primary neon-text">Hacker0x1?</span>
+            <span className="section-header">Why Choose</span> <span className="cyber-identity">Hacker0x1?</span>
           </h2>
-          <p className="text-xl text-muted-foreground font-mono max-w-3xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Experience the most advanced cybersecurity learning platform with cutting-edge technology
           </p>
         </div>
@@ -61,7 +61,7 @@ const FeaturesSection = () => {
 
                 <div className="flex-1">
                   {/* Title */}
-                  <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors duration-300">
+                  <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors duration-300 font-identity-secondary">
                     {feature.title}
                   </h3>
                   

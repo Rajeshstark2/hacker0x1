@@ -164,25 +164,26 @@ const AdminGifts = () => {
   return (
     <div className="container mx-auto py-8">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <Card className="md:col-span-2">
+        <Card className="md:col-span-2 bg-[#2C2C2C] border-cyber-green/30">
           <CardHeader>
-            <CardTitle>{editingId ? 'Edit Gift' : 'Create Gift'}</CardTitle>
+            <CardTitle className="text-cyber-green font-mono">{editingId ? 'Edit Gift' : 'Create Gift'}</CardTitle>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div>
-                  <label className="block mb-2">Gift Name</label>
+                  <label className="block mb-2 text-cyber-green font-mono">Gift Name</label>
                   <input
                     name="name"
                     value={form.name}
                     onChange={handleChange}
                     placeholder="Gift Name"
                     required
-                    className="w-full bg-transparent border border-[#39ff14] rounded px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-[#39ff14]"
+                    className="w-full bg-[#1A1A1A] border border-cyber-green/50 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-cyber-green font-mono"
                   />
                 </div>
                 <div className="relative">
+                  <label className="block mb-2 text-cyber-green font-mono">Cubes</label>
                   <CubeIcon className="absolute left-3 top-1/2 -translate-y-1/2" size={20} />
                   <input
                     name="cubes"
@@ -191,13 +192,14 @@ const AdminGifts = () => {
                     value={form.cubes}
                     onChange={handleChange}
                     placeholder="0"
-                    className="w-full pl-10 bg-transparent border border-[#39ff14] rounded px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-[#39ff14]"
+                    className="w-full pl-10 bg-[#1A1A1A] border border-cyber-green/50 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-cyber-green font-mono"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div className="relative">
-                  <Zap className="absolute left-3 top-1/2 -translate-y-1/2 text-[#ffe066] w-5 h-5" />
+                  <label className="block mb-2 text-yellow-400 font-mono">XP</label>
+                  <Zap className="absolute left-3 top-1/2 -translate-y-1/2 text-yellow-400 w-5 h-5" />
                   <input
                     name="xp"
                     type="number"
@@ -205,20 +207,20 @@ const AdminGifts = () => {
                     value={form.xp}
                     onChange={handleChange}
                     placeholder="0"
-                    className="w-full pl-10 bg-transparent border border-[#ffe066] rounded px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-[#ffe066]"
+                    className="w-full pl-10 bg-[#1A1A1A] border border-yellow-400/50 rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-yellow-400 font-mono"
                   />
                 </div>
                 <div className="flex items-center gap-4 mt-6">
                   <div
-                    className={`w-10 h-10 flex items-center justify-center rounded-lg ${form.active ? "bg-purple-600" : "bg-gray-700"} cursor-pointer`}
+                    className={`w-10 h-10 flex items-center justify-center rounded-lg ${form.active ? "bg-cyber-green" : "bg-gray-700"} cursor-pointer transition-colors`}
                     onClick={() => setForm(f => ({ ...f, active: !f.active }))}
                     tabIndex={0}
                     role="checkbox"
                     aria-checked={form.active}
                   >
-                    {form.active && <svg className="text-white w-7 h-7" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg>}
+                    {form.active && <svg className="text-black w-7 h-7" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg>}
                   </div>
-                  <span className="text-[#baff8a] text-lg">Active</span>
+                  <span className="text-cyber-green text-lg font-mono">Active</span>
                 </div>
               </div>
               <Input name="message" value={form.message || ''} onChange={handleChange} placeholder="Gift message (optional)" className="col-span-1 md:col-span-2" />
@@ -256,81 +258,152 @@ const AdminGifts = () => {
                   </div>
                 )}
               </div>
-              <Button type="submit" className="col-span-1 md:col-span-2" disabled={loading}>{editingId ? 'Update' : 'Create'} Gift</Button>
+              <Button type="submit" className="col-span-1 md:col-span-2 bg-cyber-green text-black hover:bg-cyber-green/80 font-mono" disabled={loading}>{editingId ? 'Update' : 'Create'} Gift</Button>
             </form>
           </CardContent>
         </Card>
-        <Card className="bg-gradient-to-br from-green-100 to-green-50 border-green-400 shadow-xl flex flex-col items-center justify-center p-6">
-          <div className="text-3xl font-bold text-green-700 mb-2">{gifts.length}</div>
-          <div className="text-green-700 font-mono">Total Gifts</div>
+        <Card className="bg-[#2C2C2C] border-cyber-green/30">
+          <CardContent className="p-6">
+            <div className="flex items-center gap-3">
+              <Gem className="w-8 h-8 text-cyber-green" />
+              <div>
+                <div className="text-2xl font-bold text-cyber-green">{gifts.length}</div>
+                <div className="text-xs text-gray-400 font-mono">Total Gifts</div>
+              </div>
+            </div>
+          </CardContent>
         </Card>
       </div>
-      <Card>
+      <Card className="bg-[#2C2C2C] border-cyber-green/30">
         <CardHeader>
-          <CardTitle>All Gifts</CardTitle>
+          <CardTitle className="text-cyber-green font-mono">All Gifts</CardTitle>
         </CardHeader>
-        <CardContent>
-          <table className="w-full text-left">
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Description</th>
-                <th>Cubes</th>
-                <th>XP</th>
-                <th>Active</th>
-                <th>Message</th>
-                <th>Recipients</th>
-                <th>Claimed</th>
-                <th>Pending</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {gifts.map(gift => (
-                <tr key={gift._id} className="align-top">
-                  <td>{gift.name}</td>
-                  <td>{gift.description}</td>
-                  <td>{gift.cubes}</td>
-                  <td>{gift.xp}</td>
-                  <td>{gift.active ? <span className="text-green-600 font-bold">Yes</span> : <span className="text-red-500 font-bold">No</span>}</td>
-                  <td>{gift.message}</td>
-                  <td>{!gift.recipients || gift.recipients.length === 0 ? <span className="bg-green-100 text-green-700 px-2 py-1 rounded">All Users</span> : <span className="bg-blue-100 text-blue-700 px-2 py-1 rounded">Selected ({gift.recipients.length})</span>}</td>
-                  <td>
-                    <span className="bg-green-200 text-green-800 px-2 py-1 rounded font-mono">{gift.claimedCount || 0}</span>
-                    {gift.claimedUsers && gift.claimedUsers.length > 0 && (
-                      <Button size="sm" variant="outline" className="ml-2" onClick={() => setExpandedGift(expandedGift === gift._id ? null : gift._id!)}>
-                        {expandedGift === gift._id ? 'Hide' : 'Show'}
-                      </Button>
-                    )}
-                    {expandedGift === gift._id && gift.claimedUsers && (
-                      <div className="mt-2 max-h-32 overflow-y-auto bg-white border rounded p-2 shadow">
-                        <div className="font-bold mb-1 text-green-700">Claimed Users:</div>
-                        {gift.claimedUsers.map(u => <div key={u._id}>{u.name} ({u.email})</div>)}
+        <CardContent className="p-0">
+          <div className="overflow-x-auto">
+            <div className="min-w-[800px]">
+              <table className="w-full font-mono text-white">
+              <thead>
+                <tr className="bg-[#181f2a] text-cyber-green">
+                  <th className="px-4 py-3 text-left">Name</th>
+                  <th className="px-4 py-3 text-left">Description</th>
+                  <th className="px-4 py-3 text-center">Cubes</th>
+                  <th className="px-4 py-3 text-center">XP</th>
+                  <th className="px-4 py-3 text-center">Active</th>
+                  <th className="px-4 py-3 text-left">Message</th>
+                  <th className="px-4 py-3 text-center">Recipients</th>
+                  <th className="px-4 py-3 text-center">Claimed</th>
+                  <th className="px-4 py-3 text-center">Pending</th>
+                  <th className="px-4 py-3 text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {gifts.map(gift => (
+                  <tr key={gift._id} className="border-b border-[#2a3441] hover:bg-[#2a3441] transition-colors">
+                    <td className="px-4 py-3 font-medium text-cyber-green">{gift.name}</td>
+                    <td className="px-4 py-3 max-w-xs truncate" title={gift.description}>{gift.description}</td>
+                    <td className="px-4 py-3 text-center">
+                      <span className="inline-flex items-center gap-1 bg-cyber-green/20 text-cyber-green px-2 py-1 rounded-lg font-mono">
+                        <Gem className="w-3 h-3" />
+                        {gift.cubes}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 text-center">
+                      <span className="inline-flex items-center gap-1 bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded-lg font-mono">
+                        <Zap className="w-3 h-3" />
+                        {gift.xp}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 text-center">
+                      {gift.active ? (
+                        <span className="bg-cyber-green/20 text-cyber-green px-2 py-1 rounded-lg font-mono">Active</span>
+                      ) : (
+                        <span className="bg-red-500/20 text-red-400 px-2 py-1 rounded-lg font-mono">Inactive</span>
+                      )}
+                    </td>
+                    <td className="px-4 py-3 max-w-xs truncate" title={gift.message}>{gift.message || '-'}</td>
+                    <td className="px-4 py-3 text-center">
+                      {!gift.recipients || gift.recipients.length === 0 ? (
+                        <span className="bg-cyber-green/20 text-cyber-green px-2 py-1 rounded-lg font-mono">All Users</span>
+                      ) : (
+                        <span className="bg-blue-500/20 text-blue-400 px-2 py-1 rounded-lg font-mono">Selected ({gift.recipients.length})</span>
+                      )}
+                    </td>
+                    <td className="px-4 py-3 text-center">
+                      <div className="flex items-center justify-center gap-2">
+                        <span className="bg-cyber-green/20 text-cyber-green px-2 py-1 rounded-lg font-mono">{gift.claimedCount || 0}</span>
+                        {gift.claimedUsers && gift.claimedUsers.length > 0 && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="border-cyber-green text-cyber-green hover:bg-cyber-green/10 font-mono"
+                            onClick={() => setExpandedGift(expandedGift === gift._id + '-claimed' ? null : gift._id! + '-claimed')}
+                          >
+                            {expandedGift === gift._id + '-claimed' ? 'Hide' : 'Show'}
+                          </Button>
+                        )}
                       </div>
-                    )}
-                  </td>
-                  <td>
-                    <span className="bg-yellow-100 text-yellow-800 px-2 py-1 rounded font-mono">{gift.pendingCount || 0}</span>
-                    {gift.pendingUsers && gift.pendingUsers.length > 0 && (
-                      <Button size="sm" variant="outline" className="ml-2" onClick={() => setExpandedGift(expandedGift === gift._id + '-pending' ? null : gift._id! + '-pending')}>
-                        {expandedGift === gift._id + '-pending' ? 'Hide' : 'Show'}
-                      </Button>
-                    )}
-                    {expandedGift === gift._id + '-pending' && gift.pendingUsers && (
-                      <div className="mt-2 max-h-32 overflow-y-auto bg-white border rounded p-2 shadow">
-                        <div className="font-bold mb-1 text-yellow-700">Pending Users:</div>
-                        {gift.pendingUsers.map(u => <div key={u._id}>{u.name} ({u.email})</div>)}
+                      {expandedGift === gift._id + '-claimed' && gift.claimedUsers && (
+                        <div className="mt-2 max-h-32 overflow-y-auto bg-[#181f2a] border border-cyber-green/30 rounded-lg p-2 shadow">
+                          <div className="font-bold mb-1 text-cyber-green font-mono">Claimed Users:</div>
+                          <div className="space-y-1">
+                            {gift.claimedUsers.map(u => (
+                              <div key={u._id} className="text-sm text-gray-300">{u.name} <span className="text-gray-500">({u.email})</span></div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </td>
+                    <td className="px-4 py-3 text-center">
+                      <div className="flex items-center justify-center gap-2">
+                        <span className="bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded-lg font-mono">{gift.pendingCount || 0}</span>
+                        {gift.pendingUsers && gift.pendingUsers.length > 0 && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="border-yellow-400 text-yellow-400 hover:bg-yellow-400/10"
+                            onClick={() => setExpandedGift(expandedGift === gift._id + '-pending' ? null : gift._id! + '-pending')}
+                          >
+                            {expandedGift === gift._id + '-pending' ? 'Hide' : 'Show'}
+                          </Button>
+                        )}
                       </div>
-                    )}
-                  </td>
-                  <td>
-                    <Button size="sm" onClick={() => handleEdit(gift)}>Edit</Button>
-                    <Button size="sm" variant="destructive" onClick={() => handleDelete(gift._id!)} className="ml-2">Delete</Button>
-                  </td>
+                      {expandedGift === gift._id + '-pending' && gift.pendingUsers && (
+                        <div className="mt-2 max-h-32 overflow-y-auto bg-[#181f2a] border border-yellow-400/30 rounded-lg p-2 shadow">
+                          <div className="font-bold mb-1 text-yellow-400 font-mono">Pending Users:</div>
+                          <div className="space-y-1">
+                            {gift.pendingUsers.map(u => (
+                              <div key={u._id} className="text-sm text-gray-300">{u.name} <span className="text-gray-500">({u.email})</span></div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </td>
+                    <td className="px-4 py-3 text-center">
+                      <div className="flex items-center justify-center gap-2">
+                        <Button
+                          size="sm"
+                          onClick={() => handleEdit(gift)}
+                          className="bg-cyber-green text-black hover:bg-cyber-green/80 font-mono"
+                        >
+                          Edit
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="destructive"
+                          onClick={() => handleDelete(gift._id!)}
+                          className="bg-red-500/20 text-red-400 border-red-400 hover:bg-red-500/30 font-mono"
+                        >
+                          Delete
+                        </Button>
+                      </div>
+                    </td>
                 </tr>
               ))}
-            </tbody>
-          </table>
+                ))}
+              </tbody>
+            </table>
+            </div>
+          </div>
         </CardContent>
       </Card>
     </div>

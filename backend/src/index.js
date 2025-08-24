@@ -5,6 +5,9 @@ const cookieParser = require('cookie-parser');
 require('dotenv').config();
 const path = require('path');
 
+// Disable mongoose buffering for better error handling
+mongoose.set('bufferCommands', false);
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -37,13 +40,49 @@ app.use((req, res, next) => {
   next();
 });
 
-// MongoDB connection
+// MongoDB connection with enhanced timeout settings
 mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/zero-trace-academy', {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
+  serverSelectionTimeoutMS: 30000, // 30 seconds
+  socketTimeoutMS: 45000, // 45 seconds
+  connectTimeoutMS: 30000, // 30 seconds
+  maxPoolSize: 10, // Maintain up to 10 socket connections
+  minPoolSize: 5, // Maintain a minimum of 5 socket connections
+  maxIdleTimeMS: 30000, // Close connections after 30 seconds of inactivity
 })
-.then(() => console.log('MongoDB connected'))
-.catch((err) => console.error('MongoDB connection error:', err));
+.then(() => {
+  console.log('MongoDB connected successfully');
+  console.log('Database:', mongoose.connection.db.databaseName);
+})
+.catch((err) => {
+  console.error('MongoDB connection error:', err);
+  console.error('Please ensure MongoDB is running and accessible');
+  process.exit(1);
+});
+
+// MongoDB connection event handlers
+mongoose.connection.on('connected', () => {
+  console.log('Mongoose connected to MongoDB');
+});
+
+mongoose.connection.on('error', (err) => {
+  console.error('Mongoose connection error:', err);
+});
+
+mongoose.connection.on('disconnected', () => {
+  console.log('Mongoose disconnected from MongoDB');
+});
+
+// Graceful shutdown
+process.on('SIGINT', async () => {
+  try {
+    await mongoose.connection.close();
+    console.log('MongoDB connection closed through app termination');
+    process.exit(0);
+  } catch (err) {
+    console.error('Error during graceful shutdown:', err);
+    process.exit(1);
+  }
+});
 
 // Placeholder route
 app.get('/', (req, res) => {
@@ -70,6 +109,23 @@ const giftRoutes = require('./routes/gifts');
 const gameRoutes = require('./routes/games');
 const blogRoutes = require('./routes/blogs');
 const publicBlogsRoutes = require('./routes/publicBlogs');
+const aiRoutes = require('./routes/ai');
+const HomepageStats = require('./models/HomepageStats');
+
+// Public homepage statistics endpoint (must be before other /api routes)
+app.get('/api/homepage-stats', async (req, res) => {
+  try {
+    let stats = await HomepageStats.findOne();
+    if (!stats) {
+      stats = new HomepageStats();
+      await stats.save();
+    }
+    res.json(stats);
+  } catch (err) {
+    console.error('Error fetching homepage stats:', err);
+    res.status(500).json({ message: 'Server error while fetching homepage stats' });
+  }
+});
 
 app.use('/api/auth', authRoutes);
 app.use('/api/courses', courseRoutes);
@@ -86,6 +142,7 @@ app.use('/api/gifts', giftRoutes);
 app.use('/api/games', gameRoutes);
 app.use('/api/admin/blogs', blogRoutes);
 app.use('/api/blogs', publicBlogsRoutes);
+app.use('/api/ai', aiRoutes);
 app.use('/api', userRoutes);
 
 // Serve uploads directory as static files
