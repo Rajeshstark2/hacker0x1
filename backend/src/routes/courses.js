@@ -104,7 +104,7 @@ router.get('/course-stats-detailed', auth, async (req, res) => {
 // Get course by ID
 router.get('/:id', async (req, res) => {
   try {
-    const course = await Course.findById(req.params.id);
+    const course = await Course.findById(req.params.id).lean();
     if (!course) {
       return res.status(404).json({ message: 'Course not found' });
     }
@@ -124,8 +124,8 @@ router.get('/:id/modules', async (req, res) => {
     }
     
     const modules = await Module.find({ courseId: req.params.id })
-      .sort({ order: 1 });
-    
+     .sort({ order: 1 })
+      .lean();
     res.json({ course, modules });
   } catch (err) {
     console.error('Error fetching course modules:', err);
@@ -166,7 +166,8 @@ router.get('/trending/list', async (req, res) => {
   try {
     const courses = await Course.find({ isTrending: true })
       .sort({ createdAt: -1 })
-      .limit(6);
+       .limit(6)
+      .lean();
     
     res.json(courses);
   } catch (err) {
@@ -180,7 +181,8 @@ router.get('/new/list', async (req, res) => {
   try {
     const courses = await Course.find({ isNew: true })
       .sort({ createdAt: -1 })
-      .limit(6);
+      .limit(6)
+      .lean();
     
     res.json(courses);
   } catch (err) {
@@ -197,8 +199,8 @@ router.get('/type/:type', async (req, res) => {
     
     const courses = await Course.find({ type })
       .sort({ createdAt: -1 })
-      .limit(parseInt(limit));
-    
+     .limit(parseInt(limit))
+      .lean();
     res.json(courses);
   } catch (err) {
     console.error('Error fetching courses by type:', err);
@@ -224,8 +226,8 @@ router.get('/search/query', async (req, res) => {
       ]
     })
     .sort({ createdAt: -1 })
-    .limit(parseInt(limit));
-    
+   .limit(parseInt(limit))
+    .lean();
     res.json(courses);
   } catch (err) {
     console.error('Error searching courses:', err);
