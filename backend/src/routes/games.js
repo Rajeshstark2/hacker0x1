@@ -43,7 +43,9 @@ router.get('/', async (req, res) => {
     
     const games = await Game.find(query)
       .select('-flag -hint') // Don't expose sensitive data
-      .sort({ createdAt: -1 });
+        .sort({ createdAt: -1 })
+      .lean();
+    
     
     res.json(games);
   } catch (error) {
