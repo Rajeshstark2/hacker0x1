@@ -15,7 +15,7 @@ const cashfree = new Cashfree(CASHFREE_ENV, CASHFREE_CLIENT_ID, CASHFREE_CLIENT_
 // Get current user's cube balance (authenticated)
 router.get('/user-cubes', auth, async (req, res) => {
   try {
-    const user = await User.findById(req.user._id).select('cubes');
+    const user = await User.findById(req.user._id).select('cubes').lean();
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
     }
