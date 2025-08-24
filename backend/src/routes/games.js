@@ -10,7 +10,7 @@ const adminAuth = require('../middleware/adminAuth');
 // Debug route to check all games
 router.get('/debug/all', async (req, res) => {
   try {
-    const games = await Game.find({});
+    const games = await Game.find({}).lean();
     res.json({ count: games.length, games });
   } catch (error) {
     console.error('Error fetching all games:', error);
