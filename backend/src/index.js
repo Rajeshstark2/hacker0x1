@@ -109,9 +109,6 @@ mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/zero-trace-
   compressors: ['zlib'],
   zlibCompressionLevel: 6,
   heartbeatFrequencyMS: 30000,
-  maxTimeMS: 30000, // Timeout for operations
-  batchSize: 100, // Control batch size for cursors
-  bufferMaxEntries: 0, // Disable buffering
   retryWrites: true,
   w: 1 // Basic write acknowledgment, // Reduce heartbeat frequency
 })
