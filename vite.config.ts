@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => ({
     host: "::",
     port: 8080,
     proxy: {
-      '/api': 'https://hacker0x1.onrender.com',
+      '/api': 'https://hacker0x1-lc6x.onrender.com',
     },
   },
   plugins: [
